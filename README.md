@@ -68,7 +68,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
 - **Deployment:** Auf Netlify unter [nutritracker-pxd2.netlify.app](https://nutritracker-pxd2.netlify.app/) deployt. Das GitHub-Repository wurde aus Vorsicht vor der Offenlegung von Zugangsdaten auf privat gestellt. Netlify hat weiterhin Zugriff auf das Repository; der öffentliche App-Link wurde nach Anpassung der Zugriffsfreigabe mit HTTP 200 geprüft. Weitere Deployment-Erfahrungen stehen im Logbuch [`docs/ki-einsatz.md`](docs/ki-einsatz.md).
-- **Besondere Entscheidungen:** Kein TypeScript und keine zusätzlichen npm-Pakete. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Produktionsbuild.
+- **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
 ### 3.5 Validate
 
