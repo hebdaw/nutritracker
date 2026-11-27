@@ -1,10 +1,10 @@
 import { MongoClient } from 'mongodb';
-import { env } from '$env/dynamic/private';
+import { MONGODB_DB_NAME, MONGODB_URI } from '$app/env/private';
 
 let clientPromise;
 
 function createClientPromise() {
-	const uri = env.MONGODB_URI;
+	const uri = MONGODB_URI;
 	if (!uri) {
 		throw new Error('Missing MONGODB_URI environment variable.');
 	}
@@ -17,6 +17,6 @@ export async function getDb() {
 		clientPromise = createClientPromise();
 	}
 	const client = await clientPromise;
-	const dbName = env.MONGODB_DB_NAME || 'nutritracker';
+	const dbName = MONGODB_DB_NAME || 'nutritracker';
 	return client.db(dbName);
 }

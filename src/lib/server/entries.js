@@ -1,5 +1,6 @@
 import { ObjectId } from 'mongodb';
 import { getDb } from './db.js';
+import { calculateBmi, calculateCalories } from '../calculations.js';
 
 const COLLECTION_NAME = 'calculations';
 
@@ -16,34 +17,16 @@ const COLLECTION_NAME = 'calculations';
  */
 export function buildCalculationDocument(input) {
 	const type = input.type;
-	const age = Number(input.age);
-	const weightKg = Number(input.weightKg);
-	const heightCm = Number(input.heightCm);
-	const gender = input.gender;
-
 	if (type !== 'bmi' && type !== 'calorie') {
 		return { ok: false, error: 'Invalid calculation type.' };
 	}
-	if (!Number.isFinite(age) || age < 1 || age > 120) {
-		return { ok: false, error: 'Age must be between 1 and 120.' };
-	}
-	if (!Number.isFinite(weightKg) || weightKg < 20 || weightKg > 400) {
-		return { ok: false, error: 'Weight must be between 20 kg and 400 kg.' };
-	}
-	if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 260) {
-		return { ok: false, error: 'Height must be between 50 cm and 260 cm.' };
-	}
-	if (gender !== 'male' && gender !== 'female') {
-		return { ok: false, error: 'Please select a valid gender.' };
-	}
+	const calculated = type === 'bmi' ? calculateBmi(input) : calculateCalories(input);
+	if (!calculated.ok) return calculated;
+	const { age, weightKg, heightCm, gender } = calculated.values;
 
 	const now = new Date().toISOString();
 
 	if (type === 'bmi') {
-		const heightM = heightCm / 100;
-		const bmi = Number((weightKg / (heightM * heightM)).toFixed(1));
-		const category = getBmiCategory(bmi);
-
 		return {
 			ok: true,
 			doc: {
@@ -52,33 +35,14 @@ export function buildCalculationDocument(input) {
 				weightKg,
 				heightCm,
 				gender,
-				result: { bmi, category },
+				result: calculated.result,
 				createdAt: now,
 				updatedAt: now
 			}
 		};
 	}
 
-	const activityLevel = input.activityLevel || 'moderate';
-	const activityFactors = {
-		sedentary: 1.2,
-		light: 1.375,
-		moderate: 1.55,
-		active: 1.725,
-		very_active: 1.9
-	};
-	const factor = activityFactors[activityLevel];
-	if (!factor) {
-		return { ok: false, error: 'Please select a valid activity level.' };
-	}
-
-	// Mifflin-St Jeor formula
-	const sexOffset = gender === 'male' ? 5 : -161;
-	const bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + sexOffset;
-	const calories = Math.round(bmr * factor);
-	const proteinGrams = Math.round((calories * 0.3) / 4);
-	const fatGrams = Math.round((calories * 0.3) / 9);
-	const carbsGrams = Math.round((calories * 0.4) / 4);
+	const activityLevel = calculated.values.activityLevel;
 
 	return {
 		ok: true,
@@ -89,12 +53,7 @@ export function buildCalculationDocument(input) {
 			heightCm,
 			gender,
 			activityLevel,
-			result: {
-				calories,
-				proteinGrams,
-				fatGrams,
-				carbsGrams
-			},
+			result: calculated.result,
 			createdAt: now,
 			updatedAt: now
 		}
@@ -136,6 +95,29 @@ export async function createCalculation(input) {
 			_id: insertResult.insertedId.toString()
 		}
 	};
+}
+
+export async function getCalculationById(id) {
+	if (!ObjectId.isValid(id)) return null;
+	const db = await getDb();
+	const doc = await db.collection(COLLECTION_NAME).findOne({ _id: new ObjectId(id) });
+	return doc ? { ...doc, _id: doc._id.toString() } : null;
+}
+
+export async function updateCalculationById(id, input) {
+	if (!ObjectId.isValid(id)) return { ok: false, error: 'Invalid entry ID.' };
+	const db = await getDb();
+	const collection = db.collection(COLLECTION_NAME);
+	const objectId = new ObjectId(id);
+	const current = await collection.findOne({ _id: objectId });
+	if (!current) return { ok: false, error: 'This calculation no longer exists.' };
+
+	const built = buildCalculationDocument({ ...input, type: current.type });
+	if (!built.ok) return built;
+	const updatedAt = new Date().toISOString();
+	const doc = { ...built.doc, _id: objectId, createdAt: current.createdAt, updatedAt };
+	await collection.replaceOne({ _id: objectId }, doc);
+	return { ok: true, entry: { ...doc, _id: id } };
 }
 
 export async function deleteCalculationById(id) {
