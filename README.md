@@ -7,9 +7,9 @@
 | Projekttitel | Nutritracker |
 | Verfasser/in | Noch einzutragen |
 | GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) |
-| Aktuelle App | Noch nicht deployt; lokal mit `npm run dev` starten |
-| Getestete Version | Lokaler Arbeitsstand; Check und Produktionsbuild erfolgreich |
-| Evaluation | Testplan vorhanden; Sitzungen mit Nutzenden noch offen |
+| Aktuelle App | [Nutritracker auf Netlify](https://nutritracker-pxd2.netlify.app/) |
+| Getestete Version | Deployment auf Netlify; lokale Checks und Produktionsbuild erfolgreich |
+| Evaluation | Informeller Funktionalitäts- und Usability-Selbsttest durchgeführt; keine Messwerte erhoben |
 | Walkthrough-Video | Noch aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
 | Testzugänge | Nicht erforderlich |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
@@ -67,20 +67,20 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Vorgehen bei der Implementierung:** Berechnungen und Validierung liegen in reinen Funktionen. SvelteKit-Form-Actions verarbeiten Eingaben; MongoDB wird ausschliesslich serverseitig verwendet.
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
-- **Deployment:** Noch nicht deployt.
+- **Deployment:** Auf Netlify unter [nutritracker-pxd2.netlify.app](https://nutritracker-pxd2.netlify.app/) deployt. Das GitHub-Repository wurde aus Vorsicht vor der Offenlegung von Zugangsdaten auf privat gestellt. Netlify hat weiterhin Zugriff auf das Repository; der öffentliche App-Link wurde nach Anpassung der Zugriffsfreigabe mit HTTP 200 geprüft. Weitere Deployment-Erfahrungen stehen im Logbuch [`docs/ki-einsatz.md`](docs/ki-einsatz.md).
 - **Besondere Entscheidungen:** Kein TypeScript und keine zusätzlichen npm-Pakete. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Produktionsbuild.
 
 ### 3.5 Validate
 
-- **Getestete Version:** Lokaler Arbeitsstand im Repository.
-- **Ziele der Prüfung:** Technische Routen- und Datenbankverfügbarkeit prüfen; Bedienbarkeit der Rechner und History muss noch mit Teilnehmenden evaluiert werden.
-- **Vorgehen:** `npm run check`, `npm run build`, HTTP-Aufrufe der Routen und ein Datenbank-Smoke-Check mit anschliessender Entfernung des synthetischen Eintrags. Nach der `.env`-Aktualisierung wurde die History erneut aufgerufen und die Datenbankverbindung bestätigt. Kein Nutzertest wurde durchgeführt; der Ablaufplan steht in [`docs/evaluation-plan.md`](docs/evaluation-plan.md).
-- **Stichprobe:** Keine Teilnehmenden dokumentiert.
+- **Getestete Version:** Lokal geprüfter Arbeitsstand und bereitgestellte Netlify-Version.
+- **Ziele der Prüfung:** Technische Routen- und Datenbankverfügbarkeit sowie Bedienbarkeit und erwartetes Verhalten der Rechner und History prüfen.
+- **Vorgehen:** `npm run check`, `npm run build`, HTTP-Aufrufe der lokalen Routen und ein Datenbank-Smoke-Check mit anschliessender Entfernung des synthetischen Eintrags. Zusätzlich testete der/die Nutzende die App informell auf Bedienbarkeit und Funktionalität; die App funktionierte erwartungsgemäss. Die öffentlich erreichbare Netlify-URL wurde nach Anpassung der Zugriffsfreigabe mit HTTP 200 verifiziert. Nach der `.env`-Aktualisierung wurde die History erneut aufgerufen und die Datenbankverbindung bestätigt. Ablauf und Grenzen der Evaluation stehen in [`docs/evaluation-plan.md`](docs/evaluation-plan.md).
+- **Stichprobe:** Ein informeller Test durch den/die Nutzenden; keine unabhängigen Teilnehmenden dokumentiert. Aufgabenzeiten, Fehlerzahlen und einzelne Beobachtungen wurden nicht protokolliert.
 - **Aufgaben/Szenarien:** Für die geplante Evaluation: BMI berechnen, Kalorienbedarf mit Aktivitätslevel berechnen sowie History filtern, einen Eintrag bearbeiten und löschen. Vollständiger Ablauf siehe [`docs/evaluation-plan.md`](docs/evaluation-plan.md).
-- **Kennzahlen & Beobachtungen:** Check und Build waren erfolgreich; die vier Routen antworteten lokal mit HTTP 200. Es liegen keine Kennzahlen zur Bedienbarkeit vor.
+- **Kennzahlen & Beobachtungen:** Check und Build waren erfolgreich; die vier Routen antworteten lokal mit HTTP 200. Der/die Nutzende meldete, dass die App in Bedienbarkeit und Funktionalität erwartungsgemäss funktioniert. Es liegen keine quantitativen Usability-Kennzahlen oder detaillierten Beobachtungsnotizen vor.
 - **Nachweise:** Screenshots unter [`docs/screenshots/`](docs/screenshots/) und technische Prüfergebnisse im Arbeitsprotokoll [`docs/ki-einsatz.md`](docs/ki-einsatz.md). Teilnehmenden- oder Beobachtungsnachweise liegen nicht vor. Datenbankzugriff und leere History wurden nach der `.env`-Aktualisierung per HTTP geprüft.
-- **Zusammenfassung der Resultate:** Die technische Umsetzung lässt sich lokal bauen und die Routen sind erreichbar. Aussagen zur Verständlichkeit und Bedienbarkeit benötigen einen Nutzertest.
-- **Abgeleitete Verbesserungen:** Nutzertest durchführen, visuelle Browserprüfung dokumentieren und Verbesserungen anhand der Beobachtungen priorisieren.
+- **Zusammenfassung der Resultate:** Die technische Umsetzung lässt sich lokal bauen, die Routen und Datenbank wurden geprüft und die veröffentlichte App ist erreichbar. Ein informeller Nutzertest ergab erwartungsgemässes Verhalten. Wegen der kleinen, nicht formal dokumentierten Stichprobe ist dies ein positives frühes Signal, kein belastbarer Usability-Nachweis.
+- **Abgeleitete Verbesserungen:** Für eine aussagekräftigere Evaluation mehrere unabhängige Personen anhand des bestehenden Testplans beobachten, Aufgabenabschluss und Stolperstellen anonymisiert erfassen und daraus priorisierte Verbesserungen ableiten.
 
 ## 4. Erweiterungen [Optional]
 
@@ -107,11 +107,11 @@ KI wurde zur Implementierung und Dokumentation dieses Projekts eingesetzt.
 - **Arbeitsablauf & Aufgabenverteilung:** Projektstand prüfen, Funktionen in kleinen Schritten umsetzen, anschliessend Check und Build ausführen. Es wurden keine weiteren Agenten eingesetzt.
 - **Prompt-Vorgehen & Kontext:** Projektvorgaben und Konventionen aus `AGENTS.md`, README und bereitgestellten Aufgabenunterlagen wurden als Kontext verwendet.
 - **Konfiguration & Werkzeuge:** `AGENTS.md` im Projekt-Root und Protokoll in `docs/ki-einsatz.md`.
-- **Prüfung & Überarbeitung:** Buildfehler aufgrund des projektspezifischen `#lib`-Aliases wurden behoben. Check und Produktionsbuild waren danach erfolgreich. Die visuelle Abnahme steht noch aus.
+- **Prüfung & Überarbeitung:** Buildfehler aufgrund des projektspezifischen `#lib`-Aliases wurden behoben. Check und Produktionsbuild waren danach erfolgreich. Zusätzlich wurden die bereitgestellte Netlify-Version und der öffentliche HTTP-Zugriff geprüft. Ein informeller Funktionalitäts- und Usability-Selbsttest wurde ergänzt; eine systematische Evaluation mit unabhängigen Personen bleibt ein möglicher nächster Schritt.
 
 ### 6.3 Reflexion
 
-Die gemeinsame Berechnungslogik vermeidet Abweichungen zwischen der Anzeige und den gespeicherten MongoDB-Dokumenten. Beim ersten Produktionsbuild wurden veraltete `$lib`-Imports entdeckt und an den im Projekt eingerichteten Alias `#lib` angepasst. Die technische Prüfung liess sich mit vorhandenen Abhängigkeiten durchführen. Eine visuelle Abnahme, ein Nutzertest und ein Deployment fehlen weiterhin; dazu werden keine Resultate erfunden.
+Die gemeinsame Berechnungslogik vermeidet Abweichungen zwischen der Anzeige und den gespeicherten MongoDB-Dokumenten. Beim ersten Produktionsbuild wurden veraltete `$lib`-Imports entdeckt und an den im Projekt eingerichteten Alias `#lib` angepasst. Beim Netlify-Deployment wurde ein Secret-Scan-Fehlalarm für den nicht geheimen Datenbanknamen eingegrenzt, ohne `MONGODB_URI` vom Scan auszunehmen. Die spätere HTTP-Prüfung machte eine separate Zugriffssperre sichtbar (401); nach Freigabe für Personen mit Link war die App öffentlich mit HTTP 200 erreichbar. Der Nutzer meldete erwartungsgemässe Funktionalität und Bedienbarkeit. Diese Kombination aus Build-, Deployment-, Zugriffs- und informeller Nutzungsprüfung verbessert die Nachvollziehbarkeit; quantitative Usability-Aussagen sind mangels protokollierter Aufgaben und Messwerte weiterhin nicht möglich. Die Umstellung des Quellcode-Repositories auf privat reduziert dessen öffentliche Sichtbarkeit, ersetzt aber nicht das Rotieren bereits offengelegter Zugangsdaten und eine Kontrolle der Commit-History.
 
 ## 7. Anhang [Optional]
 

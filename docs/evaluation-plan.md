@@ -1,6 +1,12 @@
 # Evaluation plan
 
-**Status:** Planned; no participant sessions or usability findings have been collected yet.
+**Status:** An informal user check of usability and functionality has been completed; the user reported that the app worked as expected. No independent participant sessions, task timings, error counts, or detailed observation notes were recorded. The protocol below remains available for a more systematic evaluation.
+
+## Initial user check
+
+- **Outcome:** The user tested the app for usability and functionality and reported that it worked as expected.
+- **Scope and limits:** This was an informal check. The number and profile of independent participants, exact task sequence, completion times, and observed errors were not documented, so no broader usability claim is made.
+- **Next step:** If time allows, run the structured tasks below with independent participants and record anonymized observations and task outcomes.
 
 ## Purpose
 
