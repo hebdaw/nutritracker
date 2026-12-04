@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a user-centered improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: Use “As a … I want … so that …” to describe the user value.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes that would make this story complete.
+      placeholder: "- Given …, when …, then …"
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Need and evidence
+      description: Explain who benefits and what observation or project goal supports the request.
+    validations:
+      required: true

@@ -51,6 +51,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
   2. Im BMI Calculator Angaben machen und den BMI samt allgemeiner Kategorie ansehen.
   3. Im Calorie Calculator Angaben und Aktivitätslevel wählen und Kalorien- sowie Makronährstoffschätzungen ansehen.
   4. Gespeicherte Resultate in der History ansehen, nach Typ filtern, bearbeiten und löschen.
+- **Anforderungsartefakte:** Testbare User Stories mit Akzeptanzkriterien stehen in [`docs/user-stories.md`](docs/user-stories.md); der visuelle Hauptablauf ist in [`docs/user-flow.md`](docs/user-flow.md) als Mermaid-Diagramm dokumentiert.
 - **Mockup:** Siehe [Figma-Referenz](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1). Mockup-Screenshots sind nicht im Repository enthalten.
 
 ### 3.4 Prototype
@@ -95,7 +96,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** [GitHub-Repository](https://github.com/hebdaw/nutritracker); Projektregeln in `AGENTS.md`, Projektdokumentation in `README.md`.
-- **Issue-Management:** Für diese Umsetzung sind keine GitHub Issues dokumentiert.
+- **Issue-Management:** User Stories und Status sind in [`docs/backlog.md`](docs/backlog.md) nachvollziehbar. GitHub-Vorlagen für reproduzierbare Fehlerberichte und testbare Feature-Anfragen liegen unter [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/). Die Vorlagen richten den Issue-Prozess ein; sie sind kein Nachweis für bereits erstellte Issues.
 - **Commit-Praxis:** Änderungen sollen in kleinen Schritten mit beschreibenden Commit-Messages festgehalten werden. Geheimnisse und `.env`-Dateien dürfen nicht eingecheckt werden.
 
 ## 6. KI-Deklaration
@@ -121,6 +122,6 @@ Die gemeinsame Berechnungslogik vermeidet Abweichungen zwischen der Anzeige und 
 
 ## 7. Anhang [Optional]
 
-- **Quellen:** Aufgaben- und Projektunterlagen des Moduls Prototyping, SvelteKit- und MongoDB-Dokumentation sowie das eigene Figma-Referenz-Mockup.
+- **Quellen:** Aufgaben- und Projektunterlagen des Moduls Prototyping, Vorlesung 12 «Weitere Tools und Methoden», SvelteKit- und MongoDB-Dokumentation sowie das eigene Figma-Referenz-Mockup.
 - **Testskript & Materialien:** `npm run check`; Szenarien für einen künftigen Nutzertest siehe Kapitel 3.5.
 - **Rohdaten/Auswertung:** Keine Nutzertestdaten erhoben.
