@@ -125,3 +125,10 @@ Die gemeinsame Berechnungslogik vermeidet Abweichungen zwischen der Anzeige und 
 - **Quellen:** Aufgaben- und Projektunterlagen des Moduls Prototyping, Vorlesung 12 «Weitere Tools und Methoden», SvelteKit- und MongoDB-Dokumentation sowie das eigene Figma-Referenz-Mockup.
 - **Testskript & Materialien:** `npm run check`; Szenarien für einen künftigen Nutzertest siehe Kapitel 3.5.
 - **Rohdaten/Auswertung:** Keine Nutzertestdaten erhoben.
+
+## 8. Erweiterung: Health guide, FAQ und lokaler Guide-Bot
+
+- Die neuen Seiten `/learn` und `/faq` bieten allgemeine, englischsprachige Informationen zu ausgewogener Ernährung, Makronährstoffen, Flüssigkeit, Energiebedarf, Bewegung und BMI sowie Antworten zur Nutzung des Prototyps.
+- Ein kleiner deterministischer Guide-Bot ordnet eingegebene Fragen lokalen FAQ-Antworten zu und verlinkt passende Seiten. Er nutzt keinen externen KI-Dienst, uebermittelt keine Fragen und greift nicht auf Berechnungs-History zu.
+- Der Kalorienrechner bietet auswählbare Makro-Beispiele und eine benutzerdefinierte Verteilung, deren ganze Prozentwerte zusammen 100 ergeben müssen. Die Presets sind keine individuellen Empfehlungen. Paleo hat keine standardisierte Makroverteilung; die angezeigte Verteilung ist nur ein editierbares Beispiel.
+- Fachliche Einordnung, Quellen und Grenzen: [`docs/health-content.md`](docs/health-content.md). Die Inhalte ersetzen keine medizinische Beratung.

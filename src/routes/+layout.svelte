@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import Icon from '#lib/components/Icon.svelte';
+	import FAQBot from '#lib/components/FAQBot.svelte';
 
 	let { children } = $props();
 </script>
@@ -18,9 +19,12 @@
 			<a aria-current={page.url.pathname === '/bmi' ? 'page' : undefined} href="/bmi">BMI Calculator</a>
 			<a aria-current={page.url.pathname === '/calorie' ? 'page' : undefined} href="/calorie">Calorie Calculator</a>
 			<a aria-current={page.url.pathname === '/history' ? 'page' : undefined} href="/history">History</a>
+			<a aria-current={page.url.pathname === '/learn' ? 'page' : undefined} href="/learn">Health guide</a>
+			<a aria-current={page.url.pathname === '/faq' ? 'page' : undefined} href="/faq">FAQ</a>
 		</nav>
 	</header>
 	<main>{@render children()}</main>
+	<FAQBot />
 	<footer>Nutritracker <span>•</span> Personal estimates for general guidance</footer>
 </div>
 

@@ -11,7 +11,11 @@ const HISTORY_HEADERS = [
 	'Calories (kcal)',
 	'Protein (g)',
 	'Fat (g)',
-	'Carbohydrates (g)'
+	'Carbohydrates (g)',
+	'Macro approach',
+	'Protein (%)',
+	'Fat (%)',
+	'Carbohydrates (%)'
 ];
 
 function csvCell(value) {
@@ -35,7 +39,11 @@ export function buildHistoryCsv(entries) {
 		entry.result.calories,
 		entry.result.proteinGrams,
 		entry.result.fatGrams,
-		entry.result.carbsGrams
+		entry.result.carbsGrams,
+		entry.result.macros?.preset,
+		entry.result.macros?.proteinPercent,
+		entry.result.macros?.fatPercent,
+		entry.result.macros?.carbsPercent
 	]);
 	const csv = [HISTORY_HEADERS, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
 	return `\uFEFF${csv}`;

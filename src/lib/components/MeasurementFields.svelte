@@ -51,5 +51,6 @@
 	:global(.panel) label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 14px; color: #40564a; font-size: 12px; font-weight: 650; }
 	:global(.panel) label span { color: #89958b; font-weight: 450; }
 	:global(.panel) input, :global(.panel) select { flex-basis: 100%; width: 100%; border: 1px solid #dfe6dc; background: #fbfcfa; color: #263a30; border-radius: 8px; padding: 11px 12px; outline: none; }
+	:global(.panel) input:focus, :global(.panel) select:focus { border-color: #6b9869; box-shadow: 0 0 0 3px #6b98691a; }
 	@media(max-width:420px) { .row { grid-template-columns: 1fr; gap: 0; } .imperial-height { grid-template-columns: 1fr 1fr; gap: 8px; } }
 </style>
