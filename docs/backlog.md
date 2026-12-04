@@ -17,6 +17,6 @@ This lightweight backlog connects the user stories to project follow-up. GitHub 
 | Structured evaluation | Must | Not complete | The earlier informal user check predates the latest guide, bot and macro enhancements. Run evaluation tasks with participants and record anonymized outcomes in `docs/evaluation-plan.md`; do not infer results. |
 | Student-narrated walkthrough video | Must | Not complete | The abgebende Person must record and narrate the video; AI-generated audio is disallowed by the course brief. Use `docs/walkthrough-outline.md`. |
 | Submission identity and repository access | Must | Verify before upload | Replace the README author placeholder with the student’s submission name and confirm `mmeisterhans` and `bkuehnis` can access the private repository. |
-| Repository ZIP | Must | Prepare after final commit | Download the GitHub repository ZIP for the final pushed commit and upload it as a file. |
+| Repository ZIP | Must | Prepared in workspace | `Nutritracker-Abgabe.zip` is generated from the final pushed source; upload it as a file with the student-narrated video. |
 
 Suggested GitHub workflow: open an issue from the matching template, link it to its user story, agree on observable acceptance criteria, assign a priority, then close it with a descriptive commit once the criteria are met.

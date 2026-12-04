@@ -4,7 +4,7 @@ Source: latest project submission instructions provided by the student on 2026-1
 
 | Requirement | Status | Action / evidence |
 |---|---|---|
-| GitHub repository submitted as a ZIP file | Prepare after final commit | Use GitHub **Code → Download ZIP** for the final pushed `main`, or use the accompanying repository archive generated from that exact commit. Confirm it contains the final `README.md`, source, and docs and contains no `.env`. |
+| GitHub repository submitted as a ZIP file | Prepared locally as `Nutritracker-Abgabe.zip` from pushed `main` | Upload the archive in this workspace, or download it again from GitHub **Code → Download ZIP**. It contains the final `README.md`, source, and docs; `.env`, `.git`, and untracked editor settings are excluded. |
 | Prototype presentation submitted as a video file | Student action required | Record and narrate the walkthrough in [`walkthrough-outline.md`](walkthrough-outline.md). The course brief disallows AI-generated audio. |
 | GitHub repository URL entered in the online text field | Ready to copy | `https://github.com/hebdaw/nutritracker` |
 | Test access entered if required | Not applicable | The app has no user accounts or login, so it requires no username or password. A random browser cookie scopes calculation history to that browser. Do not invent or expose credentials. |
