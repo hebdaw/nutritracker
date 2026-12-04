@@ -1,6 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 	import { buildHistoryCsv } from '#lib/csv.js';
+	import Icon from '#lib/components/Icon.svelte';
 	let { data, form } = $props();
 	let filter = $state('all');
 	let entries = $derived(data.entries.filter((entry) => filter === 'all' || entry.type === filter));
@@ -25,10 +26,10 @@
 	<div class="toolbar"><h2>Saved calculations <span>{entries.length}</span></h2><div class="toolbar-actions"><label class="filter">Show <select bind:value={filter}><option value="all">All types</option><option value="bmi">BMI</option><option value="calorie">Calories</option></select></label>{#if entries.length}<button class="export" type="button" onclick={exportCsv}>Export CSV</button>{/if}</div></div>
 	{#if entries.length}
 		<div class="table-wrap"><table><thead><tr><th>Type</th><th>Date</th><th>Details</th><th>Result</th><th><span class="sr-only">Action</span></th></tr></thead><tbody>
-		{#each entries as entry (entry._id)}<tr><td><span class="type">{entry.type === 'bmi' ? 'BMI' : 'Calories'}</span></td><td>{dateLabel(entry.createdAt)}</td><td>{entry.age} years · {entry.heightCm} cm · {entry.weightKg} kg</td><td>{#if entry.type === 'bmi'}{entry.result.bmi} · {entry.result.category}{:else}{entry.result.calories.toLocaleString()} kcal{/if}</td><td class="actions"><a class="edit" href={`/history/${entry._id}/edit`}>Edit</a><form method="POST" action="?/delete" use:enhance><input type="hidden" name="id" value={entry._id} /><button class="delete" aria-label="Delete {entry.type} calculation from {dateLabel(entry.createdAt)}">Delete</button></form></td></tr>{/each}
+		{#each entries as entry (entry._id)}<tr><td><span class="type">{entry.type === 'bmi' ? 'BMI' : 'Calories'}</span></td><td>{dateLabel(entry.createdAt)}</td><td>{entry.age} years · {entry.heightCm} cm · {entry.weightKg} kg</td><td>{#if entry.type === 'bmi'}{entry.result.bmi} · {entry.result.category}{:else}{entry.result.calories.toLocaleString()} kcal{/if}</td><td class="actions"><a class="edit" href={`/history/${entry._id}/edit`}>Edit</a><form method="POST" action="?/delete" use:enhance><input type="hidden" name="id" value={entry._id} /><button class="delete" type="submit" aria-label="Delete {entry.type} calculation from {dateLabel(entry.createdAt)}" onclick={(event) => { if (!window.confirm('Delete this calculation? This action cannot be undone.')) event.preventDefault(); }}>Delete</button></form></td></tr>{/each}
 		</tbody></table></div>
-	{:else if data.databaseAvailable}<div class="empty"><div class="icon">◷</div><h3>No calculations yet</h3><p>Your saved BMI and calorie estimates will show up here.</p><div class="links"><a href="/bmi">Calculate BMI</a><a href="/calorie">Calculate calories</a></div></div>
-	{:else}<div class="empty"><div class="icon">◷</div><h3>History unavailable</h3><p>Reconnect the database to view saved calculations.</p></div>{/if}
+	{:else if data.databaseAvailable}<div class="empty"><div class="icon"><Icon name="history" /></div><h3>No calculations yet</h3><p>Your saved BMI and calorie estimates will show up here.</p><div class="links"><a href="/bmi">Calculate BMI</a><a href="/calorie">Calculate calories</a></div></div>
+	{:else}<div class="empty"><div class="icon"><Icon name="history" /></div><h3>History unavailable</h3><p>Reconnect the database to view saved calculations.</p></div>{/if}
 </section>
 
 <style>

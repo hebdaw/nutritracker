@@ -45,6 +45,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Umgesetzt ist ein zurückhaltendes Layout mit gemeinsamer Top-Navigation, getrennten Rechnerseiten, Dropdowns für feste Optionen und sichtbaren Erfolgs- und Fehlermeldungen. Englisch ist die UI-Sprache.
+- **Überarbeitung anhand des Anpassungs-PDFs:** Die Navigation bleibt auf allen Routen an derselben Position. Die zwei Startseiten-Aktionen sind gleich gestaltete Buttons ohne Pfeile. BMI, Kalorienbedarf und History haben semantisch passende Symbole; abgehakte Ergebnis-Icons wurden ersetzt. Löschaktionen verlangen eine Bestätigung. Die statische Pflanzenillustration wurde durch eine animierte Jonglier-Szene ersetzt, die bei reduzierter Bewegung ruhig steht.
 - **End-to-End-Ablauf:**
   1. Auf der Startseite einen Rechner wählen.
   2. Im BMI Calculator Angaben machen und den BMI samt allgemeiner Kategorie ansehen.
@@ -89,7 +90,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Bedarf:** Nutzende können gespeicherte Berechnungen ausserhalb der App archivieren oder in einer Tabellenkalkulation weiterverwenden.
 - **Lösung:** In der History steht `Export CSV` zur Verfügung, sobald passende Einträge vorhanden sind. Exportiert werden die aktuell gefilterten Zeilen. Der Export bündelt BMI- und Kalorienfelder in einer gemeinsamen Tabelle; für den jeweils anderen Berechnungstyp bleiben die nicht zutreffenden Spalten leer.
 - **Umsetzung:** Die CSV wird im Browser aus den bereits geladenen History-Einträgen erzeugt und heruntergeladen. Es ist kein zusätzlicher Datenbank-Endpunkt und kein npm-Paket nötig. CSV-Zellen werden maskiert und korrekt escaped; UTF-8-BOM und CRLF-Zeilenenden verbessern die Kompatibilität mit Tabellenprogrammen. Der Export enthält dieselben Gesundheits- und Messwerte wie die History und sollte entsprechend vertraulich behandelt werden.
-- **Prüfung:** Der CSV-Formatter wurde mit BMI- und Kalorienbeispielen geprüft: 13 gemeinsame Spalten, korrekte UTF-8-BOM/CRLF-Ausgabe, fehlende typfremde Werte als leere Zellen sowie Escaping von Anführungszeichen und Neutralisierung potenzieller Tabellenformeln. Die History-Route lieferte lokal HTTP 200, die Datenbank war verfügbar und die Schaltfläche wurde gerendert. Der Export folgt dem aktuell gefilterten Eintragssatz. Ein breiter Nutzertest bleibt Teil einer späteren Evaluation.
+- **Prüfung:** Der CSV-Formatter wurde mit BMI- und Kalorienbeispielen geprüft: 13 gemeinsame Spalten, korrekte UTF-8-BOM/CRLF-Ausgabe, fehlende typfremde Werte als leere Zellen sowie Escaping von Anführungszeichen und Neutralisierung potenzieller Tabellenformeln. Die History-Route lieferte lokal HTTP 200, die Datenbank war verfügbar und die Schaltfläche wurde gerendert. Der Export folgt dem aktuell gefilterten Eintragssatz. Die UI-Anpassungen aus dem Feedback wurden mit Check und Produktionsbuild geprüft. Ein breiter Nutzertest bleibt Teil einer späteren Evaluation.
 
 ## 5. Projektorganisation [Optional]
 

@@ -1,6 +1,6 @@
 <script>
-	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
+	import Icon from '#lib/components/Icon.svelte';
 
 	let { children } = $props();
 </script>
@@ -10,8 +10,8 @@
 </svelte:head>
 
 <div class="app-shell">
-	<header class="topbar" class:centered={page.url.pathname === '/'}>
-		<a class="brand" href="/" aria-label="Nutritracker home"><span class="brand-mark" aria-hidden="true">🍏</span> nutritracker</a>
+	<header class="topbar">
+		<a class="brand" href="/" aria-label="Nutritracker home"><span class="brand-mark"><Icon name="apple" size={19} /></span> nutritracker</a>
 		<nav aria-label="Main navigation">
 			<a aria-current={page.url.pathname === '/' ? 'page' : undefined} href="/">Home</a>
 			<a aria-current={page.url.pathname === '/bmi' ? 'page' : undefined} href="/bmi">BMI Calculator</a>
@@ -30,7 +30,7 @@
 	:global(a) { color: inherit; }
 	.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
 	.topbar { width: min(1120px, calc(100% - 48px)); margin: 0 auto; min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #e1e9df; position: relative; }
-	.topbar.centered nav { position: absolute; left: 50%; transform: translateX(-50%); }
+	.topbar nav { position: absolute; left: 50%; transform: translateX(-50%); }
 	.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; font-size: 19px; letter-spacing: -.04em; }
 	.brand-mark { display: grid; place-items: center; border-radius: 11px; width: 34px; height: 34px; background: #d4ed98; font-size: 18px; color: #2b5b2e; }
 	nav { display: flex; align-items: center; gap: 8px; }
@@ -39,5 +39,5 @@
 	main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; flex: 1; padding: 60px 0 72px; }
 	footer { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 20px 0 28px; border-top: 1px solid #e1e9df; color: #819086; font-size: 12px; }
 	footer span { margin: 0 6px; }
-	@media (max-width: 740px) { .topbar { align-items: flex-start; flex-direction: column; padding: 19px 0 14px; gap: 13px; } .topbar.centered nav { position: static; transform: none; align-self: center; } nav { max-width: 100%; overflow-x: auto; } nav a { white-space: nowrap; padding: 9px 10px; } main { padding: 38px 0 50px; } }
+	@media (max-width: 900px) { .topbar { align-items: flex-start; flex-direction: column; padding: 19px 0 14px; gap: 13px; } .topbar nav { position: static; transform: none; align-self: center; } nav { max-width: 100%; overflow-x: auto; } nav a { white-space: nowrap; padding: 9px 10px; } main { padding: 38px 0 50px; } }
 </style>

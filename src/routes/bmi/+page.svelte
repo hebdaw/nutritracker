@@ -1,5 +1,6 @@
 <script>
 	import { enhance } from '$app/forms';
+	import Icon from '#lib/components/Icon.svelte';
 	let { form } = $props();
 </script>
 
@@ -17,8 +18,8 @@
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
 		{#if form?.success && form.entry}
-			<div class="result-icon">✓</div><p class="eyebrow">YOUR ESTIMATE</p><h2>{form.entry.result.bmi}</h2><strong class="category">{form.entry.result.category}</strong><div class="scale"><span style={`--marker: ${Math.min(98, Math.max(2, form.entry.result.bmi / 40 * 100))}%`}></span></div><div class="scale-labels"><span>Underweight<br />&lt;18.5</span><span>Normal<br />18.5–24.9</span><span>Overweight<br />25–29.9</span><span>Obesity<br />30+</span></div><p class="result-note">BMI is a general screening measure and does not diagnose health conditions.</p>
-		{:else}<div class="result-icon">↗</div><p class="eyebrow">YOUR RESULT</p><h2>Your BMI<br />will appear here</h2><p>Complete the form to see your estimate and general range.</p><div class="scale muted"><span></span></div><p class="result-note">This estimate is for general information only.</p>{/if}
+			<div class="result-icon"><Icon name="scale" /></div><p class="eyebrow">YOUR ESTIMATE</p><h2>{form.entry.result.bmi}</h2><strong class="category">{form.entry.result.category}</strong><div class="scale"><span style={`--marker: ${Math.min(98, Math.max(2, form.entry.result.bmi / 40 * 100))}%`}></span></div><div class="scale-labels"><span>Underweight<br />&lt;18.5</span><span>Normal<br />18.5–24.9</span><span>Overweight<br />25–29.9</span><span>Obesity<br />30+</span></div><p class="result-note">BMI is a general screening measure and does not diagnose health conditions.</p>
+		{:else}<div class="result-icon"><Icon name="scale" /></div><p class="eyebrow">YOUR RESULT</p><h2>Your BMI<br />will appear here</h2><p>Complete the form to see your estimate and general range.</p><div class="scale muted"><span></span></div><p class="result-note">This estimate is for general information only.</p>{/if}
 	</aside>
 </div>
 

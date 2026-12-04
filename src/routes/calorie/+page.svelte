@@ -1,6 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 	import { ACTIVITY_LEVELS } from '#lib/calculations.js';
+	import Icon from '#lib/components/Icon.svelte';
 	let { form } = $props();
 </script>
 
@@ -19,8 +20,8 @@
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
 		{#if form?.success && form.entry}
-			<div class="result-icon">✳</div><p class="eyebrow">ESTIMATED DAILY TARGET</p><h2>{form.entry.result.calories.toLocaleString()} <small>kcal</small></h2><p class="macro-intro">Suggested macronutrient split</p><div class="macros"><div><span class="dot protein"></span><span>Protein</span><strong>{form.entry.result.proteinGrams} g</strong></div><div><span class="dot fat"></span><span>Fat</span><strong>{form.entry.result.fatGrams} g</strong></div><div><span class="dot carbs"></span><span>Carbs</span><strong>{form.entry.result.carbsGrams} g</strong></div></div><div class="split"><i></i><i></i><i></i></div><p class="result-note">This is an estimate for weight maintenance. Individual needs can vary.</p>
-		{:else}<div class="result-icon">✳</div><p class="eyebrow">YOUR DAILY ESTIMATE</p><h2>Your energy<br />target will appear here</h2><p>Complete the form to see an estimated calorie target and macro split.</p><div class="skeleton"></div><p class="result-note">Estimates are for general guidance, not a medical plan.</p>{/if}
+			<div class="result-icon"><Icon name="flame" /></div><p class="eyebrow">ESTIMATED DAILY TARGET</p><h2>{form.entry.result.calories.toLocaleString()} <small>kcal</small></h2><p class="macro-intro">Suggested macronutrient split</p><div class="macros"><div><span class="dot protein"></span><span>Protein</span><strong>{form.entry.result.proteinGrams} g</strong></div><div><span class="dot fat"></span><span>Fat</span><strong>{form.entry.result.fatGrams} g</strong></div><div><span class="dot carbs"></span><span>Carbs</span><strong>{form.entry.result.carbsGrams} g</strong></div></div><div class="split"><i></i><i></i><i></i></div><p class="result-note">This is an estimate for weight maintenance. Individual needs can vary.</p>
+		{:else}<div class="result-icon"><Icon name="flame" /></div><p class="eyebrow">YOUR DAILY ESTIMATE</p><h2>Your energy<br />target will appear here</h2><p>Complete the form to see an estimated calorie target and macro split.</p><div class="skeleton"></div><p class="result-note">Estimates are for general guidance, not a medical plan.</p>{/if}
 	</aside>
 </div>
 
