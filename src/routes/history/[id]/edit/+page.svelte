@@ -1,6 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 	import { ACTIVITY_LEVELS } from '#lib/calculations.js';
+	import MeasurementFields from '#lib/components/MeasurementFields.svelte';
 	let { data, form } = $props();
 	let entry = $derived(form?.entry ?? data.entry);
 	let values = $derived(form?.values ?? entry);
@@ -12,9 +13,7 @@
 	<form method="POST" use:enhance class="panel" class:submitted={form?.success}>
 		<input type="hidden" name="type" value={entry.type} />
 		<h2>Your details</h2><p class="helper">The result is recalculated when you save.</p>
-		<label>Age <span>years</span><input name="age" type="number" min="1" max="120" value={values.age ?? ''} required /></label>
-		<div class="row"><label>Weight <span>kg</span><input name="weightKg" type="number" min="20" max="400" step="0.1" value={values.weightKg ?? ''} required /></label><label>Height <span>cm</span><input name="heightCm" type="number" min="50" max="260" step="0.1" value={values.heightCm ?? ''} required /></label></div>
-		<label>Gender<select name="gender" required value={values.gender ?? ''}><option value="" disabled>Select gender</option><option value="female">Female</option><option value="male">Male</option></select></label>
+		<MeasurementFields values={values} />
 		{#if entry.type === 'calorie'}<label>Activity level<select name="activityLevel" required value={values.activityLevel ?? 'moderate'}>{#each ACTIVITY_LEVELS as activity}<option value={activity.value}>{activity.label}</option>{/each}</select></label>{/if}
 		{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
 		{#if form?.success}<p class="notice success" role="status">Calculation updated.</p>{/if}

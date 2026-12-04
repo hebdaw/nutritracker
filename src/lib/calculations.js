@@ -10,11 +10,13 @@ export const ACTIVITY_LEVELS = [
 
 export function validateMeasurements(input, includeActivity = false) {
 	const age = Number(input.age);
-	const weightKg = Number(input.weightKg);
-	const heightCm = Number(input.heightCm);
+	const unitSystem = input.unitSystem ?? 'metric';
+	if (unitSystem !== 'metric' && unitSystem !== 'imperial') return { ok: false, error: 'Please select metric or imperial units.' };
+	const weightKg = unitSystem === 'imperial' ? Number(input.weightLb) / 2.2046226218 : Number(input.weightKg);
+	const heightCm = unitSystem === 'imperial' ? (Number(input.heightFt) * 12 + Number(input.heightIn)) * 2.54 : Number(input.heightCm);
 	if (!Number.isFinite(age) || age < 1 || age > 120) return { ok: false, error: 'Age must be between 1 and 120.' };
-	if (!Number.isFinite(weightKg) || weightKg < 20 || weightKg > 400) return { ok: false, error: 'Weight must be between 20 kg and 400 kg.' };
-	if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 260) return { ok: false, error: 'Height must be between 50 cm and 260 cm.' };
+	if (!Number.isFinite(weightKg) || weightKg < 20 || weightKg > 400) return { ok: false, error: 'Weight must be between 20 and 400 kg (about 44 to 882 lb).' };
+	if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 260) return { ok: false, error: 'Height must be between 50 and 260 cm (about 1 ft 8 in to 8 ft 6 in).' };
 	if (input.gender !== 'male' && input.gender !== 'female') return { ok: false, error: 'Please select a valid gender.' };
 	if (includeActivity && !ACTIVITY_LEVELS.some(({ value }) => value === input.activityLevel)) return { ok: false, error: 'Please select a valid activity level.' };
 	return { ok: true, values: { age, weightKg, heightCm, gender: input.gender } };
