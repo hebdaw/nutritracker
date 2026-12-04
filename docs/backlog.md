@@ -5,12 +5,18 @@ This lightweight backlog connects the user stories to project follow-up. GitHub 
 | Item | Priority | Status | Evidence / next action |
 |---|---|---|---|
 | BMI estimate (US-01) | Must | Implemented | BMI form, result category, validation, and saved history entry |
-| Calories and macros (US-02) | Must | Implemented | Calorie form, activity choice, result breakdown, and saved history entry |
-| Review and filter history (US-03) | Must | Implemented | History list and type filter |
+| Calories and personalized macros (US-02) | Must | Implemented | Server-validated presets/custom percentages; result, MongoDB, edit view and CSV retain the macro split |
+| Review and filter history (US-03) | Must | Implemented | Search, calculation type, date range, sort order, matching empty state and visible-result export |
 | Edit saved calculation (US-04) | Should | Implemented | Edit form recalculates the selected record |
 | Confirm deletion (US-05) | Should | Implemented | Browser confirmation precedes the delete action |
 | Export filtered history (US-06) | Could | Implemented in repository | CSV formatter and filtered export |
-| Structured evaluation | Must | To do | Run the documented tasks with independent participants; record anonymized outcomes and improvements in `docs/evaluation-plan.md` |
-| Walkthrough video | Must | To do | Record the required student-narrated walkthrough using `docs/walkthrough-outline.md` |
+| Metric and imperial units (US-07) | Should | Implemented | BMI, calorie and edit forms convert entered units and persist canonical metric values |
+| Health guide, FAQ and local helper (US-08) | Should | Implemented | `/learn`, searchable `/faq`, and a deterministic bot limited to fixed local answers; sources and safety scope documented |
+| Printable results (US-09) | Could | Implemented | Print action appears after successful BMI and calorie estimates |
+| Browser-scoped calculation history (US-10) | Should | Code implemented; existing data migration pending | HTTP-only random cookie, hashed Mongo owner key, owner-scoped list/read/update/delete. Read-only audit found 9 legacy entries without owner keys; they remain in MongoDB and are hidden by the new code until explicitly migrated. |
+| Structured evaluation | Must | Not complete | The earlier informal user check predates the latest guide, bot and macro enhancements. Run evaluation tasks with participants and record anonymized outcomes in `docs/evaluation-plan.md`; do not infer results. |
+| Student-narrated walkthrough video | Must | Not complete | The abgebende Person must record and narrate the video; AI-generated audio is disallowed by the course brief. Use `docs/walkthrough-outline.md`. |
+| Submission identity and repository access | Must | Verify before upload | Replace the README author placeholder with the student’s submission name and confirm `mmeisterhans` and `bkuehnis` can access the private repository. |
+| Repository ZIP | Must | Prepare after final commit | Download the GitHub repository ZIP for the final pushed commit and upload it as a file. |
 
 Suggested GitHub workflow: open an issue from the matching template, link it to its user story, agree on observable acceptance criteria, assign a priority, then close it with a descriptive commit once the criteria are met.

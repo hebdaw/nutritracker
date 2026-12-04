@@ -1,12 +1,14 @@
 import { fail } from '@sveltejs/kit';
 import { createCalculation } from '#lib/server/entries.js';
+import { getOwnerKey } from '#lib/server/owner.js';
 
 export const actions = {
-	default: async ({ request }) => {
+	default: async ({ request, cookies }) => {
 		const formData = await request.formData();
 		const input = Object.fromEntries(formData);
+		const ownerKey = getOwnerKey(cookies);
 		try {
-			const result = await createCalculation({ ...input, type: 'calorie' });
+			const result = await createCalculation({ ...input, type: 'calorie' }, ownerKey);
 			if (!result.ok) return fail(400, { error: result.error, values: input });
 			return { success: true, entry: result.entry };
 		} catch (error) {

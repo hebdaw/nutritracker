@@ -17,7 +17,7 @@
 		<MacroDistribution values={form?.values} />
 		{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
 		<div class="submit-row"><button type="submit">Enter <span>→</span></button></div>
-		<p class="privacy">Your calculation is saved in your history.</p>
+		<p class="privacy">Saved to a history tied to this browser. Clearing browser data can remove access.</p>
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
 		{#if form?.success}<button class="print-button" type="button" onclick={() => window.print()}>Print result</button>{/if}

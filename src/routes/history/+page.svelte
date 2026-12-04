@@ -27,7 +27,7 @@
 </script>
 
 <svelte:head><title>Calculation History — Nutritracker</title></svelte:head>
-<div class="heading"><div><p class="eyebrow">YOUR RECORDS / 03</p><h1>Calculation history</h1><p>Calculations saved to your Nutritracker history.</p></div><a href="/bmi" class="add">New calculation <span>↗</span></a></div>
+<div class="heading"><div><p class="eyebrow">YOUR RECORDS / 03</p><h1>Calculation history</h1><p>This history is tied to this browser. Clearing browser data can remove access to saved results.</p></div><a href="/bmi" class="add">New calculation <span>↗</span></a></div>
 {#if form?.deleted}<p class="notice success" role="status">Calculation removed.</p>{/if}
 {#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
 {#if !data.databaseAvailable}<div class="notice error" role="status">History is temporarily unavailable. Check your database connection and reload.</div>{/if}

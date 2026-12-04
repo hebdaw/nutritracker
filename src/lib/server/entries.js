@@ -71,23 +71,20 @@ export function getBmiCategory(bmi) {
 	return 'Obesity';
 }
 
-export async function listCalculations(typeFilter = 'all') {
+export async function listCalculations(ownerKey, typeFilter = 'all') {
 	const db = await getDb();
-	const query = typeFilter === 'bmi' || typeFilter === 'calorie' ? { type: typeFilter } : {};
+	const query = { ownerKey, ...(typeFilter === 'bmi' || typeFilter === 'calorie' ? { type: typeFilter } : {}) };
 	const docs = await db.collection(COLLECTION_NAME).find(query).sort({ createdAt: -1 }).toArray();
-	return docs.map((doc) => ({
-		...doc,
-		_id: doc._id.toString()
-	}));
+	return docs.map(({ ownerKey: _ownerKey, ...doc }) => ({ ...doc, _id: doc._id.toString() }));
 }
 
-export async function createCalculation(input) {
+export async function createCalculation(input, ownerKey) {
 	const built = buildCalculationDocument(input);
 	if (!built.ok) {
 		return built;
 	}
 	const db = await getDb();
-	const insertResult = await db.collection(COLLECTION_NAME).insertOne(built.doc);
+	const insertResult = await db.collection(COLLECTION_NAME).insertOne({ ...built.doc, ownerKey });
 	return {
 		ok: true,
 		entry: {
@@ -97,34 +94,37 @@ export async function createCalculation(input) {
 	};
 }
 
-export async function getCalculationById(id) {
+export async function getCalculationById(id, ownerKey) {
 	if (!ObjectId.isValid(id)) return null;
 	const db = await getDb();
-	const doc = await db.collection(COLLECTION_NAME).findOne({ _id: new ObjectId(id) });
-	return doc ? { ...doc, _id: doc._id.toString() } : null;
+	const doc = await db.collection(COLLECTION_NAME).findOne({ _id: new ObjectId(id), ownerKey });
+	if (!doc) return null;
+	const { ownerKey: _ownerKey, ...entry } = doc;
+	return { ...entry, _id: doc._id.toString() };
 }
 
-export async function updateCalculationById(id, input) {
+export async function updateCalculationById(id, input, ownerKey) {
 	if (!ObjectId.isValid(id)) return { ok: false, error: 'Invalid entry ID.' };
 	const db = await getDb();
 	const collection = db.collection(COLLECTION_NAME);
 	const objectId = new ObjectId(id);
-	const current = await collection.findOne({ _id: objectId });
+	const current = await collection.findOne({ _id: objectId, ownerKey });
 	if (!current) return { ok: false, error: 'This calculation no longer exists.' };
 
 	const built = buildCalculationDocument({ ...input, type: current.type });
 	if (!built.ok) return built;
 	const updatedAt = new Date().toISOString();
-	const doc = { ...built.doc, _id: objectId, createdAt: current.createdAt, updatedAt };
-	await collection.replaceOne({ _id: objectId }, doc);
-	return { ok: true, entry: { ...doc, _id: id } };
+	const doc = { ...built.doc, ownerKey, _id: objectId, createdAt: current.createdAt, updatedAt };
+	await collection.replaceOne({ _id: objectId, ownerKey }, doc);
+	const { ownerKey: _ownerKey, ...entry } = doc;
+	return { ok: true, entry: { ...entry, _id: id } };
 }
 
-export async function deleteCalculationById(id) {
+export async function deleteCalculationById(id, ownerKey) {
 	if (!ObjectId.isValid(id)) {
 		return { ok: false, error: 'Invalid entry ID.' };
 	}
 	const db = await getDb();
-	const res = await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id) });
+	const res = await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id), ownerKey });
 	return { ok: res.deletedCount === 1 };
 }

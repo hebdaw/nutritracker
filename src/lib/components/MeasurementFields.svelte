@@ -36,7 +36,7 @@
 	}
 </script>
 
-<label>Age <span>years</span><input name="age" type="number" min="1" max="120" bind:value={age} required /></label>
+<label>Age <span>years</span><input name="age" type="number" min="18" max="120" bind:value={age} required /></label>
 <label>Units<select name="unitSystem" value={unitSystem} onchange={(event) => changeUnits(event.currentTarget.value)}><option value="metric">Metric (kg, cm)</option><option value="imperial">Imperial (lb, ft, in)</option></select></label>
 {#if unitSystem === 'metric'}
 	<div class="row"><label>Weight <span>kg</span><input name="weightKg" type="number" min="20" max="400" step="0.1" bind:value={weightKg} required /></label><label>Height <span>cm</span><input name="heightCm" type="number" min="50" max="260" step="0.1" bind:value={heightCm} required /></label></div>

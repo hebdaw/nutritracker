@@ -1,13 +1,19 @@
 # Walkthrough video outline
 
-The assignment requires a roughly five-minute walkthrough with the student speaking in German, Swiss German, or English. This outline is preparation only; it is not a recording or a substitute for the student's own narration.
+The submission requires a roughly five-minute prototype presentation as a video file. This is a recording plan only: it is not a recording or evidence that the video requirement is complete. The student must speak in German, Swiss German, or English; the course brief disallows AI-generated audio.
 
 | Time | Screen and action | Points to explain |
 |---|---|---|
-| 0:00–0:25 | Home | Introduce Nutritracker and point out the two calculators and History. |
-| 0:25–1:25 | BMI Calculator | Enter fictional values, submit, and explain the BMI value, category, and scale marker. |
-| 1:25–2:40 | Calorie Calculator | Enter fictional values, select activity, submit, and point out calories, protein, fat, and carbs. |
-| 2:40–4:20 | History | Filter saved items, open Edit, change a value and save, then delete an item. |
-| 4:20–5:00 | Home or History | Summarize the workflow and state that the estimates are general guidance, not medical advice. |
+| 0:00–0:25 | Home and navigation | Introduce Nutritracker, its audience, and calculator, history, guide, and FAQ routes. |
+| 0:25–1:05 | BMI Calculator | Use fictional adult values (age 18+); switch units and explain BMI value, adult screening category, and limitations. |
+| 1:05–2:05 | Calorie Calculator | Use fictional adult values; select activity and one macro approach; show percentages and approximate grams; briefly demonstrate custom values adding to 100%. Explain that presets are examples, not personalized advice. |
+| 2:05–3:05 | History | Search/filter/sort results, edit an entry, show saved macro details, export CSV, and confirm deletion of a disposable example. |
+| 3:05–4:05 | Health Guide, FAQ, and bot | Find a health topic and its sources; search an FAQ; ask the local bot one supported question and mention that it is keyword-based, not an AI or medical advisor. |
+| 4:05–5:00 | Wrap-up and limitations | Summarize the prototype, state the no-account/history limitations, and explain that estimates are general information rather than medical advice. |
 
-Before recording, connect MongoDB, make sure each demonstrated workflow works, and use only fictional measurements. The final video still needs to be recorded and spoken by the student; the course brief disallows AI-generated audio.
+## Before recording
+
+- Use the current pushed repository version and verify the deployed URL separately if it will appear in the video.
+- Check the database connection and all workflows to be shown; only use fictional measurements and disposable records.
+- Do not expose `.env`, credentials, personal health data, browser passwords, or unrelated account details on screen.
+- Record the final video file and upload it with the repository ZIP. The student must provide their own narration; do not synthesize narration with AI.

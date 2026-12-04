@@ -1,17 +1,18 @@
 import { error, fail } from '@sveltejs/kit';
 import { getCalculationById, updateCalculationById } from '#lib/server/entries.js';
+import { getOwnerKey } from '#lib/server/owner.js';
 
-export async function load({ params }) {
-	const entry = await getCalculationById(params.id);
+export async function load({ params, cookies }) {
+	const entry = await getCalculationById(params.id, getOwnerKey(cookies));
 	if (!entry) error(404, 'Calculation not found.');
 	return { entry };
 }
 
 export const actions = {
-	default: async ({ request, params }) => {
+	default: async ({ request, params, cookies }) => {
 		const values = Object.fromEntries(await request.formData());
 		try {
-			const result = await updateCalculationById(params.id, values);
+			const result = await updateCalculationById(params.id, values, getOwnerKey(cookies));
 			if (!result.ok) return fail(400, { error: result.error, values });
 			return { success: true, entry: result.entry };
 		} catch (cause) {

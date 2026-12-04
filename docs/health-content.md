@@ -26,4 +26,26 @@ The floating helper is a small, deterministic FAQ matcher. It runs in the browse
 
 ## Macro estimator
 
-Macro presets convert an estimated calorie total into approximate grams using 4 kcal/g for protein and carbohydrate and 9 kcal/g for fat. Custom percentages must be whole numbers of at least 5 and sum to 100. Preset names describe illustrative food-pattern ideas; they are not clinical diet definitions or recommendations. Historical calculations without saved macro percentages retain the legacy 30/30/40 display when edited.
+Macro presets convert an estimated calorie total into approximate grams using 4 kcal/g for protein and carbohydrate and 9 kcal/g for fat. The order below is protein/fat/carbohydrate:
+
+| Preset | Split | Context shown in the calculator |
+|---|---:|---|
+| Balanced starting point | 15/30/55 | Broad illustrative starting point, not a personal target. |
+| Higher protein | 35/30/35 | Example only; people with kidney disease should seek individualized advice. |
+| Lower carbohydrate | 30/45/25 | Broad example; not a treatment plan. |
+| Keto-inspired | 25/70/5 | Rough very-low-carbohydrate example; does not establish ketosis or replace clinical guidance. |
+| Mediterranean-inspired | 20/35/45 | Food-pattern example; the pattern does not require fixed macro percentages. |
+| Paleo-inspired | 30/35/35 | One editable example; Paleo does not define a standard macro ratio. |
+| Custom | User-defined | Whole numbers from 5 to 100; all three values must total exactly 100. |
+
+Preset names describe illustrative food-pattern ideas; they are not clinical diet definitions or recommendations. The calorie estimate is Mifflin–St Jeor BMR multiplied by an activity factor (sedentary 1.2, light 1.375, moderate 1.55, active 1.725, very active 1.9). The estimate is not measured energy expenditure. Historical calculations without saved macro percentages retain the legacy 30/30/40 split when edited.
+
+## Calculation and validation details
+
+- BMI = weight in kg / (height in metres squared), rounded to one decimal. Category bands shown by the app are underweight below 18.5, normal from 18.5 to below 25, overweight from 25 to below 30, and obesity from 30 upward. These are adult screening bands only.
+- Inputs: age 18–120 years; weight 20–400 kg; height 50–260 cm; gender choice `female` or `male`; activity one of the five values above. Imperial measurements are converted to metric before these server-side limits are applied.
+- BMI/energy estimates and preset macro ratios are general education, not diagnosis, treatment or personal prescription. The tool does not model all health, life-stage or medication factors.
+
+## Calculation history and browser identity
+
+The prototype has no sign-in or user account. A random one-year, HTTP-only, SameSite=Lax browser cookie scopes calculation records; MongoDB stores only its SHA-256 owner key, not the raw cookie token. Lists, reads, edits, updates, and deletes are scoped to that key. Clearing browser cookies/site data can permanently remove the browser's access to its saved calculations; users should export results before clearing data. A read-only audit on 2026-12-04 found **9 existing calculations with no owner key**. They are not deleted and are not visible through the new application code; an explicit migration is needed if the owner wants them assigned to a particular browser. No migration was performed because the records cannot be safely attributed to a browser from existing data.
