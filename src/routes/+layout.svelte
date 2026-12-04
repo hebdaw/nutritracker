@@ -1,4 +1,5 @@
 <script>
+	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import Icon from '#lib/components/Icon.svelte';
 
