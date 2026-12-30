@@ -1,2 +1,20 @@
+[build]
+command = "npm run build"
+
+# The SvelteKit Netlify adapter creates the deploy output and functions.
+# Do not set `publish = "build"`; that is not this adapter's output directory.
+
+[context.production]
+command = "npm run build"
+
+[context.deploy-preview]
+command = "npm run build"
+
+[context.branch-deploy]
+command = "npm run build"
+
+[context.staging]
+command = "npm run build"
+
 [build.environment]
-  SECRETS_SCAN_OMIT_KEYS = "MONGODB_DB_NAME"
+SECRETS_SCAN_OMIT_KEYS = "MONGODB_DB_NAME"

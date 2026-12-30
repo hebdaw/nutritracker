@@ -123,6 +123,13 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Issue-Management:** User Stories und Status sind in [`docs/backlog.md`](docs/backlog.md) nachvollziehbar. GitHub-Vorlagen für reproduzierbare Fehlerberichte und testbare Feature-Anfragen liegen unter [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/). Die Vorlagen richten den Issue-Prozess ein; sie sind kein Nachweis für bereits erstellte Issues.
 - **Commit-Praxis:** Änderungen sollen in kleinen Schritten mit beschreibenden Commit-Messages festgehalten werden. Geheimnisse und `.env`-Dateien dürfen nicht eingecheckt werden.
 
+### Netlify Staging-Workflow
+
+- Änderungen für laufende Arbeit auf `staging` pushen. Netlify aktualisiert den Branch-Deploy unter [staging--nutritracker-sfv7.netlify.app](https://staging--nutritracker-sfv7.netlify.app/); Branch-Deploys verbrauchen keine Produktions-Deploy-Credits. Server-Compute und Web-Traffic können weiterhin separat gemessen werden.
+- `main` bleibt der Produktionsbranch. Nur einen geprüften Stand per Pull Request nach `main` mergen; ein Push dorthin kann einen kostenpflichtigen Produktions-Deploy auslösen.
+- Bei reinen Nicht-Code-Änderungen direkt auf `main` `[skip ci]` in die Commit-Message setzen, damit dieser Push keinen Netlify-Deploy startet. Der nächste unmarkierte Push auf `main` löst wieder einen Deploy aus und nimmt auch übersprungene Commits mit.
+- Für diesen SvelteKit-Adapter steht der Build-Befehl in `netlify.toml`; der Adapter verwaltet das Ausgabe-Verzeichnis und die Functions.
+
 ## 6. KI-Deklaration
 
 KI wurde zur Implementierung und Dokumentation dieses Projekts eingesetzt.
