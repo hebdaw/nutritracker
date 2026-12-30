@@ -5,12 +5,12 @@
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | Nutritracker |
-| Verfasser/in | GitHub-Projektinhaber: hebdaw; bürgerlicher Abgabenname muss durch die abgebende Person ergänzt werden |
+| Verfasser/in | GitHub-Projektinhaber: hebdaw; Hebron Dawit |
 | GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; collaborator: `dawitheb`) |
-| Bereitgestellte App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) (der aktuell bereitgestellte Stand wurde bei dieser Abschlussprüfung nicht mit dem Repository abgeglichen) |
+| Bereitgestellte App | [Nutritracker](https://nutritracker-sfv7.netlify.app/) (der aktuell bereitgestellte Stand wurde bei dieser Abschlussprüfung nicht mit dem Repository abgeglichen) |
 | Geprüfter Quellstand | `main` (Abgabeprüfung am 04.12.2026): `npm run check` ohne Svelte-Warnungen, `npm run build` erfolgreich und sechs lokale Routen mit HTTP 200; finaler Deployment-Stand und Datenbank-Schreibtest wurden nicht verifiziert. |
 | Repository-Zugriff | Repository ist privat. Zugriff der Dozierenden `mmeisterhans` und `bkuehnis` muss vor Abgabe bestätigt werden. |
-| Evaluation | Informeller Funktionalitäts- und Usability-Selbsttest durchgeführt; keine Messwerte erhoben |
+| Evaluation | Qualitative Notizen einer Peer-Evaluation mit zwei Testpersonen dokumentiert; URL/Commit und Aufgabenzeiten fehlen (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)) |
 | Walkthrough-Video | Noch durch die abgebende Person aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
 | Testzugänge | Nicht erforderlich (die App hat keine Benutzerkonten) |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
@@ -46,7 +46,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Umgesetzt ist ein zurückhaltendes Layout mit gemeinsamer Top-Navigation, getrennten Rechnerseiten, Dropdowns für feste Optionen und sichtbaren Erfolgs- und Fehlermeldungen. Englisch ist die UI-Sprache.
-- **Überarbeitung anhand des Anpassungs-PDFs:** Die Navigation bleibt auf allen Routen an derselben Position. Die zwei Startseiten-Aktionen sind gleich gestaltete Buttons ohne Pfeile. BMI, Kalorienbedarf und History haben semantisch passende Symbole; abgehakte Ergebnis-Icons wurden ersetzt. Löschaktionen verlangen eine Bestätigung. Die statische Pflanzenillustration wurde durch eine animierte Jonglier-Szene ersetzt, die bei reduzierter Bewegung ruhig steht.
+- **Überarbeitung anhand des Anpassungs-PDFs:** Die Navigation bleibt auf allen Routen an derselben Position. Die zwei Startseiten-Aktionen sind gleich gestaltete Buttons ohne Pfeile. BMI, Kalorienbedarf und History haben semantisch passende Symbole; abgehakte Ergebnis-Icons wurden ersetzt. Löschaktionen verlangen eine Bestätigung. Die Startseiten-Illustration ist statisch; globale Bewegungen werden bei `prefers-reduced-motion` reduziert.
 - **End-to-End-Ablauf:**
   1. Auf der Startseite einen Rechner wählen.
   2. Im BMI Calculator Angaben machen und den BMI samt allgemeiner Kategorie ansehen.
@@ -75,15 +75,15 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ### 3.5 Validate
 
-- **Geprüfter Quellstand:** `main`, Hand-in-Audit vom 04.12.2026; Check und Produktionsbuild erfolgreich, `/`, `/bmi`, `/calorie`, `/history`, `/learn` und `/faq` lokal HTTP 200. Der aktuelle Deploy wurde nicht mit dem Quellstand abgeglichen.
-- **Ziele der Prüfung:** Technische Routen- und Datenbankverfügbarkeit sowie Bedienbarkeit und erwartetes Verhalten der Rechner und History prüfen.
-- **Vorgehen:** `npm run check`, `npm run build` und lokale HTTP-Aufrufe für die sechs Haupt- und Informationsrouten. In diesem Abschlussaudit wurden keine Datenbank-Schreiboperation, kein End-to-End-Formularablauf und keine unabhängige Nutzersitzung ausgeführt.
-- **Stichprobe:** Ein früherer informeller Nutzertest des damaligen Rechnerstands; keine unabhängigen Teilnehmenden, Aufgabenzeiten, Fehlerzahlen oder detaillierten Beobachtungsnotizen. Die zuletzt ergänzten Guide-, FAQ-, Bot- und Makro-Funktionen sind damit nicht evaluiert.
-- **Aufgaben/Szenarien:** Geplante aktuelle Szenarien umfassen BMI, Einheitenwechsel, Kalorien und benutzerdefinierte Makros, History-Suche/Datumsfilter/Edit/Delete/CSV, FAQ-/Bot-Suche, Quellen und Druckansicht. Sie sind im [`Evaluation Plan`](docs/evaluation-plan.md) beschrieben, aber nicht als Nutzerstudie durchgeführt.
-- **Kennzahlen & Beobachtungen:** Technische Checks bestanden; alle sechs geprüften lokalen Routen antworteten mit HTTP 200. Das ist keine Aussage über Interaktions- oder Usability-Ergebnisse.
-- **Nachweise:** Screenshots unter [`docs/screenshots/`](docs/screenshots/) dokumentieren frühere Home-/Rechneransichten und wurden nicht für alle neuen Seiten erneuert. Build-, Check- und HTTP-Ergebnisse sowie Änderungen sind in [`docs/ki-einsatz.md`](docs/ki-einsatz.md) protokolliert.
-- **Zusammenfassung der Resultate:** Der aktuelle Quellstand besteht Check und Build; die sechs lokalen Routen sind erreichbar. Datenbank-Persistenz neuer Makro-Metadaten und Browser-Interaktionen, aktueller Produktionsstand, Repo-Zugriff der Dozierenden und aktuelle Nutzerfreundlichkeit sind nicht in diesem Audit verifiziert. Eine reine Zählung fand 9 ältere MongoDB-Dokumente ohne Browser-Owner-Key; sie wurden weder migriert noch verändert.
-- **Abgeleitete Verbesserungen:** Für eine aussagekräftigere Evaluation mehrere unabhängige Personen anhand des bestehenden Testplans beobachten, Aufgabenabschluss und Stolperstellen anonymisiert erfassen und daraus priorisierte Verbesserungen ableiten.
+- **Geprüfter Quellstand:** Die Peer-Notizen nennen keine damalige URL, keinen Commit und kein Testdatum. Der hier technisch geprüfte lokale Stand war unter `http://127.0.0.1:5173` erreichbar; Basis-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` plus nicht committete Arbeitsänderungen. Es wurde kein Netlify-Deploy ausgelöst.
+- **Ziele & Vorgehen:** Moderierter Think-aloud-Test in der PT-Kleinklasse mit dem Szenario «Ein Trainingstag mit Luca». Geprüft wurden BMI und Einordnung, geschätzter Tagesbedarf bei vier Trainingstagen sowie das Korrigieren eines bestehenden BMI-Eintrags von 80 kg auf 78 kg.
+- **Stichprobe:** Zwei anonym bezeichnete Testpersonen (TP 1 und TP 2). Weitere demografische Angaben wurden nicht übermittelt.
+- **Erfolgsquoten & Dauer:** Die übermittelten Notizen enthalten keine pro Aufgabe erhobenen Werte. Daher sind allein / mit Hilfe / nicht gelöst und Dauer für alle drei Aufgaben jeweils **nicht protokolliert**; keine Quote wird daraus abgeleitet.
+- **Aufgabenstatus:** BMI und Kategorie — nicht protokolliert; Tagesbedarf — nicht protokolliert; bestehenden BMI-Eintrag korrigieren — nicht protokolliert. Die Notizen beschreiben die Grundabläufe insgesamt als grundsätzlich nutzbar, enthalten aber keine individuellen Abschlussdaten.
+- **Qualitative Resultate:** Die Grundabläufe wurden als grundsätzlich nutzbar beschrieben. TP 1 störte die Eingabe in ft/in und fand den Health Guide zu schlicht. Beide Personen empfanden die Animation als störend und wünschten einen Sprachwechsel in der Kopfzeile. Gewünscht wurden ausserdem Basisübungen (TP 1) und ein Trainingsprogramm-Tab (TP 2).
+- **Umgesetzte Änderungen:** Metrische Eingabe (cm) bleibt Standard, ft/in ist optional. Die Startseiten-Illustration ist statisch und globale Übergänge respektieren `prefers-reduced-motion`. Ein EN/DE-Schalter steht links in der Kopfzeile und merkt sich die Auswahl; Kernnavigation, Startseite und zentrale Formulareingaben sind übersetzt. Der Health Guide verwendet farbige Themenmarker und Callouts. Basisübungen und Trainingsprogramm bleiben Backlog.
+- **Technische Prüfwerte:** BMI bei 25, männlich, 80 kg / 180 cm: **24,7**; moderates Aktivitätsniveau: **2'798 kcal/Tag**; bestehender BMI-Eintrag mit 78 kg: **24,1**. Die lokale MongoDB-HTTP-Prüfung bestätigte Create und In-place-Update mit gleicher Eintrags-ID und ohne Duplikat; temporäre Prüfeinträge wurden gelöscht. Check und Build erfolgreich.
+- **Nachweis & Grenzen:** Die anonymisierten Beobachtungen und Issue Map sind in [`docs/evaluation-plan.md`](docs/evaluation-plan.md) festgehalten. Es wurden keine Rohdaten, individuellen Gesundheitsdaten, Aufgabenabschlusswerte oder exakten Zeiten übermittelt. Der lokale technische Test weist den aktuellen Netlify-Deploy nicht nach.
 
 ## 4. Erweiterungen [Optional]
 
@@ -138,7 +138,7 @@ KI wurde zur Implementierung und Dokumentation dieses Projekts eingesetzt.
 - **Arbeitsablauf & Aufgabenverteilung:** Projektstand prüfen, Funktionen in kleinen Schritten umsetzen, anschliessend Check und Build ausführen. Es wurden keine weiteren Agenten eingesetzt.
 - **Prompt-Vorgehen & Kontext:** Projektvorgaben und Konventionen aus `AGENTS.md`, README und bereitgestellten Aufgabenunterlagen wurden als Kontext verwendet.
 - **Konfiguration & Werkzeuge:** `AGENTS.md` im Projekt-Root und Protokoll in `docs/ki-einsatz.md`.
-- **Prüfung & Überarbeitung:** Buildfehler aufgrund des projektspezifischen `#lib`-Aliases wurden behoben. Der finale lokale Check und Produktionsbuild waren erfolgreich, sechs lokale Routen antworteten mit HTTP 200. Die früher bereitgestellte App wurde in dieser finalen Prüfung nicht mit dem neuen Quellstand abgeglichen. Ein früherer informeller Selbsttest bezog sich auf den damaligen Rechnerstand; Guide, Bot, personalisierte Makros und Browser-Isolation benötigen noch eine aktuelle Evaluation.
+- **Prüfung & Überarbeitung:** Buildfehler aufgrund des projektspezifischen `#lib`-Aliases wurden behoben. Der technische Hand-in-Audit prüfte Check, Build und sechs lokale Routen. Die übermittelten Peer-Notizen enthalten qualitative Rückmeldungen zu BMI, Kalorienschätzung und Bearbeiten, aber keine Aufgabenzeiten oder Erfolgsquoten. Die Version der damaligen Netlify-App ist nicht angegeben. Bot, personalisierte Makros und Browser-Isolation benötigen weiterhin eine eigene Evaluation.
 
 ### 6.3 Reflexion
 

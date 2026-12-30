@@ -1,6 +1,7 @@
 import { ObjectId } from 'mongodb';
 import { getDb } from './db.js';
 import { calculateBmi, calculateCalories } from '../calculations.js';
+import { normalizeCalculationInput } from '../calculation-input.js';
 
 const COLLECTION_NAME = 'calculations';
 
@@ -16,6 +17,8 @@ const COLLECTION_NAME = 'calculations';
  * @returns {{ ok: boolean, error?: string, doc?: object }}
  */
 export function buildCalculationDocument(input) {
+	input = normalizeCalculationInput(input);
+	if (!input) return { ok: false, error: 'Invalid form input.' };
 	const type = input.type;
 	if (type !== 'bmi' && type !== 'calorie') {
 		return { ok: false, error: 'Invalid calculation type.' };
@@ -115,7 +118,8 @@ export async function updateCalculationById(id, input, ownerKey) {
 	if (!built.ok) return built;
 	const updatedAt = new Date().toISOString();
 	const doc = { ...built.doc, ownerKey, _id: objectId, createdAt: current.createdAt, updatedAt };
-	await collection.replaceOne({ _id: objectId, ownerKey }, doc);
+	const write = await collection.replaceOne({ _id: objectId, ownerKey }, doc);
+	if (write.matchedCount !== 1) return { ok: false, error: 'This calculation no longer exists.' };
 	const { ownerKey: _ownerKey, ...entry } = doc;
 	return { ok: true, entry: { ...entry, _id: id } };
 }

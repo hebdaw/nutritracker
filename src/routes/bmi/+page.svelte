@@ -2,18 +2,23 @@
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/Icon.svelte';
 	import MeasurementFields from '#lib/components/MeasurementFields.svelte';
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
 	let { form } = $props();
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 </script>
 
 <svelte:head><title>BMI Calculator — Nutritracker</title></svelte:head>
 <div class="page-heading"><a class="back" href="/">← Home</a><p class="eyebrow">BODY METRICS / 01</p><h1>BMI Calculator</h1><p>Enter a few details to estimate your body mass index.</p></div>
 <div class="layout">
 	<form method="POST" use:enhance class="panel" class:submitted={form?.success}>
-		<h2>Your details</h2><p class="helper">All fields are required for this estimate.</p>
+		<h2>{tx('Your details')}</h2><p class="helper">{tx('All fields are required for this estimate.')}</p>
 		<MeasurementFields values={form?.values} />
 		{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
-		<div class="submit-row"><button type="submit">Enter <span>→</span></button></div>
-		<p class="privacy">Saved to a history tied to this browser. Clearing browser data can remove access.</p>
+		{#if form?.success}<p class="notice success" role="status">{tx('BMI saved to your browser history.')}</p>{/if}
+		<div class="submit-row"><button type="submit">{tx('Enter')} <span>→</span></button></div>
+		<p class="privacy">{tx('Saved to a history tied to this browser. Clearing browser data can remove access.')}</p>
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
 		{#if form?.success}<button class="print-button" type="button" onclick={() => window.print()}>Print result</button>{/if}

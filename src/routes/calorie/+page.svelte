@@ -4,20 +4,25 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import MeasurementFields from '#lib/components/MeasurementFields.svelte';
 	import MacroDistribution from '#lib/components/MacroDistribution.svelte';
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
 	let { form } = $props();
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 </script>
 
 <svelte:head><title>Calorie Calculator — Nutritracker</title></svelte:head>
 <div class="page-heading"><a class="back" href="/">← Home</a><p class="eyebrow">DAILY INTAKE / 02</p><h1>Calorie Calculator</h1><p>Estimate your daily energy needs and a balanced macro split.</p></div>
 <div class="layout">
 	<form method="POST" use:enhance class="panel" class:submitted={form?.success}>
-		<h2>Your details</h2><p class="helper">Estimates use the Mifflin–St Jeor equation.</p>
+		<h2>{tx('Your details')}</h2><p class="helper">{tx('Estimates use the Mifflin–St Jeor equation.')}</p>
 		<MeasurementFields values={form?.values} />
 		<label>Activity level<select name="activityLevel" required value={form?.values?.activityLevel ?? 'moderate'}>{#each ACTIVITY_LEVELS as activity}<option value={activity.value}>{activity.label}</option>{/each}</select></label>
 		<MacroDistribution values={form?.values} />
 		{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
-		<div class="submit-row"><button type="submit">Enter <span>→</span></button></div>
-		<p class="privacy">Saved to a history tied to this browser. Clearing browser data can remove access.</p>
+		{#if form?.success}<p class="notice success" role="status">{tx('Calorie estimate saved to your browser history.')}</p>{/if}
+		<div class="submit-row"><button type="submit">{tx('Enter')} <span>→</span></button></div>
+		<p class="privacy">{tx('Saved to a history tied to this browser. Clearing browser data can remove access.')}</p>
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
 		{#if form?.success}<button class="print-button" type="button" onclick={() => window.print()}>Print result</button>{/if}
