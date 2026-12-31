@@ -116,6 +116,10 @@
 				<path d="M310 87c-4-18 5-32 22-32 15 0 24 11 20 29-7-2-13-8-16-16-5 10-14 16-26 19z" fill="#293247"/>
 				<path d="M320 102h4m12 0h4" stroke="#273247" stroke-width="2.5" stroke-linecap="round"/>
 				<path class="doctor-smile" d="M326 113c4 3 8 3 12 0" fill="none" stroke="#a95c58" stroke-width="2" stroke-linecap="round"/>
+				<g class="doctor-lips">
+					<ellipse cx="332" cy="115" rx="4" ry="5" fill="#733e48"/>
+					<path d="M329 118q3 2 6 0" fill="none" stroke="#e58b82" stroke-width="1.5" stroke-linecap="round"/>
+				</g>
 				<g class="doctor-surprise">
 					<path d="M315 94q5-5 10-2m11-1q5-3 10 2" fill="none" stroke="#293247" stroke-width="2.5" stroke-linecap="round"/>
 					<ellipse cx="320" cy="102" rx="4.5" ry="5" fill="#fff"/><ellipse cx="341" cy="102" rx="4.5" ry="5" fill="#fff"/>
@@ -180,7 +184,8 @@
 	.doctor-head { transform-box: view-box; transform-origin: 330px 120px; animation: doctor-react 18s ease-in-out infinite; }
 	.doctor-pupils { transform-box: view-box; transform-origin: 330px 103px; animation: doctor-gaze 18s ease-in-out infinite; }
 	.doctor-surprise { transform-box: view-box; transform-origin: 332px 105px; opacity: 0; animation: face-surprise 18s ease-in-out infinite; }
-	.doctor-smile { animation: face-smile 18s ease-in-out infinite; }
+	.doctor-smile { transform-box: view-box; transform-origin: 332px 113px; animation: face-smile 18s ease-in-out infinite, relief-smile 18s ease-in-out infinite; }
+	.doctor-lips { transform-box: view-box; transform-origin: 332px 115px; opacity: 0; animation: lip-sync 18s ease-in-out infinite; }
 	.relief-bubble { transform-box: view-box; transform-origin: 427px 62px; opacity: 0; animation: relief-speech 18s ease-in-out infinite; }
 	.snack-drop { filter: url(#soft-shadow); }
 	.burger-drop, .soda-drop, .fresh-drop { transform-box: view-box; opacity: 0; }
@@ -288,6 +293,18 @@
 		56% { opacity: 1; }
 		62%, 100% { opacity: 1; }
 	}
+	@keyframes relief-smile {
+		0%, 74%, 100% { transform: scale(1); }
+		79%, 90% { transform: scale(1.28, 1.4); }
+		94% { transform: scale(1); }
+	}
+	@keyframes lip-sync {
+		0%, 74%, 100% { opacity: 0; transform: scaleY(.15); }
+		75% { opacity: 1; transform: scaleY(1); }
+		77% { opacity: 0; transform: scaleY(.15); }
+		79% { opacity: 1; transform: scaleY(.9); }
+		82% { opacity: 0; transform: scaleY(.15); }
+	}
 	@keyframes relief-speech {
 		0%, 71%, 100% { opacity: 0; transform: translateY(4px) scale(.88); }
 		72% { opacity: 0; transform: translateY(4px) scale(.88); }
@@ -338,7 +355,7 @@
 	}
 	@media (max-width: 760px) { .health-scene { height: 240px; } }
 	@media (prefers-reduced-motion: reduce) {
-		.balance-beam, .heart-group, .food-group, .leaf, .doctor, .doctor-arms, .doctor-head, .doctor-pupils, .doctor-surprise, .doctor-smile, .relief-bubble, .burger-drop, .soda-drop, .fresh-drop, .dial-hand, .info-card { animation: none !important; }
+		.balance-beam, .heart-group, .food-group, .leaf, .doctor, .doctor-arms, .doctor-head, .doctor-pupils, .doctor-surprise, .doctor-smile, .doctor-lips, .relief-bubble, .burger-drop, .soda-drop, .fresh-drop, .dial-hand, .info-card { animation: none !important; }
 		.balance-beam { transform: rotate(0); }
 		.doctor-surprise { opacity: 0; }
 		.doctor-smile, .burger-drop, .soda-drop, .fresh-drop { opacity: 1; transform: none; }
