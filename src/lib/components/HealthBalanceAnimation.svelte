@@ -64,8 +64,11 @@
 			<path d="M310 87c-4-18 5-32 22-32 15 0 24 11 20 29-7-2-13-8-16-16-5 10-14 16-26 19z" fill="#293247"/>
 			<path d="M320 102h4m12 0h4" stroke="#273247" stroke-width="2.5" stroke-linecap="round"/>
 			<path d="M326 113c4 3 8 3 12 0" fill="none" stroke="#a95c58" stroke-width="2" stroke-linecap="round"/>
-			<path d="M324 86h15v12h-15z" fill="none" stroke="#287b9e" stroke-width="2" rx="2"/>
-			<path d="M325 89h13m-13 4h13" stroke="#287b9e" stroke-width="1.4"/>
+			<g class="glasses" fill="none" stroke="#287b9e" stroke-width="2">
+				<rect x="312" y="97" width="15" height="11" rx="4" />
+				<rect x="333" y="97" width="15" height="11" rx="4" />
+				<path d="M327 101h6m-27-1-4-2m53 2 4-2" />
+			</g>
 		</g>
 
 		<!-- Central dial and pedestal. -->
