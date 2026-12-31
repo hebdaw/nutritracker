@@ -24,6 +24,11 @@
 			<linearGradient id="beam-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20a9d0"/><stop offset="1" stop-color="#0877ae"/></linearGradient>
 			<linearGradient id="base-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#176eb4"/><stop offset="1" stop-color="#112f80"/></linearGradient>
 			<linearGradient id="coat-white" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe9f4"/></linearGradient>
+			<linearGradient id="bun-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5cd79"/><stop offset=".65" stop-color="#df9c47"/><stop offset="1" stop-color="#b96635"/></linearGradient>
+			<linearGradient id="patty-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79503b"/><stop offset="1" stop-color="#432c28"/></linearGradient>
+			<linearGradient id="soda-shade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b83442"/><stop offset=".45" stop-color="#ed5b59"/><stop offset="1" stop-color="#a72f3b"/></linearGradient>
+			<radialGradient id="apple-shade" cx="32%" cy="25%"><stop stop-color="#b7d875"/><stop offset="1" stop-color="#548e43"/></radialGradient>
+			<linearGradient id="water-shade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bbebf4"/><stop offset=".45" stop-color="#f0fdff"/><stop offset="1" stop-color="#8cc9da"/></linearGradient>
 			<filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".15"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 		</defs>
 		<rect class="backdrop" width="640" height="420" rx="24" fill="url(#scene-bg)"/>
@@ -68,14 +73,14 @@
 		<!-- A snack drops onto the produce tray and briefly tips the balance. -->
 		<g class="snack-drop" filter="url(#soft-shadow)" aria-hidden="true">
 		<g class="burger-drop">
-			<path d="M465 190c1-12 10-19 22-19s21 7 22 19z" fill="#e9a044" stroke="#a85b2d" stroke-width="2"/>
+			<path d="M465 190c1-12 10-19 22-19s21 7 22 19z" fill="url(#bun-shade)" stroke="#a85b2d" stroke-width="2"/>
 			<path d="M468 184c5 3 8-3 13 0s8-3 13 0 9-3 13 0" fill="none" stroke="#4d9a4f" stroke-width="5" stroke-linecap="round"/>
-			<rect x="468" y="188" width="38" height="7" rx="3" fill="#623b32"/>
-			<path d="M466 196c0-4 3-6 7-6h28c5 0 8 2 8 6s-3 6-8 6h-28c-4 0-7-2-7-6z" fill="#edb75e" stroke="#b16e36" stroke-width="2"/>
+			<rect x="468" y="188" width="38" height="7" rx="3" fill="url(#patty-shade)"/>
+			<path d="M466 196c0-4 3-6 7-6h28c5 0 8 2 8 6s-3 6-8 6h-28c-4 0-7-2-7-6z" fill="url(#bun-shade)" stroke="#b16e36" stroke-width="2"/>
 			<circle cx="479" cy="176" r="1.5" fill="#fff1c9"/><circle cx="490" cy="174" r="1.5" fill="#fff1c9"/><circle cx="499" cy="178" r="1.5" fill="#fff1c9"/>
 		</g>
 		<g class="soda-drop">
-			<path d="M511 178h27l-3 26h-21z" fill="#e64e52" stroke="#a72f3b" stroke-width="2" stroke-linejoin="round"/>
+			<path d="M511 178h27l-3 26h-21z" fill="url(#soda-shade)" stroke="#a72f3b" stroke-width="2" stroke-linejoin="round"/>
 			<path d="M514 184h21m-19 14h17" stroke="#ffb9a4" stroke-width="2" opacity=".8"/>
 			<path d="M515 174l4-9 3 1-3 9" fill="none" stroke="#f4f6fb" stroke-width="2.5" stroke-linecap="round"/>
 			<path d="M510 178h29" stroke="#f5d7a2" stroke-width="3" stroke-linecap="round"/>
@@ -83,10 +88,10 @@
 		</g>
 		<!-- Fresh fruit and water arrive on the opposite pan to restore balance. -->
 		<g class="fresh-drop" filter="url(#soft-shadow)" aria-hidden="true">
-			<path d="M84 211c-3-13 5-22 15-21 2-6 10-7 13 0 9 0 14 9 10 21-3 9-11 13-20 13s-16-4-18-13z" fill="#76ad53" stroke="#4e843d" stroke-width="2"/>
+			<path d="M84 211c-3-13 5-22 15-21 2-6 10-7 13 0 9 0 14 9 10 21-3 9-11 13-20 13s-16-4-18-13z" fill="url(#apple-shade)" stroke="#4e843d" stroke-width="2"/>
 			<path d="M103 190c-1-7 2-11 8-13" fill="none" stroke="#5a7940" stroke-width="3" stroke-linecap="round"/>
 			<path d="M111 177c7-6 13-5 16-1-5 5-10 6-16 3" fill="#70a94e"/>
-			<path d="M126 202h20l-2 22h-16z" fill="#dff5f8" stroke="#4689a3" stroke-width="2" stroke-linejoin="round"/>
+			<path d="M126 202h20l-2 22h-16z" fill="url(#water-shade)" stroke="#4689a3" stroke-width="2" stroke-linejoin="round"/>
 			<path d="M128 207h16m-15 10h14" stroke="#7ed2e4" stroke-width="2"/>
 		</g>
 		</a>
@@ -114,7 +119,7 @@
 				<g class="doctor-surprise">
 					<path d="M315 94q5-5 10-2m11-1q5-3 10 2" fill="none" stroke="#293247" stroke-width="2.5" stroke-linecap="round"/>
 					<ellipse cx="320" cy="102" rx="4.5" ry="5" fill="#fff"/><ellipse cx="341" cy="102" rx="4.5" ry="5" fill="#fff"/>
-					<circle cx="320" cy="103" r="2" fill="#273247"/><circle cx="341" cy="103" r="2" fill="#273247"/>
+					<g class="doctor-pupils"><circle cx="320" cy="103" r="2" fill="#273247"/><circle cx="341" cy="103" r="2" fill="#273247"/></g>
 					<ellipse cx="332" cy="115" rx="4" ry="5.5" fill="#733e48"/>
 				</g>
 				<g class="glasses" fill="none" stroke="#287b9e" stroke-width="2">
@@ -169,6 +174,7 @@
 	.doctor { transform-box: view-box; transform-origin: 320px 220px; animation: doctor-recoil 18s ease-in-out infinite; }
 	.doctor-arms { transform-box: view-box; transform-origin: 320px 145px; animation: doctor-arms-react 18s ease-in-out infinite; }
 	.doctor-head { transform-box: view-box; transform-origin: 330px 120px; animation: doctor-react 18s ease-in-out infinite; }
+	.doctor-pupils { transform-box: view-box; transform-origin: 330px 103px; animation: doctor-gaze 18s ease-in-out infinite; }
 	.doctor-surprise { transform-box: view-box; transform-origin: 332px 105px; opacity: 0; animation: face-surprise 18s ease-in-out infinite; }
 	.doctor-smile { animation: face-smile 18s ease-in-out infinite; }
 	.snack-drop { filter: url(#soft-shadow); }
@@ -215,11 +221,11 @@
 		0%, 24% { transform: translateY(0) rotate(0); animation-timing-function: steps(1, end); }
 		100% { transform: translateY(0) rotate(0); }
 		25% { transform: translateY(0) rotate(0); }
-		31% { transform: translateY(-2px) rotate(-.8deg); }
+		31% { transform: translateY(-1.5px) rotate(-.5deg); }
 		45% { transform: translateY(0) rotate(0); animation-timing-function: steps(1, end); }
 		46% { transform: translateY(0) rotate(0); }
-		52% { transform: translateY(-6px) rotate(-2deg); }
-		58% { transform: translateY(-2px) rotate(.8deg); }
+		52% { transform: translateY(-4px) rotate(-1.3deg); }
+		58% { transform: translateY(-1px) rotate(.4deg); }
 		64% { transform: translateY(0) rotate(0); }
 		71% { transform: translateY(0) rotate(0); animation-timing-function: steps(1, end); }
 		72% { transform: translateY(0) rotate(0); }
@@ -230,20 +236,31 @@
 		100% { transform: rotate(0); }
 		25% { transform: rotate(0); }
 		29% { transform: rotate(-2.5deg); }
-		33% { transform: rotate(1.5deg); }
-		35% { transform: rotate(0); }
+		33% { transform: rotate(.8deg); }
+		37% { transform: rotate(0); }
 		45% { transform: rotate(0); animation-timing-function: steps(1, end); }
 		46% { transform: rotate(0); }
-		50% { transform: rotate(-5deg); }
-		54% { transform: rotate(4deg); }
-		58% { transform: rotate(-3deg); }
-		64% { transform: rotate(1deg); }
-		66% { transform: rotate(0); }
+		50% { transform: rotate(-4deg); }
+		55% { transform: rotate(1.4deg); }
+		62% { transform: rotate(0); }
 		71% { transform: rotate(0); animation-timing-function: steps(1, end); }
 		72% { transform: rotate(0); }
-		78% { transform: rotate(2.5deg); }
-		83% { transform: rotate(-1deg); }
-		89% { transform: rotate(0); }
+		78% { transform: rotate(1deg); }
+		84% { transform: rotate(0); }
+	}
+	@keyframes doctor-gaze {
+		0%, 24% { transform: translateX(0); animation-timing-function: steps(1, end); }
+		25% { transform: translateX(0); }
+		31% { transform: translateX(1.5px); }
+		38% { transform: translateX(0); }
+		45% { transform: translateX(0); animation-timing-function: steps(1, end); }
+		46% { transform: translateX(0); }
+		52% { transform: translateX(2px); }
+		64% { transform: translateX(0); }
+		71% { transform: translateX(0); animation-timing-function: steps(1, end); }
+		72% { transform: translateX(0); }
+		78% { transform: translateX(-1.5px); }
+		86% { transform: translateX(0); }
 	}
 	@keyframes face-surprise {
 		0%, 24% { opacity: 0; transform: scale(.82); animation-timing-function: steps(1, end); }
@@ -309,7 +326,7 @@
 	}
 	@media (max-width: 760px) { .health-scene { height: 240px; } }
 	@media (prefers-reduced-motion: reduce) {
-		.balance-beam, .heart-group, .food-group, .leaf, .doctor, .doctor-arms, .doctor-head, .doctor-surprise, .doctor-smile, .burger-drop, .soda-drop, .fresh-drop, .dial-hand, .info-card { animation: none !important; }
+		.balance-beam, .heart-group, .food-group, .leaf, .doctor, .doctor-arms, .doctor-head, .doctor-pupils, .doctor-surprise, .doctor-smile, .burger-drop, .soda-drop, .fresh-drop, .dial-hand, .info-card { animation: none !important; }
 		.balance-beam { transform: rotate(0); }
 		.doctor-surprise { opacity: 0; }
 		.doctor-smile, .burger-drop, .soda-drop, .fresh-drop { opacity: 1; transform: none; }
