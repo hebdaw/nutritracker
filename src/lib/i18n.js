@@ -356,7 +356,8 @@ Object.assign(german, {
 
 Object.assign(german, {
 	'No matching answers': 'Keine passenden Antworten',
-	'Try a shorter search, or clear the search field.': 'Versuche einen kürzeren Suchbegriff oder leere das Suchfeld.'
+	'Try a shorter search, or clear the search field.': 'Versuche einen kürzeren Suchbegriff oder leere das Suchfeld.',
+	'Illustration of a doctor balancing heart health and nutritious food': 'Illustration einer Ärztin oder eines Arztes, die Herzgesundheit und ausgewogene Ernährung in Balance hält'
 });
 
 export function translate(language, text) {
