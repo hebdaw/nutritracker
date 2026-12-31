@@ -1,9 +1,24 @@
 <script>
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 	let { label } = $props();
+	let activeKey = $state(null);
+	let activeInfo = $derived.by(() => {
+		if (!activeKey) return null;
+		const copy = {
+			heart: ['BMI Calculator', 'Learn what your height and weight suggest as a general BMI range.'],
+			food: ['Calorie Calculator', 'Explore an estimated daily calorie target and macro split.'],
+			doctor: ['Health guide', 'Read practical guidance about health and nutrition estimates.'],
+			dial: ['BMI Calculator', 'Open the BMI calculator to explore a body mass estimate.']
+		}[activeKey];
+		return { title: tx(copy[0]), description: tx(copy[1]), action: tx('Click to open') };
+	});
 </script>
 
 <div class="visual health-scene">
-	<svg viewBox="0 0 640 420" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+	<svg viewBox="0 0 640 420" role="group" aria-label={label} xmlns="http://www.w3.org/2000/svg">
 		<defs>
 			<linearGradient id="scene-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce5f8"/><stop offset="1" stop-color="#c6d2ed"/></linearGradient>
 			<linearGradient id="beam-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20a9d0"/><stop offset="1" stop-color="#0877ae"/></linearGradient>
@@ -29,13 +44,16 @@
 			<path d="M420 237h126" stroke="#74d6e7" stroke-width="3" stroke-linecap="round" opacity=".8"/>
 
 		<!-- Heart with an ECG line. -->
+		<a class="hotspot" href="/bmi" aria-label={tx('Open BMI Calculator')} aria-describedby={activeKey === 'heart' ? 'scene-info' : undefined} onmouseenter={() => activeKey = 'heart'} onmouseleave={() => activeKey = null} onfocus={() => activeKey = 'heart'} onblur={() => activeKey = null}>
 		<g class="heart-group" filter="url(#soft-shadow)">
 			<path class="heart" d="M156 211c-7-7-38-29-38-50 0-22 29-29 42-10 13-19 42-12 42 10 0 21-31 43-38 50l-4 4z" fill="#e84462"/>
 			<path d="M126 179h13l5-10 8 22 9-17 6 9h20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 			<path d="M136 198c10 8 28 9 41 0" fill="none" stroke="#ff9bab" stroke-width="2" opacity=".65"/>
 		</g>
+		</a>
 
 		<!-- Produce tray: leaves sway independently while the bowl stays steady. -->
+		<a class="hotspot" href="/calorie" aria-label={tx('Open Calorie Calculator')} aria-describedby={activeKey === 'food' ? 'scene-info' : undefined} onmouseenter={() => activeKey = 'food'} onmouseleave={() => activeKey = null} onfocus={() => activeKey = 'food'} onblur={() => activeKey = null}>
 		<g class="food-group" filter="url(#soft-shadow)">
 			<path d="M428 218h112c-7 19-27 29-56 29s-49-10-56-29z" fill="#ef8f40"/>
 			<path d="M432 220h104" stroke="#ffd27e" stroke-width="4" stroke-linecap="round"/>
@@ -47,9 +65,11 @@
 			<path class="leaf leaf-two" d="M518 202c-2-28-13-40-28-45 0 21 10 36 28 45z" fill="#67ad51"/>
 			<path d="M524 202l20-34m-26 35-16-31" stroke="#b8d976" stroke-width="2" fill="none"/>
 		</g>
+		</a>
 		</g>
 
 		<!-- Doctor, with only a subtle breathing motion. -->
+		<a class="hotspot" href="/learn" aria-label={tx('Open Health guide')} aria-describedby={activeKey === 'doctor' ? 'scene-info' : undefined} onmouseenter={() => activeKey = 'doctor'} onmouseleave={() => activeKey = null} onfocus={() => activeKey = 'doctor'} onblur={() => activeKey = null}>
 		<g class="doctor">
 			<path d="M298 280l-8 63h21l12-53 11 53h22l-7-65z" fill="#243b7e"/>
 			<path d="M287 338h28l-1 10h-35c0-6 3-9 8-10zm46 0h27c7 1 10 5 10 10h-35z" fill="#192b5f"/>
@@ -60,20 +80,24 @@
 			<path d="M293 144l-20 51m72-51 20 52" fill="none" stroke="#b9cce0" stroke-width="2"/>
 			<path d="M301 153c-10 18-7 39 2 50m33-50c9 18 7 39-1 50" fill="none" stroke="#208eae" stroke-width="3" stroke-linecap="round"/>
 			<circle cx="335" cy="205" r="5" fill="#208eae"/>
-			<path d="M310 84c0-15 9-24 20-24s20 9 20 24v20c0 13-9 22-20 22s-20-9-20-22z" fill="#e7aa82"/>
-			<path d="M310 87c-4-18 5-32 22-32 15 0 24 11 20 29-7-2-13-8-16-16-5 10-14 16-26 19z" fill="#293247"/>
-			<path d="M320 102h4m12 0h4" stroke="#273247" stroke-width="2.5" stroke-linecap="round"/>
-			<path d="M326 113c4 3 8 3 12 0" fill="none" stroke="#a95c58" stroke-width="2" stroke-linecap="round"/>
-			<g class="glasses" fill="none" stroke="#287b9e" stroke-width="2">
-				<rect x="312" y="97" width="15" height="11" rx="4" />
-				<rect x="333" y="97" width="15" height="11" rx="4" />
-				<path d="M327 101h6m-27-1-4-2m53 2 4-2" />
+			<g class="doctor-head">
+				<path d="M310 84c0-15 9-24 20-24s20 9 20 24v20c0 13-9 22-20 22s-20-9-20-22z" fill="#e7aa82"/>
+				<path d="M310 87c-4-18 5-32 22-32 15 0 24 11 20 29-7-2-13-8-16-16-5 10-14 16-26 19z" fill="#293247"/>
+				<path d="M320 102h4m12 0h4" stroke="#273247" stroke-width="2.5" stroke-linecap="round"/>
+				<path d="M326 113c4 3 8 3 12 0" fill="none" stroke="#a95c58" stroke-width="2" stroke-linecap="round"/>
+				<g class="glasses" fill="none" stroke="#287b9e" stroke-width="2">
+					<rect x="312" y="97" width="15" height="11" rx="4" />
+					<rect x="333" y="97" width="15" height="11" rx="4" />
+					<path d="M327 101h6m-27-1-4-2m53 2 4-2" />
+				</g>
 			</g>
 		</g>
+		</a>
 
 		<!-- Central dial and pedestal. -->
 		<path d="M287 318l25-66h16l25 66z" fill="url(#base-blue)"/>
 		<path d="M300 311h40" stroke="#60c9df" stroke-width="4" stroke-linecap="round"/>
+		<a class="hotspot" href="/bmi" aria-label={tx('Open BMI Calculator')} aria-describedby={activeKey === 'dial' ? 'scene-info' : undefined} onmouseenter={() => activeKey = 'dial'} onmouseleave={() => activeKey = null} onfocus={() => activeKey = 'dial'} onblur={() => activeKey = null}>
 		<g class="dial" filter="url(#soft-shadow)">
 			<circle cx="320" cy="245" r="58" fill="#147cae"/>
 			<circle cx="320" cy="245" r="48" fill="#f7fbff" stroke="#bce9f0" stroke-width="4"/>
@@ -82,13 +106,28 @@
 			<circle cx="320" cy="245" r="5" fill="#ed546a"/>
 			<path d="M293 271c15 11 39 12 54 0" fill="none" stroke="#b7cfdf" stroke-width="2"/>
 		</g>
+		</a>
 		<path d="M271 354h98" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
 	</svg>
+	{#if activeInfo}
+		<aside class="info-card" id="scene-info" role="tooltip">
+			<strong>{activeInfo.title}</strong>
+			<p>{activeInfo.description}</p>
+			<span>{activeInfo.action} <span aria-hidden="true">→</span></span>
+		</aside>
+	{/if}
 </div>
 
 <style>
 	.health-scene { height: 310px; border-radius: 22px; background: #cbd6ed; overflow: hidden; position: relative; }
 	.health-scene svg { width: 100%; height: 100%; display: block; }
+	.hotspot { cursor: pointer; }
+	.hotspot:focus-visible { outline: none; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #174d82); }
+	.info-card { position: absolute; z-index: 2; left: 16px; bottom: 16px; width: min(250px, calc(100% - 32px)); padding: 13px 15px; border: 1px solid #ffffffb8; border-radius: 12px; color: #243b4d; background: #fffffff2; box-shadow: 0 8px 24px #173e6330; pointer-events: none; animation: card-in .16s ease-out both; }
+	.info-card strong { display: block; font-size: 14px; }
+	.info-card p { margin: 5px 0 8px; font-size: 12px; line-height: 1.4; }
+	.info-card > span { color: #176d91; font-size: 11px; font-weight: 700; }
+	@keyframes card-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 	.balance-beam { transform-box: view-box; transform-origin: 320px 176px; animation: balance-sway 6s ease-in-out infinite; }
 	.heart-group { transform-box: fill-box; transform-origin: center; animation: heart-pulse 1.35s ease-in-out infinite; }
 	.food-group { transform-box: fill-box; transform-origin: center bottom; animation: food-breathe 4s ease-in-out infinite; }
@@ -96,13 +135,15 @@
 	.leaf-one { animation: leaf-sway 3.5s ease-in-out infinite alternate; }
 	.leaf-two { animation: leaf-sway 4.2s ease-in-out -1s infinite alternate-reverse; }
 	.doctor { transform-box: view-box; transform-origin: 320px 220px; animation: doctor-breathe 4.4s ease-in-out infinite; }
+	.doctor-head { transform-box: view-box; transform-origin: 330px 105px; animation: doctor-react 6s ease-in-out infinite; }
 	.dial-hand { transform-box: view-box; transform-origin: 320px 245px; animation: dial-sweep 12s linear infinite; }
 	@keyframes balance-sway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
 	@keyframes heart-pulse { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.035); } 32% { transform: scale(1); } 48% { transform: scale(1.02); } 62% { transform: scale(1); } }
 	@keyframes food-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 	@keyframes leaf-sway { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
 	@keyframes doctor-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+	@keyframes doctor-react { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
 	@keyframes dial-sweep { from { transform: rotate(-8deg); } to { transform: rotate(352deg); } }
 	@media (max-width: 760px) { .health-scene { height: 240px; } }
-	@media (prefers-reduced-motion: reduce) { .balance-beam, .heart-group, .food-group, .leaf, .doctor, .dial-hand { animation: none !important; } }
+	@media (prefers-reduced-motion: reduce) { .balance-beam, .heart-group, .food-group, .leaf, .doctor, .doctor-head, .dial-hand, .info-card { animation: none !important; } }
 </style>
