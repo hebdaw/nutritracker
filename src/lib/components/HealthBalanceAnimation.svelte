@@ -268,9 +268,12 @@
 		52% { transform: translateX(2px); }
 		64% { transform: translateX(0); }
 		71% { transform: translateX(0); animation-timing-function: steps(1, end); }
-		72% { transform: translateX(0); }
-		78% { transform: translateX(-1.5px); }
-		86% { transform: translateX(0); }
+		72% { transform: translate(0, 0); }
+		75% { transform: translate(0, 0); }
+		78% { transform: translate(0, -1.8px); }
+		83% { transform: translate(0, -1.8px); }
+		87% { transform: translate(0, 0); }
+		100% { transform: translate(0, 0); }
 	}
 	@keyframes face-surprise {
 		0%, 24% { opacity: 0; transform: scale(.82); animation-timing-function: steps(1, end); }
