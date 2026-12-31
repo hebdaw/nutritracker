@@ -15,7 +15,7 @@
 	let entries = $derived(data.entries.filter((entry) => {
 		const date = new Date(entry.createdAt).toISOString().slice(0, 10);
 		const term = search.trim().toLowerCase();
-		const searchable = `${entry.type} ${tx(entry.type === 'bmi' ? 'BMI' : 'Calories')} ${entry.result.category ?? ''} ${tx(entry.result.category ?? '')} ${entry.age} ${entry.weightKg} ${entry.heightCm}`.toLowerCase();
+		const searchable = `${entry.type} ${tx(entry.type === 'bmi' ? 'BMI' : 'Calories')} ${entry.result.bmi ?? ''} ${entry.result.calories ?? ''} ${entry.result.category ?? ''} ${tx(entry.result.category ?? '')} ${entry.age} ${entry.weightKg} ${entry.heightCm}`.toLowerCase();
 		return (filter === 'all' || entry.type === filter) && (!term || searchable.includes(term)) && (!startDate || date >= startDate) && (!endDate || date <= endDate);
 	}).sort((a, b) => order === 'newest' ? new Date(b.createdAt) - new Date(a.createdAt) : new Date(a.createdAt) - new Date(b.createdAt)));
 	const dateLabel = (value) => new Intl.DateTimeFormat(locale.value === 'de' ? 'de-CH' : 'en', { dateStyle: 'medium' }).format(new Date(value));

@@ -8,8 +8,8 @@
 </script>
 
 <svelte:head>
-	<title>Nutritracker — simple nutrition estimates</title>
-	<meta name="description" content="Estimate your BMI, daily calories, and macronutrients with Nutritracker." />
+	<title>{tx('Nutritracker — simple nutrition estimates')}</title>
+	<meta name="description" content={tx('Estimate your BMI, daily calories, and macronutrients with Nutritracker.')} />
 </svelte:head>
 
 <section class="hero">

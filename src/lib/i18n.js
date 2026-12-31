@@ -382,6 +382,8 @@ Object.assign(german, {
 	'Local FAQ helper - no AI service': 'Lokale FAQ-Hilfe · kein KI-Dienst',
 	'Open guide helper': 'Ratgeber-Hilfe öffnen',
 	'Send question': 'Frage senden',
+	'Nutritracker — simple nutrition estimates': 'Nutritracker — einfache Ernährungsschätzungen',
+	'Estimate your BMI, daily calories, and macronutrients with Nutritracker.': 'Schätze deinen BMI, täglichen Kalorienbedarf und deine Makronährstoffe mit Nutritracker.',
 	'Nutritracker home': 'Nutritracker Startseite',
 	'Main navigation': 'Hauptnavigation',
 	'inches': 'Zoll',

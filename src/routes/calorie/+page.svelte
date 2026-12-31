@@ -1,6 +1,6 @@
 <script>
 	import { enhance } from '$app/forms';
-	import { ACTIVITY_LEVELS } from '#lib/calculations.js';
+	import { ACTIVITY_LEVELS, MACRO_PRESETS } from '#lib/calculations.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import MeasurementFields from '#lib/components/MeasurementFields.svelte';
 	import MacroDistribution from '#lib/components/MacroDistribution.svelte';
@@ -11,24 +11,24 @@
 	const tx = (text) => translate(locale.value, text);
 </script>
 
-<svelte:head><title>Calorie Calculator — Nutritracker</title></svelte:head>
-<div class="page-heading"><a class="back" href="/">← Home</a><p class="eyebrow">DAILY INTAKE / 02</p><h1>Calorie Calculator</h1><p>Estimate your daily energy needs and a balanced macro split.</p></div>
+<svelte:head><title>{tx('Calorie Calculator')} — Nutritracker</title></svelte:head>
+<div class="page-heading"><a class="back" href="/">← {tx('Home')}</a><p class="eyebrow">{tx('DAILY INTAKE / 02')}</p><h1>{tx('Calorie Calculator')}</h1><p>{tx('Estimate your daily energy needs and a balanced macro split.')}</p></div>
 <div class="layout">
 	<form method="POST" use:enhance class="panel" class:submitted={form?.success}>
 		<h2>{tx('Your details')}</h2><p class="helper">{tx('Estimates use the Mifflin–St Jeor equation.')}</p>
 		<MeasurementFields values={form?.values} />
-		<label>Activity level<select name="activityLevel" required value={form?.values?.activityLevel ?? 'moderate'}>{#each ACTIVITY_LEVELS as activity}<option value={activity.value}>{activity.label}</option>{/each}</select></label>
+		<label>{tx('Activity level')}<select name="activityLevel" required value={form?.values?.activityLevel ?? 'moderate'}>{#each ACTIVITY_LEVELS as activity}<option value={activity.value}>{tx(activity.label)}</option>{/each}</select></label>
 		<MacroDistribution values={form?.values} />
-		{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
+		{#if form?.error}<p class="notice error" role="alert">{tx(form.error)}</p>{/if}
 		{#if form?.success}<p class="notice success" role="status">{tx('Calorie estimate saved to your browser history.')}</p>{/if}
 		<div class="submit-row"><button type="submit">{tx('Enter')} <span>→</span></button></div>
 		<p class="privacy">{tx('Saved to a history tied to this browser. Clearing browser data can remove access.')}</p>
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
-		{#if form?.success}<button class="print-button" type="button" onclick={() => window.print()}>Print result</button>{/if}
+		{#if form?.success}<button class="print-button" type="button" onclick={() => window.print()}>{tx('Print result')}</button>{/if}
 		{#if form?.success && form.entry}
-			<div class="result-icon"><Icon name="flame" /></div><p class="eyebrow">ESTIMATED DAILY TARGET</p><h2>{form.entry.result.calories.toLocaleString()} <small>kcal</small></h2><p class="macro-intro">{form.entry.result.macros?.preset ?? 'balanced'} approach · percentages of estimated energy</p><div class="macros"><div><span class="dot protein"></span><span>Protein · {form.entry.result.macros?.proteinPercent ?? 30}%</span><strong>{form.entry.result.proteinGrams} g</strong></div><div><span class="dot fat"></span><span>Fat · {form.entry.result.macros?.fatPercent ?? 30}%</span><strong>{form.entry.result.fatGrams} g</strong></div><div><span class="dot carbs"></span><span>Carbs · {form.entry.result.macros?.carbsPercent ?? 40}%</span><strong>{form.entry.result.carbsGrams} g</strong></div></div><div class="split"><i style={`width:${form.entry.result.macros?.proteinPercent ?? 30}%`}></i><i style={`width:${form.entry.result.macros?.fatPercent ?? 30}%`}></i><i style={`width:${form.entry.result.macros?.carbsPercent ?? 40}%`}></i></div><p class="result-note">Illustrative macro distribution, not an individualized nutrition prescription. Individual needs can vary.</p>
-		{:else}<div class="result-icon"><Icon name="flame" /></div><p class="eyebrow">YOUR DAILY ESTIMATE</p><h2>Your energy<br />target will appear here</h2><p>Complete the form to see an estimated calorie target and macro split.</p><div class="skeleton"></div><p class="result-note">Estimates are for general guidance, not a medical plan.</p>{/if}
+			<div class="result-icon"><Icon name="flame" /></div><p class="eyebrow">{tx('ESTIMATED DAILY TARGET')}</p><h2>{form.entry.result.calories.toLocaleString(locale.value === 'de' ? 'de-CH' : 'en')} <small>kcal</small></h2><p class="macro-intro">{tx(MACRO_PRESETS.find(({ value }) => value === form.entry.result.macros?.preset)?.label ?? 'Balanced starting point')}</p><div class="macros"><div><span class="dot protein"></span><span>{tx('Protein')} · {form.entry.result.macros?.proteinPercent ?? 30}%</span><strong>{form.entry.result.proteinGrams} g</strong></div><div><span class="dot fat"></span><span>{tx('Fat')} · {form.entry.result.macros?.fatPercent ?? 30}%</span><strong>{form.entry.result.fatGrams} g</strong></div><div><span class="dot carbs"></span><span>{tx('Carbs')} · {form.entry.result.macros?.carbsPercent ?? 40}%</span><strong>{form.entry.result.carbsGrams} g</strong></div></div><div class="split"><i style={`width:${form.entry.result.macros?.proteinPercent ?? 30}%`}></i><i style={`width:${form.entry.result.macros?.fatPercent ?? 30}%`}></i><i style={`width:${form.entry.result.macros?.carbsPercent ?? 40}%`}></i></div><p class="result-note">{tx('Illustrative macro distribution, not an individualized nutrition prescription. Individual needs can vary.')}</p>
+		{:else}<div class="result-icon"><Icon name="flame" /></div><p class="eyebrow">{tx('YOUR DAILY ESTIMATE')}</p><h2>{tx('Your energy')}<br />{tx('target will appear here')}</h2><p>{tx('Complete the form to see an estimated calorie target and macro split.')}</p><div class="skeleton"></div><p class="result-note">{tx('Estimates are for general guidance, not a medical plan.')}</p>{/if}
 	</aside>
 </div>
 

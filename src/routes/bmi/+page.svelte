@@ -9,22 +9,22 @@
 	const tx = (text) => translate(locale.value, text);
 </script>
 
-<svelte:head><title>BMI Calculator — Nutritracker</title></svelte:head>
-<div class="page-heading"><a class="back" href="/">← Home</a><p class="eyebrow">BODY METRICS / 01</p><h1>BMI Calculator</h1><p>Enter a few details to estimate your body mass index.</p></div>
+<svelte:head><title>{tx('BMI Calculator')} — Nutritracker</title></svelte:head>
+<div class="page-heading"><a class="back" href="/">← {tx('Home')}</a><p class="eyebrow">{tx('BODY METRICS / 01')}</p><h1>{tx('BMI Calculator')}</h1><p>{tx('Enter a few details to estimate your body mass index.')}</p></div>
 <div class="layout">
 	<form method="POST" use:enhance class="panel" class:submitted={form?.success}>
 		<h2>{tx('Your details')}</h2><p class="helper">{tx('All fields are required for this estimate.')}</p>
 		<MeasurementFields values={form?.values} />
-		{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
+		{#if form?.error}<p class="notice error" role="alert">{tx(form.error)}</p>{/if}
 		{#if form?.success}<p class="notice success" role="status">{tx('BMI saved to your browser history.')}</p>{/if}
 		<div class="submit-row"><button type="submit">{tx('Enter')} <span>→</span></button></div>
 		<p class="privacy">{tx('Saved to a history tied to this browser. Clearing browser data can remove access.')}</p>
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
-		{#if form?.success}<button class="print-button" type="button" onclick={() => window.print()}>Print result</button>{/if}
+		{#if form?.success}<button class="print-button" type="button" onclick={() => window.print()}>{tx('Print result')}</button>{/if}
 		{#if form?.success && form.entry}
-			<div class="result-icon"><Icon name="scale" /></div><p class="eyebrow">YOUR ESTIMATE</p><h2>{form.entry.result.bmi}</h2><strong class="category">{form.entry.result.category}</strong><div class="scale"><span style={`--marker: ${Math.min(98, Math.max(2, form.entry.result.bmi / 40 * 100))}%`}></span></div><div class="scale-labels"><span>Underweight<br />&lt;18.5</span><span>Normal<br />18.5–24.9</span><span>Overweight<br />25–29.9</span><span>Obesity<br />30+</span></div><p class="result-note">BMI is a general screening measure and does not diagnose health conditions.</p>
-		{:else}<div class="result-icon"><Icon name="scale" /></div><p class="eyebrow">YOUR RESULT</p><h2>Your BMI<br />will appear here</h2><p>Complete the form to see your estimate and general range.</p><div class="scale muted"><span></span></div><p class="result-note">This estimate is for general information only.</p>{/if}
+			<div class="result-icon"><Icon name="scale" /></div><p class="eyebrow">{tx('YOUR ESTIMATE')}</p><h2>{form.entry.result.bmi}</h2><strong class="category">{tx(form.entry.result.category)}</strong><div class="scale"><span style={`--marker: ${Math.min(98, Math.max(2, form.entry.result.bmi / 40 * 100))}%`}></span></div><div class="scale-labels"><span>{tx('Underweight')}<br />&lt;18.5</span><span>{tx('Normal')}<br />18.5–24.9</span><span>{tx('Overweight')}<br />25–29.9</span><span>{tx('Obesity')}<br />30+</span></div><p class="result-note">{tx('BMI is a general screening measure and does not diagnose health conditions.')}</p>
+		{:else}<div class="result-icon"><Icon name="scale" /></div><p class="eyebrow">{tx('YOUR RESULT')}</p><h2>{tx('Your BMI')}<br />{tx('will appear here')}</h2><p>{tx('Complete the form to see your estimate and general range.')}</p><div class="scale muted"><span></span></div><p class="result-note">{tx('This estimate is for general information only.')}</p>{/if}
 	</aside>
 </div>
 
