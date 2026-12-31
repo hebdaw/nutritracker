@@ -374,5 +374,6 @@ Object.assign(german, {
 	'Open the BMI calculator to explore a body mass estimate.': 'Öffne den BMI-Rechner für eine Einschätzung des Body-Mass-Index.',
 	'Click to open': 'Klicken zum Öffnen',
 	'Thank God': 'Gott sei Dank!',
-	'Wow!': 'Wow!'
+	'Wow!': 'Wow!',
+	'WOW!': 'WOW!'
 });
