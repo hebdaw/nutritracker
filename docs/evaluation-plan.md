@@ -25,7 +25,7 @@
 |---|---|---:|---|
 | Height units | TP 1 | 3 | The current source already defaults to metric (kg, cm). The tested version was not identified, so whether the feedback refers to an earlier version is unknown. Keep imperial as an optional choice. |
 | Moving illustration | TP 1, TP 2 | 2 | Removed the movement; the fruit illustration is now static. Global transitions also respect `prefers-reduced-motion`. |
-| Language switch | TP 1, TP 2 | 2 | Added a persistent EN/DE switch at the left of the header. Navigation, homepage, measurement fields and key calculator feedback are translated; some long-form FAQ/guide and result copy remains English. |
+| Language switch | TP 1, TP 2 | 2 | Added a persistent EN/DE switch at the left of the header. History (including edit), FAQ, guide content, navigation and calculator controls now use the selected language. |
 | Health Guide styling | TP 1 | 1 | Added varied accent colours to topic markers and callouts. |
 | Basic exercises | TP 1 | 0 | Optional backlog idea; not part of the current calculator scope. |
 | Workout-program tab | TP 2 | 0 | Optional backlog idea; not part of the current calculator scope. |

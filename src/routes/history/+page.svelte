@@ -2,7 +2,11 @@
 	import { enhance } from '$app/forms';
 	import { buildHistoryCsv } from '#lib/csv.js';
 	import Icon from '#lib/components/Icon.svelte';
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
 	let { data, form } = $props();
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 	let filter = $state('all');
 	let search = $state('');
 	let startDate = $state('');
@@ -11,10 +15,10 @@
 	let entries = $derived(data.entries.filter((entry) => {
 		const date = new Date(entry.createdAt).toISOString().slice(0, 10);
 		const term = search.trim().toLowerCase();
-		const searchable = `${entry.type} ${entry.result.category ?? ''} ${entry.age} ${entry.weightKg} ${entry.heightCm}`.toLowerCase();
+		const searchable = `${entry.type} ${tx(entry.type === 'bmi' ? 'BMI' : 'Calories')} ${entry.result.category ?? ''} ${tx(entry.result.category ?? '')} ${entry.age} ${entry.weightKg} ${entry.heightCm}`.toLowerCase();
 		return (filter === 'all' || entry.type === filter) && (!term || searchable.includes(term)) && (!startDate || date >= startDate) && (!endDate || date <= endDate);
 	}).sort((a, b) => order === 'newest' ? new Date(b.createdAt) - new Date(a.createdAt) : new Date(a.createdAt) - new Date(b.createdAt)));
-	const dateLabel = (value) => new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(value));
+	const dateLabel = (value) => new Intl.DateTimeFormat(locale.value === 'de' ? 'de-CH' : 'en', { dateStyle: 'medium' }).format(new Date(value));
 	function exportCsv() {
 		const blob = new Blob([buildHistoryCsv(entries)], { type: 'text/csv;charset=utf-8' });
 		const url = URL.createObjectURL(blob);
@@ -26,20 +30,20 @@
 	}
 </script>
 
-<svelte:head><title>Calculation History — Nutritracker</title></svelte:head>
-<div class="heading"><div><p class="eyebrow">YOUR RECORDS / 03</p><h1>Calculation history</h1><p>This history is tied to this browser. Clearing browser data can remove access to saved results.</p></div><a href="/bmi" class="add">New calculation <span>↗</span></a></div>
-{#if form?.deleted}<p class="notice success" role="status">Calculation removed.</p>{/if}
-{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
-{#if !data.databaseAvailable}<div class="notice error" role="status">History is temporarily unavailable. Check your database connection and reload.</div>{/if}
+<svelte:head><title>{tx('Calculation History')} — Nutritracker</title></svelte:head>
+<div class="heading"><div><p class="eyebrow">{tx('YOUR RECORDS / 03')}</p><h1>{tx('Calculation history')}</h1><p>{tx('This history is tied to this browser. Clearing browser data can remove access to saved results.')}</p></div><a href="/bmi" class="add">{tx('New calculation')} <span>↗</span></a></div>
+{#if form?.deleted}<p class="notice success" role="status">{tx('Calculation removed.')}</p>{/if}
+{#if form?.error}<p class="notice error" role="alert">{tx(form.error)}</p>{/if}
+{#if !data.databaseAvailable}<div class="notice error" role="status">{tx('History is temporarily unavailable. Check your database connection and reload.')}</div>{/if}
 <section class="panel">
-	<div class="toolbar"><h2>Saved calculations <span>{entries.length}</span></h2><div class="toolbar-actions"><label class="filter">Show <select bind:value={filter}><option value="all">All types</option><option value="bmi">BMI</option><option value="calorie">Calories</option></select></label><label class="filter">Sort <select bind:value={order}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>{#if entries.length}<button class="export" type="button" onclick={exportCsv}>Export CSV</button>{/if}</div></div>
-	<div class="filters"><label>Search records<input type="search" bind:value={search} placeholder="Type, result, age or measurement" /></label><label>From<input type="date" bind:value={startDate} /></label><label>To<input type="date" bind:value={endDate} /></label><button type="button" class="reset" onclick={() => { search = ''; startDate = ''; endDate = ''; filter = 'all'; order = 'newest'; }}>Clear filters</button></div>
+	<div class="toolbar"><h2>{tx('Saved calculations')} <span>{entries.length}</span></h2><div class="toolbar-actions"><label class="filter">{tx('Show')} <select bind:value={filter}><option value="all">{tx('All types')}</option><option value="bmi">BMI</option><option value="calorie">{tx('Calories')}</option></select></label><label class="filter">{tx('Sort')} <select bind:value={order}><option value="newest">{tx('Newest first')}</option><option value="oldest">{tx('Oldest first')}</option></select></label>{#if entries.length}<button class="export" type="button" onclick={exportCsv}>{tx('Export CSV')}</button>{/if}</div></div>
+	<div class="filters"><label>{tx('Search records')}<input type="search" bind:value={search} placeholder={tx('Type, result, age or measurement')} /></label><label>{tx('From')}<input type="date" bind:value={startDate} /></label><label>{tx('To')}<input type="date" bind:value={endDate} /></label><button type="button" class="reset" onclick={() => { search = ''; startDate = ''; endDate = ''; filter = 'all'; order = 'newest'; }}>{tx('Clear filters')}</button></div>
 	{#if entries.length}
-		<div class="table-wrap"><table><thead><tr><th>Type</th><th>Date</th><th>Details</th><th>Result</th><th><span class="sr-only">Action</span></th></tr></thead><tbody>
-		{#each entries as entry (entry._id)}<tr><td><span class="type">{entry.type === 'bmi' ? 'BMI' : 'Calories'}</span></td><td>{dateLabel(entry.createdAt)}</td><td>{entry.age} years · {entry.heightCm} cm · {entry.weightKg} kg</td><td>{#if entry.type === 'bmi'}{entry.result.bmi} · {entry.result.category}{:else}{entry.result.calories.toLocaleString()} kcal<br /><small>{entry.result.macros?.proteinPercent ?? 30}/{entry.result.macros?.fatPercent ?? 30}/{entry.result.macros?.carbsPercent ?? 40}% protein/fat/carbs</small>{/if}</td><td class="actions"><a class="edit" href={`/history/${entry._id}/edit`}>Edit</a><form method="POST" action="?/delete" use:enhance><input type="hidden" name="id" value={entry._id} /><button class="delete" type="submit" aria-label="Delete {entry.type} calculation from {dateLabel(entry.createdAt)}" onclick={(event) => { if (!window.confirm('Delete this calculation? This action cannot be undone.')) event.preventDefault(); }}>Delete</button></form></td></tr>{/each}
+		<div class="table-wrap"><table><thead><tr><th>{tx('Type')}</th><th>{tx('Date')}</th><th>{tx('Details')}</th><th>{tx('Result')}</th><th><span class="sr-only">{tx('Action')}</span></th></tr></thead><tbody>
+		{#each entries as entry (entry._id)}<tr><td><span class="type">{entry.type === 'bmi' ? 'BMI' : tx('Calories')}</span></td><td>{dateLabel(entry.createdAt)}</td><td>{entry.age} {tx('years')} · {entry.heightCm} cm · {entry.weightKg} kg</td><td>{#if entry.type === 'bmi'}{entry.result.bmi} · {tx(entry.result.category)}{:else}{entry.result.calories.toLocaleString(locale.value === 'de' ? 'de-CH' : 'en')} kcal<br /><small>{entry.result.macros?.proteinPercent ?? 30}/{entry.result.macros?.fatPercent ?? 30}/{entry.result.macros?.carbsPercent ?? 40}% {tx('protein')}/{tx('fat')}/{tx('carbohydrate')}</small>{/if}</td><td class="actions"><a class="edit" href={`/history/${entry._id}/edit`}>{tx('Edit')}</a><form method="POST" action="?/delete" use:enhance><input type="hidden" name="id" value={entry._id} /><button class="delete" type="submit" aria-label={`${tx('Delete')} ${entry.type === 'bmi' ? 'BMI' : tx('Calories')} ${tx('calculation from')} ${dateLabel(entry.createdAt)}`} onclick={(event) => { if (!window.confirm(tx('Delete this calculation? This action cannot be undone.'))) event.preventDefault(); }}>{tx('Delete')}</button></form></td></tr>{/each}
 		</tbody></table></div>
-	{:else if data.databaseAvailable}<div class="empty"><div class="icon"><Icon name="history" /></div><h3>{data.entries.length ? 'No matching calculations' : 'No calculations yet'}</h3><p>{data.entries.length ? 'Try changing or clearing your filters.' : 'Your saved BMI and calorie estimates will show up here.'}</p>{#if !data.entries.length}<div class="links"><a href="/bmi">Calculate BMI</a><a href="/calorie">Calculate calories</a></div>{/if}</div>
-	{:else}<div class="empty"><div class="icon"><Icon name="history" /></div><h3>History unavailable</h3><p>Reconnect the database to view saved calculations.</p></div>{/if}
+	{:else if data.databaseAvailable}<div class="empty"><div class="icon"><Icon name="history" /></div><h3>{tx(data.entries.length ? 'No matching calculations' : 'No calculations yet')}</h3><p>{tx(data.entries.length ? 'Try changing or clearing your filters.' : 'Your saved BMI and calorie estimates will show up here.')}</p>{#if !data.entries.length}<div class="links"><a href="/bmi">{tx('Calculate BMI')}</a><a href="/calorie">{tx('Calculate calories')}</a></div>{/if}</div>
+	{:else}<div class="empty"><div class="icon"><Icon name="history" /></div><h3>{tx('History unavailable')}</h3><p>{tx('Reconnect the database to view saved calculations.')}</p></div>{/if}
 </section>
 
 <style>

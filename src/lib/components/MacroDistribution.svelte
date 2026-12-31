@@ -1,5 +1,9 @@
 <script>
 	import { MACRO_PRESETS } from '#lib/calculations.js';
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 	let { values = {} } = $props();
 	let macroPreset = $state('balanced');
 	let proteinPercent = $state(15);
@@ -26,17 +30,17 @@
 </script>
 
 <fieldset class="macro-fieldset">
-	<legend>Macro distribution</legend>
-	<label class="approach">Choose a starting point<select name="macroPreset" value={macroPreset} onchange={(event) => selectPreset(event.currentTarget.value)}>{#each MACRO_PRESETS as preset}<option value={preset.value}>{preset.label}</option>{/each}</select></label>
-	<p class="guidance">{selectedPreset?.guidance}</p>
-	<a class="more" href="/learn#approaches">How to think about these approaches</a>
+	<legend>{tx('Macro distribution')}</legend>
+	<label class="approach">{tx('Choose a starting point')}<select name="macroPreset" value={macroPreset} onchange={(event) => selectPreset(event.currentTarget.value)}>{#each MACRO_PRESETS as preset}<option value={preset.value}>{tx(preset.label)}</option>{/each}</select></label>
+	<p class="guidance">{tx(selectedPreset?.guidance ?? '')}</p>
+	<a class="more" href="/learn#approaches">{tx('How to think about these approaches')}</a>
 	{#if macroPreset === 'custom'}
 		<div class="percentages">
-			<label>Protein %<input type="number" name="proteinPercent" min="5" max="100" step="1" bind:value={proteinPercent} required /></label>
-			<label>Fat %<input type="number" name="fatPercent" min="5" max="100" step="1" bind:value={fatPercent} required /></label>
-			<label>Carbs %<input type="number" name="carbsPercent" min="5" max="100" step="1" bind:value={carbsPercent} required /></label>
+			<label>{tx('Protein %')}<input type="number" name="proteinPercent" min="5" max="100" step="1" bind:value={proteinPercent} required /></label>
+			<label>{tx('Fat %')}<input type="number" name="fatPercent" min="5" max="100" step="1" bind:value={fatPercent} required /></label>
+			<label>{tx('Carbs %')}<input type="number" name="carbsPercent" min="5" max="100" step="1" bind:value={carbsPercent} required /></label>
 		</div>
-		<p class="total" class:valid={total === 100} role="status">Total: {total}% {total === 100 ? '— ready to calculate' : '— must equal 100%'}</p>
+		<p class="total" class:valid={total === 100} role="status">{tx('Total:')} {total}%{tx(total === 100 ? ' — ready to calculate' : ' — must equal 100%')}</p>
 	{/if}
 	<input type="hidden" name="proteinPercent" value={proteinPercent} />
 	<input type="hidden" name="fatPercent" value={fatPercent} />

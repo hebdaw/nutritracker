@@ -1,4 +1,8 @@
 <script>
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 	let query = $state('');
 	const sections = [
 		{ title: 'Using Nutritracker', items: [
@@ -37,22 +41,22 @@
 			{ q: 'Where does the health information come from?', a: 'The guide summarizes general public-health information and links to the World Health Organization, NHS and CDC. Recommendations can vary by country and are updated over time; consult current local guidance.' }
 		] }
 	];
-	let visibleSections = $derived(sections.map((section) => ({ ...section, items: section.items.filter((item) => `${item.q} ${item.a}`.toLowerCase().includes(query.trim().toLowerCase())) })).filter((section) => section.items.length));
+	let visibleSections = $derived(sections.map((section) => ({ ...section, items: section.items.filter((item) => `${item.q} ${item.a} ${tx(item.q)} ${tx(item.a)}`.toLowerCase().includes(query.trim().toLowerCase())) })).filter((section) => section.items.length));
 	let resultCount = $derived(visibleSections.reduce((count, section) => count + section.items.length, 0));
 </script>
 
 <svelte:head>
-	<title>Nutrition and health FAQs — Nutritracker</title>
-	<meta name="description" content="Answers about Nutritracker calculators, nutrition basics, BMI, calorie estimates and using health information safely." />
+	<title>{tx('Nutrition and health FAQs')} — Nutritracker</title>
+	<meta name="description" content={tx('Answers about Nutritracker calculators, nutrition basics, BMI, calorie estimates and using health information safely.')} />
 </svelte:head>
 
-<section class="intro"><p class="eyebrow">HELP &amp; EXPLANATIONS</p><h1>Questions, answered.</h1><p>Learn how to use Nutritracker and understand what general nutrition estimates can and cannot tell you.</p><a href="/learn">Explore the health and nutrition guide <span aria-hidden="true">→</span></a></section>
-<section class="faq-panel" aria-label="Frequently asked questions">
-	<label class="search">Search questions<input type="search" bind:value={query} placeholder="Try “BMI”, “units” or “protein”" /><span>{resultCount} answers</span></label>
-	{#each visibleSections as section}<section class="faq-section"><h2>{section.title}</h2>{#each section.items as item}<details><summary>{item.q}</summary><p>{item.a}</p></details>{/each}</section>{/each}
-	{#if !resultCount}<div class="empty"><h2>No matching answers</h2><p>Try a shorter search, or clear the search field.</p><button type="button" onclick={() => query = ''}>Clear search</button></div>{/if}
+<section class="intro"><p class="eyebrow">{tx('HELP & EXPLANATIONS')}</p><h1>{tx('Questions, answered.')}</h1><p>{tx('Learn how to use Nutritracker and understand what general nutrition estimates can and cannot tell you.')}</p><a href="/learn">{tx('Explore the health and nutrition guide')} <span aria-hidden="true">→</span></a></section>
+<section class="faq-panel" aria-label={tx('Frequently asked questions')}>
+	<label class="search">{tx('Search questions')}<input type="search" bind:value={query} placeholder={tx('Try “BMI”, “units” or “protein”')} /><span>{resultCount} {tx('answers')}</span></label>
+	{#each visibleSections as section}<section class="faq-section"><h2>{tx(section.title)}</h2>{#each section.items as item}<details><summary>{tx(item.q)}</summary><p>{tx(item.a)}</p></details>{/each}</section>{/each}
+	{#if !resultCount}<div class="empty"><h2>{tx('No matching answers')}</h2><p>{tx('Try a shorter search, or clear the search field.')}</p><button type="button" onclick={() => query = ''}>{tx('Clear search')}</button></div>{/if}
 </section>
-<aside class="medical-note"><strong>Need personal advice?</strong><p>These pages provide general information. For advice about symptoms, a health condition, pregnancy, medication or a personal nutrition plan, speak with a qualified healthcare professional.</p></aside>
+<aside class="medical-note"><strong>{tx('Need personal advice?')}</strong><p>{tx('These pages provide general information. For advice about symptoms, a health condition, pregnancy, medication or a personal nutrition plan, speak with a qualified healthcare professional.')}</p></aside>
 
 <style>
 	.intro { padding: 14px 0 32px; max-width: 720px; }.eyebrow { color: #74906e; font-size: 10px; font-weight: 750; letter-spacing: .14em; }.intro h1 { margin: 0 0 12px; font-size: clamp(38px, 6vw, 58px); letter-spacing: -.065em; }.intro > p:not(.eyebrow) { max-width: 630px; color: #718077; line-height: 1.7; }.intro a { display: inline-block; margin-top: 7px; color: #426849; font-size: 13px; font-weight: 700; text-decoration: none; }.intro a span { margin-left: 7px; }.faq-panel { background: #fff; border: 1px solid #e7ece4; border-radius: 16px; padding: 26px; }.search { display: grid; grid-template-columns: 1fr auto; gap: 9px 14px; color: #40564a; font-size: 12px; font-weight: 650; }.search input { grid-column: 1 / -1; width: 100%; padding: 13px 14px; border: 1px solid #dfe6dc; border-radius: 9px; background: #fbfcfa; color: #263a30; }.search span { align-self: end; grid-column: 2; grid-row: 1; color: #839184; font-weight: 450; }.faq-section { padding-top: 27px; }.faq-section h2 { padding-bottom: 11px; border-bottom: 1px solid #e9eee6; font-size: 17px; }.faq-section details { border-bottom: 1px solid #eef1ec; padding: 16px 2px; }.faq-section summary { cursor: pointer; color: #294737; font-size: 14px; font-weight: 650; line-height: 1.5; }.faq-section details p { max-width: 820px; margin: 12px 0 0; color: #718077; font-size: 13px; line-height: 1.75; }.faq-section details[open] summary { color: #527b4c; }.empty { padding: 34px 5px; text-align: center; color: #718077; }.empty h2 { color: #294737; }.empty button { border: 1px solid #dce6d8; border-radius: 8px; padding: 9px 12px; background: #f1f5ed; color: #46694d; cursor: pointer; }.medical-note { margin-top: 20px; padding: 18px 20px; border-radius: 12px; background: #edf3e8; color: #49634c; }.medical-note p { margin: 7px 0 0; font-size: 12px; line-height: 1.7; }

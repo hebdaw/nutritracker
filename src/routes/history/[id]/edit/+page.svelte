@@ -3,29 +3,33 @@
 	import { ACTIVITY_LEVELS } from '#lib/calculations.js';
 	import MeasurementFields from '#lib/components/MeasurementFields.svelte';
 	import MacroDistribution from '#lib/components/MacroDistribution.svelte';
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
 	let { data, form } = $props();
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 	let entry = $derived(form?.entry ?? data.entry);
 	let values = $derived(form?.values ?? { ...entry, macroPreset: entry.result?.macros?.preset ?? 'custom', proteinPercent: entry.result?.macros?.proteinPercent ?? 30, fatPercent: entry.result?.macros?.fatPercent ?? 30, carbsPercent: entry.result?.macros?.carbsPercent ?? 40 });
 </script>
 
-<svelte:head><title>Edit calculation — Nutritracker</title></svelte:head>
-<div class="page-heading"><a class="back" href="/history">← Calculation history</a><p class="eyebrow">EDIT SAVED RESULT</p><h1>Edit {entry.type === 'bmi' ? 'BMI' : 'calorie'} calculation</h1><p>Update the details and save a recalculated result.</p></div>
+<svelte:head><title>{tx('Edit calculation')} — Nutritracker</title></svelte:head>
+<div class="page-heading"><a class="back" href="/history">← {tx('Calculation history')}</a><p class="eyebrow">{tx('EDIT SAVED RESULT')}</p><h1>{tx('Edit calculation')} · {entry.type === 'bmi' ? 'BMI' : tx('Calories')}</h1><p>{tx('Update the details and save a recalculated result.')}</p></div>
 <div class="layout">
 	<form method="POST" use:enhance class="panel" class:submitted={form?.success}>
 		<input type="hidden" name="type" value={entry.type} />
-		<h2>Your details</h2><p class="helper">The result is recalculated when you save.</p>
+		<h2>{tx('Your details')}</h2><p class="helper">{tx('The result is recalculated when you save.')}</p>
 		<MeasurementFields values={values} />
-		{#if entry.type === 'calorie'}<label>Activity level<select name="activityLevel" required value={values.activityLevel ?? 'moderate'}>{#each ACTIVITY_LEVELS as activity}<option value={activity.value}>{activity.label}</option>{/each}</select></label><MacroDistribution values={values} />{/if}
-		{#if form?.error}<p class="notice error" role="alert">{form.error}</p>{/if}
-		{#if form?.success}<p class="notice success" role="status">Calculation updated.</p>{/if}
-		<div class="submit-row"><button type="submit">Save changes <span>→</span></button></div>
+		{#if entry.type === 'calorie'}<label>{tx('Activity level')}<select name="activityLevel" required value={values.activityLevel ?? 'moderate'}>{#each ACTIVITY_LEVELS as activity}<option value={activity.value}>{tx(activity.label)}</option>{/each}</select></label><MacroDistribution values={values} />{/if}
+		{#if form?.error}<p class="notice error" role="alert">{tx(form.error)}</p>{/if}
+		{#if form?.success}<p class="notice success" role="status">{tx('Calculation updated.')}</p>{/if}
+		<div class="submit-row"><button type="submit">{tx('Save changes')} <span>→</span></button></div>
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
-		<div class="result-icon">{entry.type === 'bmi' ? '↗' : '✳'}</div><p class="eyebrow">UPDATED ESTIMATE</p>
-		{#if entry.type === 'bmi'}<h2 class="bmi-value">{entry.result.bmi}</h2><strong class="category">{entry.result.category}</strong><div class="scale"><span style={`--marker: ${Math.min(98, Math.max(2, entry.result.bmi / 40 * 100))}%`}></span></div><div class="scale-labels"><span>Underweight<br />&lt;18.5</span><span>Normal<br />18.5–24.9</span><span>Overweight<br />25–29.9</span><span>Obesity<br />30+</span></div>
-		{:else}<h2>{entry.result.calories.toLocaleString()} <small>kcal</small></h2><div class="macros"><p>Protein <strong>{entry.result.proteinGrams} g</strong></p><p>Fat <strong>{entry.result.fatGrams} g</strong></p><p>Carbs <strong>{entry.result.carbsGrams} g</strong></p></div>{/if}
-		{#if entry.type === 'calorie'}<p class="macro-summary">Macro split: {entry.result.macros?.proteinPercent ?? 30}% protein · {entry.result.macros?.fatPercent ?? 30}% fat · {entry.result.macros?.carbsPercent ?? 40}% carbohydrate</p>{/if}
-		<p class="result-note">Saved estimates are general guidance and not medical advice.</p>
+		<div class="result-icon">{entry.type === 'bmi' ? '↗' : '✳'}</div><p class="eyebrow">{tx('UPDATED ESTIMATE')}</p>
+		{#if entry.type === 'bmi'}<h2 class="bmi-value">{entry.result.bmi}</h2><strong class="category">{tx(entry.result.category)}</strong><div class="scale"><span style={`--marker: ${Math.min(98, Math.max(2, entry.result.bmi / 40 * 100))}%`}></span></div><div class="scale-labels"><span>{tx('Underweight')}<br />&lt;18.5</span><span>{tx('Normal')}<br />18.5–24.9</span><span>{tx('Overweight')}<br />25–29.9</span><span>{tx('Obesity')}<br />30+</span></div>
+		{:else}<h2>{entry.result.calories.toLocaleString(locale.value === 'de' ? 'de-CH' : 'en')} <small>kcal</small></h2><div class="macros"><p>{tx('Protein')} <strong>{entry.result.proteinGrams} g</strong></p><p>{tx('Fat')} <strong>{entry.result.fatGrams} g</strong></p><p>{tx('Carbs')} <strong>{entry.result.carbsGrams} g</strong></p></div>{/if}
+		{#if entry.type === 'calorie'}<p class="macro-summary">{tx('Macro split:')} {entry.result.macros?.proteinPercent ?? 30}% {tx('protein')} · {entry.result.macros?.fatPercent ?? 30}% {tx('fat')} · {entry.result.macros?.carbsPercent ?? 40}% {tx('carbohydrate')}</p>{/if}
+		<p class="result-note">{tx('Saved estimates are general guidance and not medical advice.')}</p>
 	</aside>
 </div>
 
