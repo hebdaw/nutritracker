@@ -160,118 +160,119 @@
 	.info-card p { margin: 5px 0 8px; font-size: 12px; line-height: 1.4; }
 	.info-card > span { color: #176d91; font-size: 11px; font-weight: 700; }
 	@keyframes card-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-	.balance-beam { transform-box: view-box; transform-origin: 320px 176px; animation: balance-sway 20s ease-in-out infinite; }
+	.balance-beam { transform-box: view-box; transform-origin: 320px 176px; animation: balance-sway 18s ease-in-out infinite; }
 	.heart-group { transform-box: fill-box; transform-origin: center; animation: heart-pulse 1.35s ease-in-out infinite; }
 	.food-group { transform-box: fill-box; transform-origin: center bottom; animation: food-breathe 4s ease-in-out infinite; }
 	.leaf { transform-box: fill-box; transform-origin: 0% 100%; }
 	.leaf-one { animation: leaf-sway 3.5s ease-in-out infinite alternate; }
 	.leaf-two { animation: leaf-sway 4.2s ease-in-out -1s infinite alternate-reverse; }
-	.doctor { transform-box: view-box; transform-origin: 320px 220px; animation: doctor-recoil 20s ease-in-out infinite; }
-	.doctor-arms { transform-box: view-box; transform-origin: 320px 145px; animation: doctor-arms-react 20s ease-in-out infinite; }
-	.doctor-head { transform-box: view-box; transform-origin: 330px 120px; animation: doctor-react 20s ease-in-out infinite; }
-	.doctor-surprise { opacity: 0; animation: face-surprise 20s ease-in-out infinite; }
-	.doctor-smile { animation: face-smile 20s ease-in-out infinite; }
+	.doctor { transform-box: view-box; transform-origin: 320px 220px; animation: doctor-recoil 18s ease-in-out infinite; }
+	.doctor-arms { transform-box: view-box; transform-origin: 320px 145px; animation: doctor-arms-react 18s ease-in-out infinite; }
+	.doctor-head { transform-box: view-box; transform-origin: 330px 120px; animation: doctor-react 18s ease-in-out infinite; }
+	.doctor-surprise { transform-box: view-box; transform-origin: 332px 105px; opacity: 0; animation: face-surprise 18s ease-in-out infinite; }
+	.doctor-smile { animation: face-smile 18s ease-in-out infinite; }
 	.snack-drop { filter: url(#soft-shadow); }
 	.burger-drop, .soda-drop, .fresh-drop { transform-box: view-box; opacity: 0; }
-	.burger-drop { transform-origin: 486px 190px; animation: burger-drop 20s linear infinite; }
-	.soda-drop { transform-origin: 525px 190px; animation: soda-drop 20s linear infinite; }
-	.fresh-drop { transform-origin: 112px 210px; animation: fresh-drop 20s linear infinite; }
-	.dial-hand { transform-box: view-box; transform-origin: 320px 245px; animation: load-indicator 20s ease-in-out infinite; }
+	.burger-drop { transform-origin: 486px 190px; animation: burger-drop 18s linear infinite; }
+	.soda-drop { transform-origin: 525px 190px; animation: soda-drop 18s linear infinite; }
+	.fresh-drop { transform-origin: 112px 210px; animation: fresh-drop 18s linear infinite; }
+	.dial-hand { transform-box: view-box; transform-origin: 320px 245px; animation: load-indicator 18s ease-in-out infinite; }
 	@keyframes balance-sway {
-		0%, 28%, 100% { transform: rotate(0); }
-		31% { transform: rotate(0); }
-		34% { transform: rotate(3deg); }
-		40% { transform: rotate(2.7deg); }
-		45%, 60% { transform: rotate(3deg); }
-		62% { transform: rotate(6deg); }
-		66% { transform: rotate(5.5deg); }
-		72%, 83% { transform: rotate(5.8deg); }
-		84% { transform: rotate(4deg); }
-		88% { transform: rotate(0); }
-		92% { transform: rotate(-.4deg); }
-		96% { transform: rotate(0); }
+		0%, 22%, 100% { transform: rotate(0); }
+		25%, 28% { transform: rotate(0); }
+		29% { transform: rotate(3.2deg); }
+		33% { transform: rotate(2.8deg); }
+		39%, 46% { transform: rotate(2.8deg); }
+		50% { transform: rotate(7.8deg); }
+		54% { transform: rotate(7.2deg); }
+		64%, 72% { transform: rotate(7.2deg); }
+		76% { transform: rotate(5.8deg); }
+		82% { transform: rotate(1.4deg); }
+		86% { transform: rotate(-.4deg); }
+		91% { transform: rotate(0); }
 	}
 	@keyframes heart-pulse { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.035); } 32% { transform: scale(1); } 48% { transform: scale(1.02); } 62% { transform: scale(1); } }
 	@keyframes food-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 	@keyframes leaf-sway { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
 	@keyframes doctor-recoil {
-		0%, 30%, 100% { transform: translateY(0) rotate(0); }
-		34% { transform: translateY(-1px) rotate(-1deg); }
-		39% { transform: translateY(1px) rotate(1deg); }
-		44%, 60% { transform: translateY(0) rotate(0); }
-		64% { transform: translateY(-1px) rotate(-1.2deg); }
-		69% { transform: translateY(1px) rotate(1deg); }
-		74%, 83% { transform: translateY(0) rotate(0); }
-		86% { transform: translateY(-1px) rotate(.5deg); }
-		92% { transform: translateY(0) rotate(0); }
+		0%, 26%, 100% { transform: translateY(0) rotate(0); }
+		29% { transform: translateY(-1px) rotate(-.8deg); }
+		33% { transform: translateY(1px) rotate(.6deg); }
+		38%, 48% { transform: translateY(0) rotate(0); }
+		51% { transform: translateY(-3px) rotate(-2.2deg); }
+		55% { transform: translateY(2px) rotate(1.8deg); }
+		60% { transform: translateY(-1px) rotate(-.8deg); }
+		66%, 75% { transform: translateY(0) rotate(0); }
+		78% { transform: translateY(-1px) rotate(.6deg); }
+		84%, 91% { transform: translateY(0) rotate(0); }
 	}
 	@keyframes doctor-arms-react {
-		0%, 31%, 100% { transform: translateY(0) rotate(0); }
-		36% { transform: translateY(-3px) rotate(-1deg); }
-		42%, 59% { transform: translateY(0) rotate(0); }
-		65% { transform: translateY(-3px) rotate(-1deg); }
-		72%, 84% { transform: translateY(0) rotate(0); }
+		0%, 27%, 100% { transform: translateY(0) rotate(0); }
+		31% { transform: translateY(-2px) rotate(-.8deg); }
+		37%, 48% { transform: translateY(0) rotate(0); }
+		52% { transform: translateY(-6px) rotate(-2deg); }
+		58% { transform: translateY(-2px) rotate(.8deg); }
+		64%, 77% { transform: translateY(0) rotate(0); }
 	}
 	@keyframes doctor-react {
-		0%, 30%, 100% { transform: rotate(0); }
-		34% { transform: rotate(-4deg); }
-		38% { transform: rotate(2deg); }
-		44%, 60% { transform: rotate(0); }
-		64% { transform: rotate(-5deg); }
-		68% { transform: rotate(3deg); }
-		74%, 82% { transform: rotate(0); }
-		86% { transform: rotate(2deg); }
-		92% { transform: rotate(0); }
+		0%, 27%, 100% { transform: rotate(0); }
+		30% { transform: rotate(-2.5deg); }
+		34% { transform: rotate(1.5deg); }
+		39%, 48% { transform: rotate(0); }
+		52% { transform: rotate(-5deg); }
+		56% { transform: rotate(4deg); }
+		60% { transform: rotate(-3deg); }
+		66%, 75% { transform: rotate(0); }
+		78% { transform: rotate(2.5deg); }
+		83% { transform: rotate(-1deg); }
+		89% { transform: rotate(0); }
 	}
 	@keyframes face-surprise {
-		0%, 30%, 100% { opacity: 0; }
-		33%, 42% { opacity: 1; }
-		45%, 61% { opacity: 0; }
-		64%, 72% { opacity: 1; }
-		76% { opacity: 0; }
+		0%, 27%, 100% { opacity: 0; transform: scale(.82); }
+		30%, 36% { opacity: .65; transform: scale(.88); }
+		39%, 48% { opacity: 0; transform: scale(.82); }
+		51%, 60% { opacity: 1; transform: scale(1.12); }
+		64%, 100% { opacity: 0; transform: scale(.82); }
 	}
-	@keyframes face-smile { 0%, 30%, 45%, 61%, 76%, 100% { opacity: 1; } 33%, 42%, 64%, 72% { opacity: 0; } }
+	@keyframes face-smile { 0%, 27%, 39%, 48%, 64%, 100% { opacity: 1; } 30%, 36%, 51%, 60% { opacity: 0; } }
 	@keyframes burger-drop {
-		0%, 15%, 95%, 100% { opacity: 0; transform: translateY(-140px) rotate(-4deg) scale(.98); }
-		18% { opacity: 1; transform: translateY(-140px) rotate(-4deg) scale(.98); }
-		23% { opacity: 1; transform: translateY(-112px) rotate(-2deg) scale(.99); }
-		27% { opacity: 1; transform: translateY(-58px) rotate(1deg) scale(1); }
-		31% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
-		33% { opacity: 1; transform: translateY(-2px) rotate(0) scale(1); }
-		36%, 92% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+		0%, 16%, 95%, 100% { opacity: 0; transform: translateY(-140px) rotate(-3deg) scale(.98); }
+		19% { opacity: 1; transform: translateY(-140px) rotate(-3deg) scale(.98); }
+		22% { opacity: 1; transform: translateY(-90px) rotate(-1deg) scale(.99); }
+		25% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+		27% { opacity: 1; transform: translateY(-2px) rotate(0) scale(1); }
+		30%, 92% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
 		94% { opacity: 0; transform: translateY(0) rotate(0) scale(1); }
 	}
 	@keyframes soda-drop {
-		0%, 43%, 95%, 100% { opacity: 0; transform: translateY(-140px) rotate(3deg) scale(.98); }
-		46% { opacity: 1; transform: translateY(-140px) rotate(3deg) scale(.98); }
-		50% { opacity: 1; transform: translateY(-122px) rotate(2deg) scale(.99); }
-		55% { opacity: 1; transform: translateY(-70px) rotate(-1deg) scale(1); }
-		60% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
-		62% { opacity: 1; transform: translateY(-2px) rotate(0) scale(1); }
-		65%, 92% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+		0%, 37%, 95%, 100% { opacity: 0; transform: translateY(-140px) rotate(3deg) scale(.98); }
+		40% { opacity: 1; transform: translateY(-140px) rotate(3deg) scale(.98); }
+		43% { opacity: 1; transform: translateY(-90px) rotate(1deg) scale(.99); }
+		46% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+		48% { opacity: 1; transform: translateY(-2px) rotate(0) scale(1); }
+		51%, 92% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
 		94% { opacity: 0; transform: translateY(0) rotate(0) scale(1); }
 	}
 	@keyframes fresh-drop {
-		0%, 69%, 95%, 100% { opacity: 0; transform: translateY(-130px) rotate(3deg) scale(.98); }
-		72% { opacity: 1; transform: translateY(-130px) rotate(3deg) scale(.98); }
-		76% { opacity: 1; transform: translateY(-110px) rotate(2deg) scale(.99); }
-		80% { opacity: 1; transform: translateY(-55px) rotate(-1deg) scale(1); }
-		84% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
-		86% { opacity: 1; transform: translateY(-1px) rotate(0) scale(1); }
-		89%, 92% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+		0%, 63%, 95%, 100% { opacity: 0; transform: translateY(-130px) rotate(3deg) scale(.98); }
+		66% { opacity: 1; transform: translateY(-130px) rotate(3deg) scale(.98); }
+		69% { opacity: 1; transform: translateY(-82px) rotate(1deg) scale(.99); }
+		72% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+		74% { opacity: 1; transform: translateY(-1px) rotate(0) scale(1); }
+		77%, 92% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
 	}
 	@keyframes load-indicator {
-		0%, 28%, 31%, 100% { transform: rotate(0); }
-		34% { transform: rotate(24deg); }
-		40% { transform: rotate(21.6deg); }
-		45%, 60% { transform: rotate(24deg); }
-		62% { transform: rotate(48deg); }
-		66% { transform: rotate(44deg); }
-		72%, 83% { transform: rotate(46.4deg); }
-		84% { transform: rotate(32deg); }
-		88% { transform: rotate(0); }
-		92% { transform: rotate(-3.2deg); }
-		96% { transform: rotate(0); }
+		0%, 22%, 25%, 100% { transform: rotate(0); }
+		29% { transform: rotate(25.6deg); }
+		33% { transform: rotate(22.4deg); }
+		39%, 46% { transform: rotate(22.4deg); }
+		50% { transform: rotate(62.4deg); }
+		54% { transform: rotate(57.6deg); }
+		64%, 72% { transform: rotate(57.6deg); }
+		76% { transform: rotate(46.4deg); }
+		82% { transform: rotate(11.2deg); }
+		86% { transform: rotate(-3.2deg); }
+		91% { transform: rotate(0); }
 	}
 	@media (max-width: 760px) { .health-scene { height: 240px; } }
 	@media (prefers-reduced-motion: reduce) {
