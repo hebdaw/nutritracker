@@ -7,8 +7,8 @@
 | Projekttitel | Nutritracker |
 | Verfasser/in | GitHub-Projektinhaber: hebdaw; Hebron Dawit |
 | GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; collaborator: `dawitheb`) |
-| Bereitgestellte App | [Nutritracker](https://nutritracker-sfv7.netlify.app/) (der aktuell bereitgestellte Stand wurde bei dieser Abschlussprüfung nicht mit dem Repository abgeglichen) |
-| Geprüfter Quellstand | Lokale Abschlusschecks am 31.12.2026 auf `staging` bei `575e66b`: `npm run check` und `npm run build` erfolgreich. `main` steht bei `b16ebf9`; `staging` ist 24 Commits voraus. Finaler Abgabe-Branch/Tag und Live-Deployment sind noch nicht festgelegt bzw. verifiziert. |
+| Bereitgestellte App | [Nutritracker](https://nutritracker-sfv7.netlify.app/) (Netlify meldet den aktuellen Production-Deploy als `ready`, Branch `main`, Quellcommit `64f448b98a031a2605ba898ffd12933059e66a1a`; dieser Live-Deploy entspricht noch nicht dem finalen Quellstand unten.) |
+| Geprüfter Quellstand | Finaler Anwendungscode auf `main`: `eb22ae4e2a98f81f53fd8d02781aa3b71a260ce9`. `npm run check`, `npm run build` und `git diff --check` liefen lokal erfolgreich nach dem Fast-Forward. Netlify hat den Live-Deploy noch nicht auf diesen Commit aktualisiert. |
 | Repository-Zugriff | Repository ist privat. Zugriff der Dozierenden `mmeisterhans` und `bkuehnis` muss vor Abgabe bestätigt werden. |
 | Evaluation | Qualitative Notizen von zwei Testpersonen dokumentiert; getesteter Prototyp-Commit `64f448b`. Erfolgsquoten, Hilfebedarf, nicht gelöste Aufgaben, Dauer, Test-URL und Testdatum sind nicht protokolliert (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)). |
 | Walkthrough-Video | Noch durch die abgebende Person aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
