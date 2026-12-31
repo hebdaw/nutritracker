@@ -1,24 +1,34 @@
-# Submission checklist
+# Abgabe-Checkliste
 
-Source: latest project submission instructions provided by the student on 2026-12-04. This checklist records hand-in state; it does not claim external account changes or student-created work that have not been verified.
+Stand dieser Checkliste: 31.12.2026. Sie dokumentiert den lokalen Repository-Stand und offene externe Prüfschritte; sie behauptet keine nicht verifizierten Änderungen in GitHub, Netlify oder Moodle.
 
-| Requirement | Status | Action / evidence |
+## Lokaler Repository-Stand
+
+| Punkt | Verifizierter Stand | Offen / Nachweis |
 |---|---|---|
-| GitHub repository submitted as a ZIP file | Prepared locally as `Nutritracker-Abgabe.zip` from pushed `main` | Upload the archive in this workspace, or download it again from GitHub **Code → Download ZIP**. It contains the final `README.md`, source, and docs; `.env`, `.git`, and untracked editor settings are excluded. |
-| Prototype presentation submitted as a video file | Student action required | Record and narrate the walkthrough in [`walkthrough-outline.md`](walkthrough-outline.md). The course brief disallows AI-generated audio. |
-| GitHub repository URL entered in the online text field | Ready to copy | `https://github.com/hebdaw/nutritracker` |
-| Test access entered if required | Not applicable | The app has no user accounts or login, so it requires no username or password. A random browser cookie scopes calculation history to that browser. Do not invent or expose credentials. |
-| Instructors can access the repository | Must be confirmed in GitHub | The repository is private to reduce exposure risk. Verify or invite instructors `mmeisterhans` and `bkuehnis` as collaborators. The local repository cannot confirm their GitHub access. |
-| Documentation template retained as root `README.md` | Present; identity needs completion | The existing template chapter structure is retained. Replace the author-name placeholder/status with the student’s actual submission name before upload. |
-| Formal evaluation evidence | Student action required | Earlier feedback was an informal check of the calculator app and predates the latest additions. Run and record the current scenarios in [`evaluation-plan.md`](evaluation-plan.md); do not present planned tasks as completed results. |
+| Autor/in | Hebron Dawit; GitHub-Owner `hebdaw` | Identität vor Abgabe mit den persönlichen Angaben im Moodle-Formular abgleichen. |
+| Arbeitsbranch | `staging` bei `575e66b` (`origin/staging`) | `main` steht bei `b16ebf9` (`origin/main`); `staging` ist 24 Commits voraus. Noch keine Entscheidung dokumentiert, ob ein geprüfter Stand nach `main` gemergt oder als Tag eingereicht wird. Kein Merge/Push im Rahmen dieser Checkliste. |
+| Getesteter Peer-Prototyp | `64f448b98a031a2605ba898ffd12933059e66a1a`; der Commit ist Vorfahr von `staging` | Test-URL und Testdatum sind in den übermittelten Unterlagen nicht angegeben. `f59275b` ist ein späterer Dokumentations-Commit, nicht der getestete Prototyp. Siehe [`evaluation-plan.md`](evaluation-plan.md). |
+| Evaluation | `n = 2` (TP 1, TP 2), drei Aufgaben, Setup, Kontrollwerte, Feedback Grid und Issue Map dokumentiert | Erfolgsquoten allein/mit Hilfe, nicht gelöste Aufgaben und Dauer sind in den Unterlagen nicht protokolliert und bleiben offen. Keine Zahlen ergänzen oder schätzen. |
+| GitHub-ZIP | Das veraltete lokale `Nutritracker-Abgabe.zip` wurde aus dem Index entfernt und lokal gelöscht. | Erst nach der Branch-/Tag-Entscheidung über GitHub **Code → Download ZIP** aus dem finalen Quellstand erzeugen bzw. herunterladen und Inhalt kontrollieren. |
+| Testzugänge | Keine Konten oder Login-Funktion; kein Benutzername/Passwort für die App nötig. History ist an ein Browser-Cookie gebunden. | Diesen Hinweis bei der Moodle-Texteingabe übernehmen, sofern ein Zugangs-/Kontenfeld vorhanden ist. Keine Zugangsdaten dort eintragen. |
+| README-Vorlage | Root-README ist vorhanden. | Die offizielle Moodle-README-Vorlage liegt nicht im Repository; Kapitelbenennung und -reihenfolge daher mit der offiziellen Vorlage manuell vergleichen. |
 
-## Final technical snapshot
+## Manuelle Rest-Checks vor Abgabe
 
-- Repository: `hebdaw/nutritracker`, branch `main`.
-- The application has no sign-in flow; no test credentials are needed.
-- Calculation History is scoped by a random HTTP-only browser cookie. Clearing browser data can remove access to that browser's saved history; historical records created before scoping would require an explicit migration to appear.
-- A read-only database count found 9 existing calculations without a browser owner key. The new code does not delete or display them. Decide whether to export/migrate them before using the owner-scoped version; no mapping or migration was performed.
-- Source excludes `.env`; `.env.example` contains placeholders only. Keep database connection credentials private.
-- Current local verification: `npm run check`, `npm run build`, and HTTP 200 from the main, BMI, calorie, history, guide, and FAQ routes.
-- The local guide bot is a deterministic FAQ matcher, not a neural network or external AI service.
-- The current deployment was not checked against the final source in this hand-in audit.
+Abgabefrist laut Aufgabenangabe: **10. Januar 2027, 23:59**.
+
+1. **GitHub-Zugriff:** Repository-Sichtbarkeit direkt auf GitHub prüfen. Falls es privat bleibt, Zugriff der Collaborators `mmeisterhans` und `bkuehnis` bestätigen; alternativ sicherstellen, dass die geforderte Sichtbarkeit `public` gesetzt ist. Lokale Git-Daten können diese Rechte nicht bestätigen.
+2. **Finalen Quellstand festlegen:** Entscheiden, ob `staging` nach `main` gemergt oder ein geprüfter Commit getaggt/eingereicht wird. `staging`/`origin/staging` stehen aktuell bei `575e66b`; `main`/`origin/main` bei `b16ebf9`. Danach Branch- und Commit-Angaben in README und dieser Checkliste aktualisieren.
+3. **Live-Deployment:** Die bereitgestellte App gegen den finalen Commit prüfen und URL sowie Commit/Tag im README festhalten. Der lokale Build belegt nicht, welcher Stand live ist.
+4. **ZIP:** Auf GitHub **Code → Download ZIP** für den finalen Branch/Tag wählen, Archiv entpacken und README, Quellcode, Dokumentationsdateien sowie Ausschluss von `.env` und `.git` kontrollieren. Das alte lokale Archiv war kein aktueller Abgabenachweis.
+5. **Moodle-Texteingabe:** Repository-URL eintragen und, falls abgefragt, den Hinweis ergänzen, dass die App keine Benutzerkonten oder Testpasswörter hat. Die offizielle Moodle-Punkterubric öffnen und jeden verlangten Nachweis gegen README und Abgabe prüfen.
+6. **Video-Upload:** Den separat erstellten Walkthrough im Moodle-Abgabebereich hochladen und den Uploadstatus dort kontrollieren. Diese Checkliste bewertet oder prüft keine Videodatei.
+7. **Secrets:** Im verwendeten Secret-Anbieter prüfen, ob jemals offengelegte Zugangsdaten noch gültig sind; falls ja, dort rotieren. Der lokale Git-Historien-Scan fand keine Treffer mit den geprüften Mustern, kann frühere oder anders formatierte Offenlegungen jedoch nicht ausschliessen.
+
+## Technische Hinweise
+
+- Die App hat kein Sign-in. Berechnungshistorie wird über ein zufälliges HTTP-only-Browser-Cookie eingegrenzt; Löschen der Browserdaten kann den Zugriff auf diese Historie verlieren.
+- MongoDB-Zugangsdaten gehören nur in die nicht versionierte `.env`-Datei bzw. in die geschützten Deployment-Umgebungsvariablen. `.env.example` enthält lokale Beispielwerte.
+- Veraltete MongoDB-Dokumente ohne `ownerKey` werden vom aktuellen Code nicht angezeigt oder automatisch migriert; siehe [`health-content.md`](health-content.md).
+- MongoDB-Eingaben werden serverseitig allowlist-validiert; dies ist MongoDB-Input-Härtung, keine SQL-Injection-Abwehr. Belegstellen stehen in README Kapitel 4 sowie `src/lib/calculation-input.js` und `src/lib/server/entries.js`.
