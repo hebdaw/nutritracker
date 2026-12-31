@@ -1,11 +1,11 @@
 # Evaluation plan
 
-**Status:** Notes supplied for a Week 14 peer evaluation describe two participants and three core tasks. The notes do not identify the tested URL/commit or calendar date and do not record task completion rates, help needed, or times. Do not infer those missing measures.
+**Status:** Notes supplied for a Week 14 peer evaluation describe two participants and three core tasks. The tested commit was later identified as `64f448b` by the user. The supplied notes do not identify the tested URL or calendar date and do not record task completion rates, help needed, or times. Do not infer those missing measures.
 
 ## Week 14 peer evaluation (supplied notes)
 
 - **Participants:** TP 1 and TP 2; no profile details were supplied.
-- **Setup:** Think-aloud, moderated, about 10 minutes per person. A fresh browser profile was recommended because history is browser-scoped. The tested version, URL and date were not recorded in the supplied notes.
+- **Setup:** Think-aloud, moderated, about 10 minutes per person. A fresh browser profile was recommended because history is browser-scoped. Tested commit: `64f448b` (user-provided); URL and date are not recorded in the supplied notes.
 - **Scenario:** “Ein Trainingstag mit Luca.” Luca is 25, male, 180 cm, 80 kg, and trains four days per week. The supplied control values were BMI 24.7, estimated energy 2,798 kcal/day, and corrected BMI 24.1 at 78 kg.
 - **Tasks:** (1) Calculate and explain Luca’s BMI category. (2) Find his estimated daily energy need for the four-training-day routine. (3) Edit the existing BMI entry to 78 kg and check the corrected value.
 - **Recorded performance measures:** The notes contain no per-task completion outcome, assistance level, error count or duration. These remain unknown.
@@ -23,7 +23,7 @@
 
 | Area | Participant(s) | Severity | Response / status |
 |---|---|---:|---|
-| Height units | TP 1 | 3 | The current source already defaults to metric (kg, cm). The tested version was not identified, so whether the feedback refers to an earlier version is unknown. Keep imperial as an optional choice. |
+| Height units | TP 1 | 3 | Commit `64f448b` already defaults to metric (kg, cm), verified in its source. The notes do not say whether TP 1 switched to imperial or what starting state was observed. Keep imperial as an optional choice. |
 | Moving illustration | TP 1, TP 2 | 2 | Removed the movement; the fruit illustration is now static. Global transitions also respect `prefers-reduced-motion`. |
 | Language switch | TP 1, TP 2 | 2 | Added a persistent EN/DE switch at the left of the header. History (including edit), FAQ, guide content, navigation and calculator controls now use the selected language. |
 | Health Guide styling | TP 1 | 1 | Added varied accent colours to topic markers and callouts. |
@@ -77,4 +77,4 @@ Check whether people can complete the BMI and calorie workflows, understand the 
 | Locate guide sources and print a result | Not recorded | Not recorded | Not covered by the supplied tasks. |
 | Verify browser histories are isolated and explain cookie reset | Not recorded | Not recorded | Not covered by the supplied tasks. |
 
-For any additional sessions, record date, tested URL/commit, anonymized sample, task outcomes, help, timings and observations. Do not fill missing values retrospectively from memory or treat the supplied plan as evidence that those scenarios were completed.
+For any additional sessions, record date, tested URL/commit, anonymized sample, task outcomes, help, timings and observations. Do not fill the still-missing date, URL, task outcomes or timings retrospectively from memory, or treat the supplied plan as evidence that those scenarios were completed.

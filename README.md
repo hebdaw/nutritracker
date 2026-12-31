@@ -10,7 +10,7 @@
 | Bereitgestellte App | [Nutritracker](https://nutritracker-sfv7.netlify.app/) (der aktuell bereitgestellte Stand wurde bei dieser Abschlussprüfung nicht mit dem Repository abgeglichen) |
 | Geprüfter Quellstand | `main` (Abgabeprüfung am 04.12.2026): `npm run check` ohne Svelte-Warnungen, `npm run build` erfolgreich und sechs lokale Routen mit HTTP 200; finaler Deployment-Stand und Datenbank-Schreibtest wurden nicht verifiziert. |
 | Repository-Zugriff | Repository ist privat. Zugriff der Dozierenden `mmeisterhans` und `bkuehnis` muss vor Abgabe bestätigt werden. |
-| Evaluation | Qualitative Notizen einer Peer-Evaluation mit zwei Testpersonen dokumentiert; URL/Commit und Aufgabenzeiten fehlen (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)) |
+| Evaluation | Qualitative Notizen einer Peer-Evaluation mit zwei Testpersonen dokumentiert; getesteter Commit `64f448b`, Aufgabenzeiten und Erfolgsquoten fehlen (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)) |
 | Walkthrough-Video | Noch durch die abgebende Person aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
 | Testzugänge | Nicht erforderlich (die App hat keine Benutzerkonten) |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
@@ -75,7 +75,8 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ### 3.5 Validate
 
-- **Geprüfter Quellstand:** Die Peer-Notizen nennen keine damalige URL, keinen Commit und kein Testdatum. Der hier technisch geprüfte lokale Stand war unter `http://127.0.0.1:5173` erreichbar; Basis-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` plus nicht committete Arbeitsänderungen. Es wurde kein Netlify-Deploy ausgelöst.
+- **Getesteter Peer-Stand:** Commit `64f448b98a031a2605ba898ffd12933059e66a1a` (vom Nutzer als getesteter Commit angegeben). Die Unterlagen nennen keine Test-URL und kein Testdatum; ein separater Netlify-Deploy ist nicht belegt.
+- **Technischer Checkstand:** Der hier ergänzend geprüfte lokale Stand war unter `http://127.0.0.1:5173` erreichbar; Basis-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` plus nicht committete Arbeitsänderungen. Es wurde kein Netlify-Deploy ausgelöst.
 - **Ziele & Vorgehen:** Moderierter Think-aloud-Test in der PT-Kleinklasse mit dem Szenario «Ein Trainingstag mit Luca». Geprüft wurden BMI und Einordnung, geschätzter Tagesbedarf bei vier Trainingstagen sowie das Korrigieren eines bestehenden BMI-Eintrags von 80 kg auf 78 kg.
 - **Stichprobe:** Zwei anonym bezeichnete Testpersonen (TP 1 und TP 2). Weitere demografische Angaben wurden nicht übermittelt.
 - **Erfolgsquoten & Dauer:** Die übermittelten Notizen enthalten keine pro Aufgabe erhobenen Werte. Daher sind allein / mit Hilfe / nicht gelöst und Dauer für alle drei Aufgaben jeweils **nicht protokolliert**; keine Quote wird daraus abgeleitet.
@@ -155,5 +156,5 @@ Die gemeinsame Berechnungslogik vermeidet Abweichungen zwischen der Anzeige und 
 
 - **Quellen:** Aufgaben- und Projektunterlagen des Moduls Prototyping, Vorlesung 12 «Weitere Tools und Methoden», SvelteKit- und MongoDB-Dokumentation sowie das eigene Figma-Referenz-Mockup.
 - **Testskript & Materialien:** `npm run check`; Szenarien für einen künftigen Nutzertest siehe Kapitel 3.5.
-- **Rohdaten/Auswertung:** Keine Nutzertestdaten erhoben.
+- **Rohdaten/Auswertung:** Qualitative, anonymisierte Peer-Notizen und Issue Map sind in [`docs/evaluation-plan.md`](docs/evaluation-plan.md) dokumentiert. Roh-Feedback-Grids sowie individuelle Aufgabenabschlüsse und Zeiten wurden nicht übermittelt.
 - **Abgabe-Checkliste:** Repository-ZIP, Video, Zugangsdaten und Dozierendenzugriff werden in [`docs/submission-checklist.md`](docs/submission-checklist.md) mit Status und Nachweisen geführt.
