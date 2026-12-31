@@ -10,7 +10,7 @@
 | Bereitgestellte App | [Nutritracker](https://nutritracker-sfv7.netlify.app/) (der aktuell bereitgestellte Stand wurde bei dieser Abschlussprüfung nicht mit dem Repository abgeglichen) |
 | Geprüfter Quellstand | `main` (Abgabeprüfung am 04.12.2026): `npm run check` ohne Svelte-Warnungen, `npm run build` erfolgreich und sechs lokale Routen mit HTTP 200; finaler Deployment-Stand und Datenbank-Schreibtest wurden nicht verifiziert. |
 | Repository-Zugriff | Repository ist privat. Zugriff der Dozierenden `mmeisterhans` und `bkuehnis` muss vor Abgabe bestätigt werden. |
-| Evaluation | Qualitative Notizen einer Peer-Evaluation mit zwei Testpersonen dokumentiert; getesteter Commit `64f448b`, Aufgabenzeiten und Erfolgsquoten fehlen (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)) |
+| Evaluation | Qualitative Notizen einer Peer-Evaluation mit zwei Testpersonen dokumentiert; getesteter Prototyp-Commit `64f448b`, Aufgabenzeiten und Erfolgsquoten fehlen (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)) |
 | Walkthrough-Video | Noch durch die abgebende Person aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
 | Testzugänge | Nicht erforderlich (die App hat keine Benutzerkonten) |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
@@ -45,8 +45,8 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ### 3.3 Decide
 
-- **Gewählte Variante & Begründung:** Umgesetzt ist ein zurückhaltendes Layout mit gemeinsamer Top-Navigation, getrennten Rechnerseiten, Dropdowns für feste Optionen und sichtbaren Erfolgs- und Fehlermeldungen. Englisch ist die UI-Sprache.
-- **Überarbeitung anhand des Anpassungs-PDFs:** Die Navigation bleibt auf allen Routen an derselben Position. Die zwei Startseiten-Aktionen sind gleich gestaltete Buttons ohne Pfeile. BMI, Kalorienbedarf und History haben semantisch passende Symbole; abgehakte Ergebnis-Icons wurden ersetzt. Löschaktionen verlangen eine Bestätigung. Die Startseiten-Illustration ist statisch; globale Bewegungen werden bei `prefers-reduced-motion` reduziert.
+- **Gewählte Variante & Begründung:** Umgesetzt ist ein zurückhaltendes Layout mit gemeinsamer Top-Navigation, getrennten Rechnerseiten, Dropdowns für feste Optionen und sichtbaren Erfolgs- und Fehlermeldungen. Die UI unterstützt Englisch und Deutsch.
+- **Überarbeitung anhand des Anpassungs-PDFs:** Die Navigation bleibt auf allen Routen an derselben Position. Die zwei Startseiten-Aktionen sind gleich gestaltete Buttons ohne Pfeile. BMI, Kalorienbedarf und History haben semantisch passende Symbole; abgehakte Ergebnis-Icons wurden ersetzt. Löschaktionen verlangen eine Bestätigung. Die später auf Nutzerwunsch animierte Startseiten-Illustration und Übergänge werden bei `prefers-reduced-motion` abgeschaltet.
 - **End-to-End-Ablauf:**
   1. Auf der Startseite einen Rechner wählen.
   2. Im BMI Calculator Angaben machen und den BMI samt allgemeiner Kategorie ansehen.
@@ -73,18 +73,24 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Deployment:** The project has previously been deployed at the URL in the project overview. The deployment was not compared with the final repository source during this hand-in audit; no claim is made that the newest changes are live. Historical deployment troubleshooting is retained in `docs/ki-einsatz.md`.
 - **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
-### 3.5 Validate
+## Usability Evaluation
 
-- **Getesteter Peer-Stand:** Commit `64f448b98a031a2605ba898ffd12933059e66a1a` (vom Nutzer als getesteter Commit angegeben). Die Unterlagen nennen keine Test-URL und kein Testdatum; ein separater Netlify-Deploy ist nicht belegt.
-- **Technischer Checkstand:** Der hier ergänzend geprüfte lokale Stand war unter `http://127.0.0.1:5173` erreichbar; Basis-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` plus nicht committete Arbeitsänderungen. Es wurde kein Netlify-Deploy ausgelöst.
-- **Ziele & Vorgehen:** Moderierter Think-aloud-Test in der PT-Kleinklasse mit dem Szenario «Ein Trainingstag mit Luca». Geprüft wurden BMI und Einordnung, geschätzter Tagesbedarf bei vier Trainingstagen sowie das Korrigieren eines bestehenden BMI-Eintrags von 80 kg auf 78 kg.
-- **Stichprobe:** Zwei anonym bezeichnete Testpersonen (TP 1 und TP 2). Weitere demografische Angaben wurden nicht übermittelt.
-- **Erfolgsquoten & Dauer:** Die übermittelten Notizen enthalten keine pro Aufgabe erhobenen Werte. Daher sind allein / mit Hilfe / nicht gelöst und Dauer für alle drei Aufgaben jeweils **nicht protokolliert**; keine Quote wird daraus abgeleitet.
-- **Aufgabenstatus:** BMI und Kategorie — nicht protokolliert; Tagesbedarf — nicht protokolliert; bestehenden BMI-Eintrag korrigieren — nicht protokolliert. Die Notizen beschreiben die Grundabläufe insgesamt als grundsätzlich nutzbar, enthalten aber keine individuellen Abschlussdaten.
-- **Qualitative Resultate:** Die Grundabläufe wurden als grundsätzlich nutzbar beschrieben. TP 1 störte die Eingabe in ft/in und fand den Health Guide zu schlicht. Beide Personen empfanden die Animation als störend und wünschten einen Sprachwechsel in der Kopfzeile. Gewünscht wurden ausserdem Basisübungen (TP 1) und ein Trainingsprogramm-Tab (TP 2).
-- **Umgesetzte Änderungen:** Metrische Eingabe (cm) bleibt Standard, ft/in ist optional. Die Startseiten-Illustration ist statisch und globale Übergänge respektieren `prefers-reduced-motion`. Ein EN/DE-Schalter steht links in der Kopfzeile und merkt sich die Auswahl; Kernnavigation, Startseite und zentrale Formulareingaben sind übersetzt. Der Health Guide verwendet farbige Themenmarker und Callouts. Basisübungen und Trainingsprogramm bleiben Backlog.
-- **Technische Prüfwerte:** BMI bei 25, männlich, 80 kg / 180 cm: **24,7**; moderates Aktivitätsniveau: **2'798 kcal/Tag**; bestehender BMI-Eintrag mit 78 kg: **24,1**. Die lokale MongoDB-HTTP-Prüfung bestätigte Create und In-place-Update mit gleicher Eintrags-ID und ohne Duplikat; temporäre Prüfeinträge wurden gelöscht. Check und Build erfolgreich.
-- **Nachweis & Grenzen:** Die anonymisierten Beobachtungen und Issue Map sind in [`docs/evaluation-plan.md`](docs/evaluation-plan.md) festgehalten. Es wurden keine Rohdaten, individuellen Gesundheitsdaten, Aufgabenabschlusswerte oder exakten Zeiten übermittelt. Der lokale technische Test weist den aktuellen Netlify-Deploy nicht nach.
+- **Getesteter Prototyp-Commit:** `64f448b98a031a2605ba898ffd12933059e66a1a`. Der Nutzer hat diesen als den im Peer-Test verwendeten Stand angegeben. `f59275b` ist ein späterer, nur die Dokumentation betreffender Commit auf `staging`; er ist nicht der getestete Prototyp-Commit. Die Unterlagen enthalten keine Test-URL und kein Testdatum.
+- **Ziele, Setup und Szenario:** Moderierter Think-aloud-Test vor Ort in der PT-Kleinklasse, etwa 10 Minuten pro Testperson. Vorab wurde die Datenbank-Erreichbarkeit geprüft; getestet wurde auf einem MacBook mit geöffneter Startseite in einem frischen Browserprofil, weil der Verlauf an den Browser gebunden ist. Das Aufgabenblatt lag auf einem Smartphone. Im Szenario «Ein Trainingstag mit Luca» (25 Jahre, männlich, 180 cm, 80 kg, Training an vier Tagen pro Woche) sollte die Testperson (1) den BMI berechnen und die Kategorie erklären, (2) ein passendes Aktivitätsniveau wählen und den täglichen Kalorienbedarf ablesen, (3) den gespeicherten BMI-Eintrag im Verlauf von 80 kg auf 78 kg korrigieren.
+- **Stichprobe:** n = 2 (TP 1 und TP 2); weitere Profilangaben wurden nicht übermittelt.
+- **Kontrollwerte:** BMI **24,7**; täglicher Energiebedarf **2'798 kcal/Tag**; korrigierter BMI bei 78 kg **24,1**.
+- **Erfolgsquoten, Hilfe und Dauer:** Im PDF fehlen die individuellen Aufgabenresultate und Zeiten. Die untenstehenden `[TODO]`-Felder bleiben deshalb offen; daraus wird keine Erfolgsquote abgeleitet.
+
+| Aufgabe | Erfolgsquote allein (%) | Erfolgsquote mit Hilfe (%) | Nicht gelöst (%) | Dauer |
+|---|---|---|---|---|
+| BMI berechnen und Kategorie erklären | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] |
+| Aktivitätsniveau wählen und Tagesbedarf ablesen | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] |
+| Gespeicherten BMI-Eintrag im Verlauf von 80 kg auf 78 kg korrigieren | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] |
+
+- **Feedback Grid und Issue Map:** Die im PDF enthaltenen qualitativen Beobachtungen sind in der [Feedback-Grid-Auswertung](docs/evaluation-plan.md#feedback-grid) und der [Issue Map](docs/evaluation-plan.md#issue-map-and-response) dokumentiert. Die Issue Map verwendet die NN/Group-Schweregrade 0–4: 0 kein Problem/Feature-Wunsch, 1 kosmetisch, 2 kleines Problem/niedrige Priorität, 3 grosses Problem/hohe Priorität, 4 Usability-Katastrophe/sofort beheben.
+- **Zusammenfassung:** Beide Testpersonen beschrieben die Kernabläufe grundsätzlich als nutzbar, empfanden die Animation aber als störend und wünschten einen Sprachumschalter. TP 1 störte die Eingabe in ft/in und fand den Health Guide zu schlicht; der getestete Commit `64f448b` hatte cm bereits als Standard, doch das PDF bestätigt nicht, ob TP 1 manuell zu imperialen Einheiten gewechselt hatte. Die Notizen enthalten qualitative Rückmeldungen, aber keine individuellen Aufgabenabschlüsse oder Zeiten.
+- **Priorisierte Verbesserungen:** (1) cm als Standard mit optionalem ft/in-Umschalter (Grad 3); (2) Bewegung reduzieren und `prefers-reduced-motion` respektieren (Grad 2); (3) DE/EN-Umschalter oben links (Grad 2); (4) Health Guide visuell strukturieren (Grad 1). Die Änderungen und ihr aktueller Umsetzungsstand sind in [Kapitel 4](#4-erweiterungen-optional) beschrieben; Basisübungen und Trainingsprogramm-Tab bleiben Backlog (Grad 0).
+- **Technische Prüfungen (separat vom Peer-Test):** Die Kontrollwerte wurden lokal geprüft; MongoDB-Update behielt dieselbe Eintrags-ID und erzeugte kein Duplikat. `npm run check` und `npm run build` waren erfolgreich. Daraus wird kein Nachweis für einen Netlify-Live-Stand abgeleitet.
 
 ## 4. Erweiterungen [Optional]
 
@@ -103,8 +109,15 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 ### FAQ, Health Guide und lokaler Bot
 
 - **Lösung:** `/faq` stellt durchsuchbare, kategorisierte Antworten bereit; `/learn` behandelt Ernährungsmuster, Nährstoffe, Diätansätze, Hydration, Energie, BMI und alltagstaugliche Gewohnheiten. Beide Seiten sind über die Navigation erreichbar.
+- **Health Guide:** Themenmarker und Callouts strukturieren den Inhalt mit Akzentfarben und erleichtern das Scannen.
 - **Bot:** Der kleine FAQ-Matcher ordnet eingegebene Fragen Schlüsselwörtern zu, liefert fest formulierte Antworten und interne Links; unbekannte Fragen werden zur FAQ geleitet. Er verwendet keine KI-/Drittanbieter-API, übermittelt keine Frage und greift nicht auf History-Daten zu.
 - **Grenzen:** Die Seiten und der Bot ersetzen keine persönliche medizinische Beratung. Kinder, Schwangerschaft, Stillzeit, Essstörungen, Erkrankungen oder Medikamente benötigen individuelle Fachberatung.
+
+### Änderungen aus der Usability-Evaluation
+
+- **Sprache:** Ein prominenter EN/DE-Schalter links in der Kopfzeile merkt sich die Auswahl und übersetzt die Navigation, History, FAQ, den Health Guide sowie die Rechneroberflächen.
+- **Bewegung:** Die Startseiten-Illustration ist auf späteren Nutzerwunsch animiert. `prefers-reduced-motion` schaltet ihre Animationen und Übergänge ab; dadurch bleibt die Systemeinstellung aus dem Usability-Feedback berücksichtigt.
+- **Backlog:** Basisübungen und ein Trainingsprogramm-Tab bleiben optionale Ideen ausserhalb des Kernumfangs.
 
 ### History-Suche und druckbare Ergebnisse
 

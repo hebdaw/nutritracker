@@ -1,13 +1,13 @@
 # Evaluation plan
 
-**Status:** Notes supplied for a Week 14 peer evaluation describe two participants and three core tasks. The tested commit was later identified as `64f448b` by the user. The supplied notes do not identify the tested URL or calendar date and do not record task completion rates, help needed, or times. Do not infer those missing measures.
+**Status:** The tested prototype commit is `64f448b98a031a2605ba898ffd12933059e66a1a`, identified by the user. Commit `f59275b` is a later documentation-only commit on `staging`, not the tested prototype. The supplied PDF does not identify the test URL or calendar date and does not record task completion rates, help needed, or times. Do not infer those missing measures.
 
 ## Week 14 peer evaluation (supplied notes)
 
-- **Participants:** TP 1 and TP 2; no profile details were supplied.
-- **Setup:** Think-aloud, moderated, about 10 minutes per person. A fresh browser profile was recommended because history is browser-scoped. Tested commit: `64f448b` (user-provided); URL and date are not recorded in the supplied notes.
+- **Participants:** n = 2 (TP 1 and TP 2); no profile details were supplied.
+- **Setup:** Moderated on-site in the PT-Kleinklasse, think-aloud, about 10 minutes per person. The database connection was to be checked before the test. The prototype was opened on a MacBook at its start page in a fresh browser profile because History is browser-bound. The written task sheet was on a smartphone. Tested prototype commit: `64f448b`; the PDF's URL and date fields are blank.
 - **Scenario:** “Ein Trainingstag mit Luca.” Luca is 25, male, 180 cm, 80 kg, and trains four days per week. The supplied control values were BMI 24.7, estimated energy 2,798 kcal/day, and corrected BMI 24.1 at 78 kg.
-- **Tasks:** (1) Calculate and explain Luca’s BMI category. (2) Find his estimated daily energy need for the four-training-day routine. (3) Edit the existing BMI entry to 78 kg and check the corrected value.
+- **Test goals and tasks:** (1) Calculate Luca’s BMI and explain the displayed category. (2) Choose a suitable activity level and read the estimated daily calories for his four-training-day routine. (3) Find the saved BMI entry in History, correct the weight from 80 kg to 78 kg in place, and check the corrected value.
 - **Recorded performance measures:** The notes contain no per-task completion outcome, assistance level, error count or duration. These remain unknown.
 
 ### Feedback grid
@@ -23,24 +23,32 @@
 
 | Area | Participant(s) | Severity | Response / status |
 |---|---|---:|---|
-| Height units | TP 1 | 3 | Commit `64f448b` already defaults to metric (kg, cm), verified in its source. The notes do not say whether TP 1 switched to imperial or what starting state was observed. Keep imperial as an optional choice. |
-| Moving illustration | TP 1, TP 2 | 2 | Removed the movement; the fruit illustration is now static. Global transitions also respect `prefers-reduced-motion`. |
+| Height units | TP 1 | 3 | Commit `64f448b` already defaults to metric (kg, cm), verified in its source. The PDF does not confirm whether TP 1 manually switched to imperial units during testing. Keep imperial as an optional choice. |
+| Moving illustration | TP 1, TP 2 | 2 | The current home illustration is animated following a later user request. All motion is disabled for `prefers-reduced-motion`; the original preference to reduce distracting movement remains recorded. |
 | Language switch | TP 1, TP 2 | 2 | Added a persistent EN/DE switch at the left of the header. History (including edit), FAQ, guide content, navigation and calculator controls now use the selected language. |
 | Health Guide styling | TP 1 | 1 | Added varied accent colours to topic markers and callouts. |
 | Basic exercises | TP 1 | 0 | Optional backlog idea; not part of the current calculator scope. |
 | Workout-program tab | TP 2 | 0 | Optional backlog idea; not part of the current calculator scope. |
 
+**NN/Group severity scale (0–4):** 0 = no problem / feature request; 1 = cosmetic; 2 = small issue / low priority; 3 = major issue / high priority; 4 = usability catastrophe / fix immediately.
+
 The supplied notes support qualitative observations only. They do not support a claim that all participants completed every task independently or within a particular time.
 
 ## Week 14 task outcomes from supplied notes
 
-| Task | Independent | With help | Not completed | Duration |
+| Task | Success rate alone (%) | Success rate with help (%) | Not completed (%) | Duration |
 |---|---|---|---|---|
-| Calculate BMI and explain its category | Not recorded | Not recorded | Not recorded | Not recorded |
-| Read estimated calories for four training days | Not recorded | Not recorded | Not recorded | Not recorded |
-| Edit the existing BMI record from 80 kg to 78 kg | Not recorded | Not recorded | Not recorded | Not recorded |
+| Calculate BMI and explain its category | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] |
+| Choose activity level and read estimated calories for four training days | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] |
+| Find the saved BMI record and correct it from 80 kg to 78 kg | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] |
 
-The notes state only that the basic workflows were generally usable. They include no per-task outcomes, task times, or evidence links to participant grids. This is not enough to calculate completion percentages. Separately, local technical checks confirmed the control calculations (BMI 24.7, 2,798 kcal/day, corrected BMI 24.1) and same-record editing; these are implementation checks, not participant results.
+The notes state only that the basic workflows were generally usable. They include no per-task outcomes or task times, so completion percentages cannot be calculated. The qualitative Feedback Grid and Issue Map above are the available evidence from the supplied PDF. Separately, local technical checks confirmed the control calculations (BMI 24.7, 2,798 kcal/day, corrected BMI 24.1) and same-record editing; these are implementation checks, not participant results.
+
+### Summary and prioritized improvements
+
+Both participants described the core workflows as generally usable, while both found the animation distracting and wanted a language switch in the header. TP 1 questioned the imperial height units and found the Health Guide too plain; commit `64f448b` already defaulted to metric, but the PDF does not say whether TP 1 manually changed the unit selector. No per-task completion rates or durations were recorded.
+
+Priorities from the Issue Map: (1) use centimetres by default and keep ft/in optional (grade 3); (2) reduce motion and respect `prefers-reduced-motion` (grade 2); (3) add a prominent DE/EN switch at the upper left (grade 2); (4) add colour and visual structure to the Health Guide (grade 1). Implemented changes and current status are documented in [README Kapitel 4](../README.md#4-erweiterungen-optional); basic exercises and a workout-program tab remain backlog (grade 0).
 
 ## Purpose
 
