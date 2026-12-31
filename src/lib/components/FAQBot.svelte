@@ -1,17 +1,21 @@
 <script>
+	import { getContext } from 'svelte';
+	import { translate } from '#lib/i18n.js';
+	const locale = getContext('locale');
+	const tx = (text) => translate(locale.value, text);
 	let open = $state(false);
 	let question = $state('');
 	let messages = $state([{ role: 'bot', text: 'Hi! I can help you find answers in the Nutritracker guide. Ask about BMI, calories, macros, food patterns or the calculators.' }]);
 	const answers = [
-		{ words: ['macro', 'distribution', 'percentage', 'percent', 'protein', 'fat', 'carb'], text: 'Choose a macro starting point in the Calorie Calculator, or use Custom percentages that add up to 100%. These are illustrative estimates, not personal prescriptions.', link: '/calorie', label: 'Open Calorie Calculator' },
-		{ words: ['keto', 'ketogenic'], text: 'The keto-inspired option is a rough very-low-carbohydrate example, not a treatment plan or proof of ketosis. Ask a clinician before trying a restrictive diet, especially if you have a condition or take medication.', link: '/learn#nutrients', label: 'Read about nutrients' },
+		{ words: ['macro', 'distribution', 'percentage', 'percent', 'protein', 'fat', 'carb', 'makro', 'eiweiss', 'eiweiß', 'fett', 'kohlenhydrat'], text: 'Choose a macro starting point in the Calorie Calculator, or use Custom percentages that add up to 100%. These are illustrative estimates, not personal prescriptions.', link: '/calorie', label: 'Open Calorie Calculator' },
+		{ words: ['keto', 'ketogenic', 'ketogen'], text: 'The keto-inspired option is a rough very-low-carbohydrate example, not a treatment plan or proof of ketosis. Ask a clinician before trying a restrictive diet, especially if you have a condition or take medication.', link: '/learn#nutrients', label: 'Read about nutrients' },
 		{ words: ['paleo'], text: 'Paleo describes food choices rather than a standard macro ratio. The calculator’s Paleo-inspired percentages are just one editable example, not a recommendation.', link: '/calorie', label: 'See macro options' },
-		{ words: ['bmi', 'body mass'], text: 'BMI is weight divided by height squared. It is a screening measure, not a diagnosis, and adult ranges are not intended for children or teenagers.', link: '/learn#bmi', label: 'Read about BMI' },
-		{ words: ['calorie', 'calories', 'energy', 'bmr'], text: 'The calculator estimates daily energy from your measurements and activity selection. It is not a measured value or a weight-loss prescription.', link: '/calorie', label: 'Open Calorie Calculator' },
-		{ words: ['unit', 'imperial', 'metric', 'pound', 'feet'], text: 'Select Metric or Imperial in either calculator. Imperial inputs are converted and stored as metric values.', link: '/bmi', label: 'Open BMI Calculator' },
-		{ words: ['balanced', 'healthy eating', 'nutrition', 'diet', 'food'], text: 'A healthy eating pattern can look different for each person. General guidance emphasizes variety, adequacy and balance; no single diet fits everyone.', link: '/learn#pattern', label: 'Explore the health guide' },
-		{ words: ['history', 'export', 'delete', 'edit', 'saved'], text: 'History lets you filter, search, sort, edit, delete and export saved calculations. Treat downloaded health data as private.', link: '/history', label: 'Open History' },
-		{ words: ['pregnan', 'breastfeed', 'medical', 'condition', 'illness', 'medicine', 'medication', 'child', 'teen', 'minor', 'eating disorder'], text: 'These tools are not designed for children, pregnancy, breastfeeding, eating disorders, medical conditions or medication decisions. Please get individualized advice from a qualified healthcare professional.', link: '/faq', label: 'Read safety FAQs' }
+		{ words: ['bmi', 'body mass', 'body-mass-index', 'körpermassenindex'], text: 'BMI is weight divided by height squared. It is a screening measure, not a diagnosis, and adult ranges are not intended for children or teenagers.', link: '/learn#bmi', label: 'Read about BMI' },
+		{ words: ['calorie', 'calories', 'energy', 'bmr', 'kalorie', 'energie', 'grundumsatz'], text: 'The calculator estimates daily energy from your measurements and activity selection. It is not a measured value or a weight-loss prescription.', link: '/calorie', label: 'Open Calorie Calculator' },
+		{ words: ['unit', 'imperial', 'metric', 'pound', 'feet', 'einheit', 'metrisch', 'pfund', 'fuss', 'zoll'], text: 'Select Metric or Imperial in either calculator. Imperial inputs are converted and stored as metric values.', link: '/bmi', label: 'Open BMI Calculator' },
+		{ words: ['balanced', 'healthy eating', 'nutrition', 'diet', 'food', 'ausgewogen', 'ernährung', 'essen', 'lebensmittel'], text: 'A healthy eating pattern can look different for each person. General guidance emphasizes variety, adequacy and balance; no single diet fits everyone.', link: '/learn#pattern', label: 'Explore the health guide' },
+		{ words: ['history', 'export', 'delete', 'edit', 'saved', 'verlauf', 'exportieren', 'löschen', 'bearbeiten', 'gespeichert'], text: 'History lets you filter, search, sort, edit, delete and export saved calculations. Treat downloaded health data as private.', link: '/history', label: 'Open History' },
+		{ words: ['pregnan', 'breastfeed', 'medical', 'condition', 'illness', 'medicine', 'medication', 'child', 'teen', 'minor', 'eating disorder', 'schwanger', 'stillen', 'erkrankung', 'medikament', 'kind', 'jugendliche', 'essstörung'], text: 'These tools are not designed for children, pregnancy, breastfeeding, eating disorders, medical conditions or medication decisions. Please get individualized advice from a qualified healthcare professional.', link: '/faq', label: 'Read safety FAQs' }
 	];
 	function send(event) {
 		event.preventDefault();
@@ -28,14 +32,14 @@
 
 <div class="bot-widget">
 	{#if open}
-		<section class="chat" aria-label="Nutritracker guide assistant">
-			<header><div><strong>Nutritracker guide</strong><small>Local FAQ helper · no AI service</small></div><button type="button" class="close" aria-label="Close guide helper" onclick={() => open = false}>×</button></header>
-			<div class="messages" aria-live="polite">{#each messages as message}<div class:human={message.role === 'user'} class="message"><p>{message.text}</p>{#if message.link}<a href={message.link}>{message.label} <span aria-hidden="true">→</span></a>{/if}</div>{/each}</div>
-			<form onsubmit={send}><label class="sr-only" for="guide-question">Your question</label><input id="guide-question" bind:value={question} placeholder="Ask about the guide…" autocomplete="off" /><button type="submit" aria-label="Send question" disabled={!question.trim()}>Send</button></form>
-			<p class="scope">General information only. Not medical advice.</p>
+		<section class="chat" aria-label={tx('Nutritracker guide')}>
+			<header><div><strong>{tx('Nutritracker guide')}</strong><small>{tx('Local FAQ helper - no AI service')}</small></div><button type="button" class="close" aria-label={tx('Close guide helper')} onclick={() => open = false}>×</button></header>
+			<div class="messages" aria-live="polite">{#each messages as message}<div class:human={message.role === 'user'} class="message"><p>{message.role === 'bot' ? tx(message.text) : message.text}</p>{#if message.link}<a href={message.link}>{tx(message.label)} <span aria-hidden="true">→</span></a>{/if}</div>{/each}</div>
+			<form onsubmit={send}><label class="sr-only" for="guide-question">{tx('Your question')}</label><input id="guide-question" bind:value={question} placeholder={tx('Ask about the guide…')} autocomplete="off" /><button type="submit" aria-label={tx('Send question')} disabled={!question.trim()}>{tx('Send')}</button></form>
+			<p class="scope">{tx('General information only. Not medical advice.')}</p>
 		</section>
 	{/if}
-	<button type="button" class="launcher" aria-expanded={open} aria-label={open ? 'Close guide helper' : 'Open guide helper'} onclick={() => open = !open}><span aria-hidden="true">{open ? '×' : '?'}</span><small>{open ? 'Close' : 'Ask the guide'}</small></button>
+	<button type="button" class="launcher" aria-expanded={open} aria-label={open ? tx('Close guide helper') : tx('Open guide helper')} onclick={() => open = !open}><span aria-hidden="true">{open ? '×' : '?'}</span><small>{open ? tx('Close') : tx('Ask the guide')}</small></button>
 </div>
 
 <style>

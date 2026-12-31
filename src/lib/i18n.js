@@ -377,3 +377,23 @@ Object.assign(german, {
 	'Wow!': 'Wow!',
 	'WOW!': 'WOW!'
 });
+
+Object.assign(german, {
+	'Local FAQ helper - no AI service': 'Lokale FAQ-Hilfe · kein KI-Dienst',
+	'Open guide helper': 'Ratgeber-Hilfe öffnen',
+	'Send question': 'Frage senden',
+	'Nutritracker home': 'Nutritracker Startseite',
+	'Main navigation': 'Hauptnavigation',
+	'inches': 'Zoll',
+	'Imperial (lb, ft, in)': 'Imperial (lb, ft, Zoll)',
+	'The keto-inspired option is a rough very-low-carbohydrate example, not a treatment plan or proof of ketosis. Ask a clinician before trying a restrictive diet, especially if you have a condition or take medication.': 'Die Keto-Option ist ein grobes Beispiel für sehr wenige Kohlenhydrate, kein Behandlungsplan und kein Nachweis einer Ketose. Frage medizinisches Fachpersonal, bevor du eine restriktive Ernährungsweise ausprobierst, besonders bei Erkrankungen oder Medikamenteneinnahme.',
+	'Paleo describes food choices rather than a standard macro ratio. The calculator’s Paleo-inspired percentages are just one editable example, not a recommendation.': 'Paleo beschreibt eine Lebensmittelauswahl statt einer standardisierten Makroverteilung. Die Paleo-inspirierten Prozentwerte im Rechner sind nur ein anpassbares Beispiel und keine Empfehlung.',
+	'BMI is weight divided by height squared. It is a screening measure, not a diagnosis, and adult ranges are not intended for children or teenagers.': 'Der BMI ist das Gewicht geteilt durch die Körpergrösse zum Quadrat. Er ist ein Richtwert, keine Diagnose; die Bereiche für Erwachsene sind nicht für Kinder oder Jugendliche gedacht.',
+	'The calculator estimates daily energy from your measurements and activity selection. It is not a measured value or a weight-loss prescription.': 'Der Rechner schätzt den täglichen Energiebedarf anhand deiner Messwerte und deiner Aktivitätsauswahl. Das ist weder ein gemessener Wert noch eine Vorgabe zum Abnehmen.',
+	'A healthy eating pattern can look different for each person. General guidance emphasizes variety, adequacy and balance; no single diet fits everyone.': 'Eine ausgewogene Ernährung kann für jede Person anders aussehen. Allgemeine Empfehlungen betonen Vielfalt, ausreichende Versorgung und Balance; eine Ernährungsweise passt nicht für alle.',
+	'History lets you filter, search, sort, edit, delete and export saved calculations. Treat downloaded health data as private.': 'Im Verlauf kannst du gespeicherte Berechnungen filtern, suchen, sortieren, bearbeiten, löschen und exportieren. Behandle heruntergeladene Gesundheitsdaten vertraulich.',
+	'These tools are not designed for children, pregnancy, breastfeeding, eating disorders, medical conditions or medication decisions. Please get individualized advice from a qualified healthcare professional.': 'Diese Tools sind nicht für Kinder, Schwangerschaft, Stillzeit, Essstörungen, Erkrankungen oder Entscheidungen zu Medikamenten gedacht. Lass dich individuell von medizinischem Fachpersonal beraten.',
+	'I can answer questions about the calculators and general topics in this guide, but I cannot give personal medical advice. Try asking about BMI, calories, macros, keto or Paleo.': 'Ich kann Fragen zu den Rechnern und allgemeinen Themen im Ratgeber beantworten, aber keine persönliche medizinische Beratung geben. Frage zum Beispiel nach BMI, Kalorien, Makros, Keto oder Paleo.',
+	'Explore the health guide': 'Gesundheitsratgeber ansehen',
+	'Read safety FAQs': 'Sicherheits-FAQs lesen'
+});
