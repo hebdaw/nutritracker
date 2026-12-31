@@ -115,6 +115,7 @@
 				<path d="M310 84c0-15 9-24 20-24s20 9 20 24v20c0 13-9 22-20 22s-20-9-20-22z" fill="#e7aa82"/>
 				<path d="M310 87c-4-18 5-32 22-32 15 0 24 11 20 29-7-2-13-8-16-16-5 10-14 16-26 19z" fill="#293247"/>
 				<path d="M320 102h4m12 0h4" stroke="#273247" stroke-width="2.5" stroke-linecap="round"/>
+				<g class="doctor-pupils"><circle cx="321" cy="102" r="1.7" fill="#273247"/><circle cx="342" cy="102" r="1.7" fill="#273247"/></g>
 				<path class="doctor-smile" d="M326 113c4 3 8 3 12 0" fill="none" stroke="#a95c58" stroke-width="2" stroke-linecap="round"/>
 				<g class="doctor-lips">
 					<ellipse cx="332" cy="115" rx="4" ry="5" fill="#733e48"/>
@@ -123,7 +124,7 @@
 				<g class="doctor-surprise">
 					<path d="M315 94q5-5 10-2m11-1q5-3 10 2" fill="none" stroke="#293247" stroke-width="2.5" stroke-linecap="round"/>
 					<ellipse cx="320" cy="102" rx="4.5" ry="5" fill="#fff"/><ellipse cx="341" cy="102" rx="4.5" ry="5" fill="#fff"/>
-					<g class="doctor-pupils"><circle cx="320" cy="103" r="2" fill="#273247"/><circle cx="341" cy="103" r="2" fill="#273247"/></g>
+					<g class="surprise-pupils"><circle cx="320" cy="103" r="2" fill="#273247"/><circle cx="341" cy="103" r="2" fill="#273247"/></g>
 					<ellipse cx="332" cy="115" rx="4" ry="5.5" fill="#733e48"/>
 				</g>
 				<g class="glasses" fill="none" stroke="#287b9e" stroke-width="2">
@@ -270,8 +271,8 @@
 		71% { transform: translateX(0); animation-timing-function: steps(1, end); }
 		72% { transform: translate(0, 0); }
 		75% { transform: translate(0, 0); }
-		78% { transform: translate(0, -1.8px); }
-		83% { transform: translate(0, -1.8px); }
+		78% { transform: translate(2px, -4px); }
+		83% { transform: translate(2px, -4px); }
 		87% { transform: translate(0, 0); }
 		100% { transform: translate(0, 0); }
 	}
