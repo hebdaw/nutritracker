@@ -372,5 +372,6 @@ Object.assign(german, {
 	'Explore an estimated daily calorie target and macro split.': 'Entdecke einen geschätzten täglichen Kalorienbedarf und eine Makroverteilung.',
 	'Read practical guidance about health and nutrition estimates.': 'Lies praktische Hinweise zu Gesundheit und Ernährungsschätzungen.',
 	'Open the BMI calculator to explore a body mass estimate.': 'Öffne den BMI-Rechner für eine Einschätzung des Body-Mass-Index.',
-	'Click to open': 'Klicken zum Öffnen'
+	'Click to open': 'Klicken zum Öffnen',
+	'Thank God': 'Gott sei Dank!'
 });
