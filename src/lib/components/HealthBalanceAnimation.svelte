@@ -121,8 +121,8 @@
 <style>
 	.health-scene { height: 310px; border-radius: 22px; background: #cbd6ed; overflow: hidden; position: relative; }
 	.health-scene svg { width: 100%; height: 100%; display: block; }
-	.hotspot { cursor: pointer; }
-	.hotspot:focus-visible { outline: none; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #174d82); }
+	.hotspot { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .2s ease, filter .2s ease; }
+	.hotspot:hover, .hotspot:focus-visible { outline: none; transform: scale(1.09); filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #147cae); }
 	.info-card { position: absolute; z-index: 2; left: 16px; bottom: 16px; width: min(250px, calc(100% - 32px)); padding: 13px 15px; border: 1px solid #ffffffb8; border-radius: 12px; color: #243b4d; background: #fffffff2; box-shadow: 0 8px 24px #173e6330; pointer-events: none; animation: card-in .16s ease-out both; }
 	.info-card strong { display: block; font-size: 14px; }
 	.info-card p { margin: 5px 0 8px; font-size: 12px; line-height: 1.4; }
@@ -145,5 +145,8 @@
 	@keyframes doctor-react { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
 	@keyframes dial-sweep { from { transform: rotate(-8deg); } to { transform: rotate(352deg); } }
 	@media (max-width: 760px) { .health-scene { height: 240px; } }
-	@media (prefers-reduced-motion: reduce) { .balance-beam, .heart-group, .food-group, .leaf, .doctor, .doctor-head, .dial-hand, .info-card { animation: none !important; } }
+	@media (prefers-reduced-motion: reduce) {
+		.balance-beam, .heart-group, .food-group, .leaf, .doctor, .doctor-head, .dial-hand, .info-card { animation: none !important; }
+		.hotspot { transition: none; }
+	}
 </style>
