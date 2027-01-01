@@ -1,6 +1,6 @@
 # Project history and progress record
 
-This record reconstructs the project's committed history from the first reachable Git commit through the current `main` commit. It is based on `git log --reverse --date=short --format="%h | %ad | %s"`; commit subjects are reproduced as recorded. The date is the Git author date. Links use short commit IDs and can be opened in the repository's commit history.
+This record reconstructs the project's committed history from the first reachable Git commit through `5d454de`, the latest completed commit before the current template-alignment work. It is based on `git log --reverse --date=short --format="%h | %ad | %s"`; commit subjects are reproduced as recorded. The date is the Git author date. Links use short commit IDs and can be opened in the repository's commit history. Later commits remain visible in Git and should be added at the next history update.
 
 This is a retrospective record, not a contemporaneous diary. Git establishes that a change was committed, but does not establish every design discussion, attempt, test run, or reason behind it. Those details are included only where existing project documentation or user-provided evaluation information supports them. Missing task-level usability measurements remain missing; they are not inferred from the commit history.
 
@@ -13,7 +13,7 @@ This is a retrospective record, not a contemporaneous diary. Git establishes tha
 | 4 Dec 2026 | UI feedback, user stories and issue-planning artifacts, calculator units/history tools, guide bot and macro presets, browser-scoped history, and submission documentation were committed. `64f448b` is the prototype commit later identified as the usability-test version. | [`e74d9c2`](../commit/e74d9c2) through [`64f448b`](../commit/64f448b) |
 | 30 Dec 2026 | MongoDB input hardening and a Netlify staging workflow were committed. | [`b16ebf9`](../commit/b16ebf9), [`c07105d`](../commit/c07105d) |
 | 31 Dec 2026 | History, FAQ, and guide translations; the animated home illustration and its interaction/reaction refinements; and usability/submission documentation were committed. | [`1f48647`](../commit/1f48647) through [`edab5f2`](../commit/edab5f2) |
-| 1 Jan 2027 | The navigation was made sticky. The repository's latest recorded commit is `218adc9`. | [`218adc9`](../commit/218adc9) |
+| 1 Jan 2027 | The navigation was made sticky; documentation history and course-brief cross-checks were added and updated. | [`218adc9`](../commit/218adc9), [`47defe5`](../commit/47defe5), [`5d454de`](../commit/5d454de) |
 
 ## Complete committed chronology
 
@@ -67,6 +67,8 @@ Each row records one commit in chronological order. The subject is the Git commi
 | 2027-01-01 | [`46cff56`](../commit/46cff56) | docs: record usability test date |
 | 2027-01-01 | [`edab5f2`](../commit/edab5f2) | docs: complete usability session details |
 | 2027-01-01 | [`218adc9`](../commit/218adc9) | feat: keep navigation visible while scrolling |
+| 2027-01-01 | [`47defe5`](../commit/47defe5) | docs: record complete project history [skip ci] |
+| 2027-01-01 | [`5d454de`](../commit/5d454de) | docs: align history with course brief [skip ci] |
 
 ## Process documentation and known gaps
 
@@ -78,7 +80,7 @@ For future work, update this document when a meaningful project milestone is com
 
 ## Cross-check against the supplied course brief
 
-The following is a cross-check against the ZHAW assignment excerpt supplied by the user on 1 January 2027. The excerpt says that detailed phase requirements and Chapter 4's exact extension schema are provided separately in class/Moodle; this repository does not contain those official template details. This table therefore checks only what the supplied excerpt supports.
+The following is a cross-check against the ZHAW assignment excerpt and `VORLAGE_README.md` supplied by the user on 1 January 2027. The full template is now available for checking the exact README structure and Chapter 4 field labels.
 
 | Course expectation | Repository evidence | Status / gap |
 |---|---|---|
@@ -87,7 +89,7 @@ The following is a cross-check against the ZHAW assignment excerpt supplied by t
 | Decide: record selection criteria, workflows, and the selected reference mockup. | README §3.3 describes the selected layout and end-to-end workflows; the project overview links the Figma reference. | The high-level choice and workflows are present. A comparative variant record and explicit selection criteria are not evidenced in the repository. |
 | Prototype: implement the exercise-scope core functionality. | README §§2–3.4 and source routes/components document the SvelteKit application, calculators, history, guide, and FAQ. | Implementation is versioned; this history file does not itself certify functional correctness. |
 | Validate: conduct user evaluation, record observations and key measures, and derive improvements. | README “Usability Evaluation” and [`evaluation-plan.md`](evaluation-plan.md) record the two-person setup, tasks, qualitative notes, issue map, and prioritized changes. | The reported session date/time and approximate overall duration are present. Per-task completion/help/not-solved counts and task durations remain unrecorded; no numeric outcomes are inferred. |
-| Document each optional extension in Chapter 4 using the provided field names/order, benefit, scope boundary, implementation, and evidence. | README §4 contains extension sections, implementation notes, and code/evaluation references. | Content is present, but the official Moodle schema's exact labels and order cannot be checked from the excerpt supplied here. Compare against the official template before submission. |
+| Document each optional extension in Chapter 4 using the provided field names/order, benefit, scope boundary, implementation, and evidence. | README §4 now uses separate 4.1/4.2 sections and the five required fields for each extension. | Relevant screenshots for later UI changes are still missing; existing screenshots show earlier views. Code-only input hardening and the structured history entry explain why a screenshot is not meaningful and provide code/document references instead. |
 | Document AI use and retain responsibility for correctness and rights. | README §6 and [`ki-einsatz.md`](ki-einsatz.md). | AI use and responsibilities are declared in the repository. |
 | Use Git/GitHub and organize the project; structured commit history and issue management are named as optional extensions. | Git history is now enumerated above; README §5 links backlog and issue templates. | Commit history is evidenced. Issue templates exist, but the README correctly does not claim that GitHub issues were actually created. |
 | Provide the repository, Markdown documentation, online app, and course submission materials. | Root `README.md`, [`submission-checklist.md`](submission-checklist.md), GitHub remote, and Netlify deploy record. | The latest confirmed Netlify deployment predates code commit `218adc9`; the checklist marks confirmation of the latest live source as open. The official Moodle template/rubric still requires a manual comparison. |

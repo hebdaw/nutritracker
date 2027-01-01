@@ -1,20 +1,38 @@
-# Projektdokumentation — Nutritracker
+# Projektdokumentation - Nutritracker
 
 ## Projektübersicht & Zugänge
 
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | Nutritracker |
-| Verfasser/in | GitHub-Projektinhaber: hebdaw; Hebron Dawit |
+| Verfasser/in | Hebron Dawit; Klasse nicht dokumentiert |
 | GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; öffentlich, zuletzt am 1. Januar 2027 bestätigt) |
-| Bereitgestellte App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) — zuletzt bestätigter Production-Deploy `6b378c0802ce0ad64f4298bf`, Quellstand `edab5f222c76963b7b4f460f7eb5bcb824dbcd76`. Dieser Deploy liegt vor der Navigationsänderung `218adc9`; ein nachfolgender automatischer Deploy ist nicht bestätigt. Die ältere URL [nutritracker-sfv7.netlify.app](https://nutritracker-sfv7.netlify.app/) ist die URL des Peer-Tests, nicht der zuletzt bestätigte Production-Deploy. |
-| Aktueller Quellstand | `origin/main` enthält `47defe5` (Dokumentation); die letzte Anwendungscode-Änderung ist `218adc9`. `npm run check` und `npm run build` waren zuletzt beim früheren Stand `eb22ae4` erfolgreich; sie wurden nach `218adc9` nicht erneut protokolliert. |
-| Repository-Zugriff | Das öffentliche Repository wurde am 1. Januar 2027 bestätigt. Die Sichtbarkeit und Dozierendenzugriffe vor der Abgabe nochmals auf GitHub prüfen. |
-| Evaluation | Qualitative Notizen von zwei Testpersonen dokumentiert; getestet wurden `https://nutritracker-sfv7.netlify.app/` bei Commit `64f448b`. Der Termin 16. Dezember 2026, 15:00 Uhr und etwa 10 Minuten Gesamtdauer pro Testperson wurden nachträglich vom Nutzer mitgeteilt. Erfolgsquoten, Hilfebedarf, nicht gelöste Aufgaben und aufgabenbezogene Dauer sind nicht protokolliert (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)). |
-| Walkthrough-Video | Noch durch die abgebende Person aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
-| Testzugänge | Nicht erforderlich (die App hat keine Benutzerkonten) |
+| Aktuelle App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) (zuletzt bestätigter Production-Deploy `6b378c0802ce0ad64f4298bf`, Quellstand `edab5f222c76963b7b4f460f7eb5bcb824dbcd76`; Deploy nach `218adc9` noch nicht bestätigt) |
+| Getestete Version | [Peer-Test-App](https://nutritracker-sfv7.netlify.app/), getesteter Prototyp-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` |
+| Testzugänge | Nicht erforderlich: keine App-Konten oder Testpasswörter; die History ist browsergebunden. |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
-| Weitere Artefakte | [`AGENTS.md`](AGENTS.md), [`docs/ki-einsatz.md`](docs/ki-einsatz.md), [`.env.example`](.env.example) |
+| Weitere Artefakte [Optional] | [`docs/user-stories.md`](docs/user-stories.md), [`docs/user-flow.md`](docs/user-flow.md), [`docs/evaluation-plan.md`](docs/evaluation-plan.md), [`docs/project-history.md`](docs/project-history.md), [`docs/health-content.md`](docs/health-content.md) |
+
+> **Zugriff:** Das Repository ist öffentlich. Die aktuelle App-URL und verlinkte Artefakte vor Abgabe nochmals direkt öffnen.
+
+## Inhaltsverzeichnis
+
+[Projektübersicht & Zugänge](#projektübersicht--zugänge)
+
+1. [Ausgangslage](#1-ausgangslage)
+2. [Lösungsidee](#2-lösungsidee)
+3. [Vorgehen & Artefakte](#3-vorgehen--artefakte)
+   1. [Understand & Define](#31-understand--define)
+   2. [Sketch](#32-sketch)
+   3. [Decide](#33-decide)
+   4. [Prototype](#34-prototype)
+   5. [Validate](#35-validate)
+4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
+5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
+6. [KI-Deklaration](#6-ki-deklaration)
+7. [Anhang (optional)](#7-anhang-optional)
+
+> Massgeblich bleiben die Anforderungen aus Unterricht und Moodle. Die offizielle README-Vorlage wurde für Kapitelreihenfolge und das Erweiterungsschema verwendet.
 
 ## 1. Ausgangslage
 
@@ -57,29 +75,30 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ### 3.4 Prototype
 
-#### 3.4.1 Entwurf (Design)
+#### 3.4.1. Entwurf (Design)
 
 - **Informationsarchitektur:** `/` Startseite, `/bmi` BMI-Rechner, `/calorie` Kalorien- und Makrorechner, `/history` Verlauf, `/history/[id]/edit` zum Bearbeiten, `/learn` Gesundheitsguide und `/faq` FAQ. Der Guide-Bot ist global verfügbar.
 - **User Interface Design:** Die Startseite bietet drei Funktionskarten und die Navigation verknüpft Rechner, History, Guide und FAQ. Rechnerseiten zeigen Formular und Ergebnisbereich; die History bietet Suche, Typ-/Datumsfilter, Sortierung und Export. Die vorhandenen Screenshots [Home](docs/screenshots/home.png), [BMI](docs/screenshots/bmi.png) und [Calorie](docs/screenshots/calorie.png) dokumentieren frühere Rechneransichten, nicht den vollständigen aktuellen Stand.
 - **Designentscheidungen:** Die Oberfläche orientiert sich am Referenz-Mockup und ergänzt die für Datenbankpersistenz nötigen Status- und Fehlermeldungen.
 
-#### 3.4.2 Umsetzung (Technik)
+#### 3.4.2. Umsetzung (Technik)
 
 - **Technologie-Stack:** SvelteKit 3, Svelte 5, JavaScript und MongoDB (`mongodb`).
 - **Tooling:** Visual Studio Code, Git/GitHub, Node.js/npm und OpenAI Codex als Coding-Agent.
 - **Vorgehen bei der Implementierung:** Berechnungen und Validierung liegen in reinen Funktionen. SvelteKit-Form-Actions verarbeiten Eingaben; MongoDB wird ausschliesslich serverseitig verwendet.
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Ein zufälliges HTTP-only Browser-Cookie wird gehasht als Owner-Schlüssel verwendet und begrenzt History-Abfragen auf den Browser; es gibt kein Login. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
-- **Deployment:** The project has previously been deployed at the URL in the project overview. The deployment was not compared with the final repository source during this hand-in audit; no claim is made that the newest changes are live. Historical deployment troubleshooting is retained in `docs/ki-einsatz.md`.
+- **Deployment:** Die aktuelle App und der letzte bestätigte Netlify-Quellstand stehen in der [Projektübersicht](#projektübersicht--zugänge). Der letzte bestätigte Deploy ist älter als die Anwendungscode-Änderung `218adc9`; ein neuerer Live-Stand ist nicht belegt.
 - **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
-## Usability Evaluation
+### 3.5 Validate
 
-- **Getesteter Prototyp und URL:** `64f448b98a031a2605ba898ffd12933059e66a1a` unter [https://nutritracker-sfv7.netlify.app/](https://nutritracker-sfv7.netlify.app/), laut nachträglicher Angabe des Nutzers. `f59275b` ist ein späterer, nur die Dokumentation betreffender Commit auf `staging`; er ist nicht der getestete Prototyp-Commit. Der Nutzer hat den Termin nachträglich mit 16. Dezember 2026, 15:00 Uhr angegeben; die URL- und Datumsfelder im PDF waren leer.
-- **Ziele, Setup und Szenario:** Moderierter Think-aloud-Test vor Ort in der PT-Kleinklasse, etwa 10 Minuten pro Testperson. Vorab wurde die Datenbank-Erreichbarkeit geprüft; getestet wurde auf einem MacBook mit geöffneter Startseite in einem frischen Browserprofil, weil der Verlauf an den Browser gebunden ist. Das Aufgabenblatt lag auf einem Smartphone. Im Szenario «Ein Trainingstag mit Luca» (25 Jahre, männlich, 180 cm, 80 kg, Training an vier Tagen pro Woche) sollte die Testperson (1) den BMI berechnen und die Kategorie erklären, (2) ein passendes Aktivitätsniveau wählen und den täglichen Kalorienbedarf ablesen, (3) den gespeicherten BMI-Eintrag im Verlauf von 80 kg auf 78 kg korrigieren.
-- **Stichprobe:** n = 2 (TP 1 und TP 2); weitere Profilangaben wurden nicht übermittelt.
-- **Kontrollwerte:** BMI **24,7**; täglicher Energiebedarf **2'798 kcal/Tag**; korrigierter BMI bei 78 kg **24,1**.
-- **Erfolgsquoten, Hilfe und aufgabenbezogene Dauer:** Im PDF fehlen die individuellen Aufgabenresultate, Hilfs-/Nichtlösungswerte und Aufgabenzeiten. Die Gesamtdauer lag nach späterer Nutzerangabe bei etwa 10 Minuten pro Testperson. Die untenstehenden `[TODO]`-Felder für Aufgabenwerte bleiben offen; daraus wird keine Erfolgsquote abgeleitet.
+- **Getestete Version:** [Peer-Test-App](https://nutritracker-sfv7.netlify.app/) mit Prototyp-Commit `64f448b98a031a2605ba898ffd12933059e66a1a`. `f59275b` ist ein späterer Dokumentations-Commit und nicht der getestete Prototyp. URL und Commit wurden nachträglich vom Nutzer bestätigt.
+- **Ziele der Prüfung:** (1) BMI berechnen und die Kategorie erklären; (2) Aktivitätsniveau wählen und den täglichen Kalorienbedarf ablesen; (3) einen gespeicherten BMI-Verlaufseintrag finden und von 80 kg auf 78 kg korrigieren.
+- **Vorgehen:** Moderierter Think-aloud-Test vor Ort in der PT-Kleinklasse, am 16. Dezember 2026 um 15:00 Uhr. Pro Testperson etwa 10 Minuten. Start auf einem MacBook in einem frischen Browserprofil, weil die History browsergebunden ist; Datenbank-Erreichbarkeit wurde vorab geprüft. Das Aufgabenblatt wurde auf einem Smartphone bereitgestellt. Szenario: «Ein Trainingstag mit Luca» (25 Jahre, männlich, 180 cm, 80 kg, Training an vier Tagen pro Woche).
+- **Stichprobe:** `n = 2` (TP 1 und TP 2); weitere Profilangaben sind nicht dokumentiert.
+- **Aufgaben/Szenarien:** Die drei Aufgaben im Luca-Szenario stehen unter «Ziele der Prüfung»; sie wurden in der angegebenen Reihenfolge bearbeitet.
+- **Kennzahlen & Beobachtungen:** Kontrollwerte: BMI **24,7**, Energiebedarf **2'798 kcal/Tag**, korrigierter BMI bei 78 kg **24,1**. Qualitative Notizen berichten grundsätzlich nutzbare Kernabläufe, störende Animation, Wunsch nach einem Sprachumschalter und Rückmeldung zu ft/in sowie zum Health Guide. Commit `64f448b` hatte cm bereits als Standard; die Unterlagen belegen nicht, ob TP 1 während des Tests manuell auf ft/in wechselte. Individuelle Aufgabenresultate, Hilfebedarf, nicht gelöste Aufgaben und Aufgabenzeiten fehlen; sie wurden nicht geschätzt.
 
 | Aufgabe | Erfolgsquote allein (%) | Erfolgsquote mit Hilfe (%) | Nicht gelöst (%) | Dauer |
 |---|---|---|---|---|
@@ -87,54 +106,87 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 | Aktivitätsniveau wählen und Tagesbedarf ablesen | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] |
 | Gespeicherten BMI-Eintrag im Verlauf von 80 kg auf 78 kg korrigieren | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] | [TODO: nicht protokolliert] |
 
-- **Feedback Grid und Issue Map:** Die im PDF enthaltenen qualitativen Beobachtungen sind in der [Feedback-Grid-Auswertung](docs/evaluation-plan.md#feedback-grid) und der [Issue Map](docs/evaluation-plan.md#issue-map-and-response) dokumentiert. Die Issue Map verwendet die NN/Group-Schweregrade 0–4: 0 kein Problem/Feature-Wunsch, 1 kosmetisch, 2 kleines Problem/niedrige Priorität, 3 grosses Problem/hohe Priorität, 4 Usability-Katastrophe/sofort beheben.
-- **Zusammenfassung:** Beide Testpersonen beschrieben die Kernabläufe grundsätzlich als nutzbar, empfanden die Animation aber als störend und wünschten einen Sprachumschalter. TP 1 störte die Eingabe in ft/in und fand den Health Guide zu schlicht; der getestete Commit `64f448b` hatte cm bereits als Standard, doch das PDF bestätigt nicht, ob TP 1 manuell zu imperialen Einheiten gewechselt hatte. Die Gesamtdauer lag bei etwa 10 Minuten pro Testperson; individuelle Aufgabenabschlüsse und aufgabenbezogene Zeiten wurden nicht protokolliert.
-- **Priorisierte Verbesserungen:** (1) cm als Standard mit optionalem ft/in-Umschalter (Grad 3); (2) Bewegung reduzieren und `prefers-reduced-motion` respektieren (Grad 2); (3) DE/EN-Umschalter oben links (Grad 2); (4) Health Guide visuell strukturieren (Grad 1). Die Änderungen und ihr aktueller Umsetzungsstand sind in [Kapitel 4](#4-erweiterungen-optional) beschrieben; Basisübungen und Trainingsprogramm-Tab bleiben Backlog (Grad 0).
-- **Technische Prüfungen (separat vom Peer-Test):** Die Kontrollwerte wurden lokal geprüft; MongoDB-Update behielt dieselbe Eintrags-ID und erzeugte kein Duplikat. `npm run check` und `npm run build` waren erfolgreich. Daraus wird kein Nachweis für einen Netlify-Live-Stand abgeleitet.
+- **Nachweise:** [Feedback Grid](docs/evaluation-plan.md#feedback-grid), [Issue Map mit NN/Group-Schweregraden 0–4](docs/evaluation-plan.md#issue-map-and-response), Szenario und Aufgaben in [docs/evaluation-plan.md](docs/evaluation-plan.md). Individuelle Aufgabenprotokolle und Aufgabenzeiten wurden nicht übermittelt.
+- **Zusammenfassung der Resultate:** Beide Testpersonen beschrieben die Kernabläufe grundsätzlich als nutzbar. Als Verbesserungsbedarf wurden störende Bewegung, ein Sprachumschalter und die visuelle Gestaltung des Health Guides genannt; TP 1 äusserte zudem Rückmeldung zur Einheiteneingabe. Die Gesamtdauer betrug nach nachträglicher Nutzerangabe etwa 10 Minuten pro Testperson, während Aufgabenresultate und einzelne Aufgabenzeiten nicht protokolliert sind.
+- **Abgeleitete Verbesserungen:** Priorisiert wurden cm als Standard mit optionalem ft/in (Grad 3), reduzierte Bewegung und `prefers-reduced-motion` (Grad 2), ein prominenter DE/EN-Schalter (Grad 2) und visuelle Strukturierung des Health Guides (Grad 1). Der Umsetzungsstand ist in [Kapitel 4](#4-erweiterungen-optional) dokumentiert. Basisübungen und Trainingsprogramm-Tab bleiben Backlog (Grad 0). Kontrollwerte und same-record History-Korrektur wurden zusätzlich lokal technisch geprüft; das sind keine Teilnehmenden-Ergebnisse.
 
 ## 4. Erweiterungen [Optional]
 
-### Metrische und imperiale Eingaben
+Die Einträge folgen dem Feldschema und der Reihenfolge aus der offiziellen `VORLAGE_README.md`. Die vorhandenen Screenshots unter [`docs/screenshots/`](docs/screenshots/) zeigen frühere Ansichten und belegen die unten beschriebenen späteren UI-Erweiterungen nicht. Wo ein passender aktueller Screenshot fehlt, ist das als offener Nachweis markiert; Codeverweise ersetzen den geforderten Screenshot nicht, wenn ein Screenshot sinnvoll ist.
 
-- **Bedarf:** Personen sollen Gewichts- und Grössenangaben in ihrem gewohnten Einheitensystem eingeben können.
-- **Lösung und Umsetzung:** BMI-, Kalorien- und Edit-Formulare unterstützen kg/cm und lb/ft/in. Beim Wechsel werden vorhandene Angaben konvertiert. Servervalidierung normalisiert Eingaben auf kg/cm; bestehende MongoDB-Dokumente bleiben kompatibel.
-- **Prüfung:** Form- und Rechner-Routen sind Teil der lokalen HTTP-Prüfung; Eingaben werden serverseitig erneut validiert.
+### 4.1 Software-Erweiterungen
 
-### Personalisierbare Makroverteilung
+#### 4.1.1 Metrische und imperiale Eingaben
+- **Beschreibung & Nutzen:** BMI-, Kalorien- und Bearbeitungsformulare erlauben kg/cm sowie lb/ft/in; metrische Einheiten sind Standard. So können Personen ihr bevorzugtes Einheitensystem wählen.
+- **Abgrenzung zum Mindestumfang:** Die Kernaufgabe bleibt die Berechnung und Bearbeitung von BMI- und Kalorienwerten. Die zusätzliche Einheitenwahl und Umrechnung geht über diese Rechner-Workflows hinaus; die genaue Abgrenzung zur Übungsvorgabe ist anhand der Wochen-8-Unterlagen zu bestätigen.
+- **Umsetzung:** [`MeasurementFields.svelte`](src/lib/components/MeasurementFields.svelte) verwaltet Standard und Umschaltung; [`calculations.js`](src/lib/calculations.js) normalisiert Eingaben in kg/cm. Serverseitige Validierung bleibt aktiv.
+- **Nachweise:** Code: [`MeasurementFields.svelte`](src/lib/components/MeasurementFields.svelte), [`calculations.js`](src/lib/calculations.js), [`calculation-input.js`](src/lib/calculation-input.js). [`bmi.png`](docs/screenshots/bmi.png) zeigt eine frühere metrische Eingabe, aber nicht den Umschalter. **TODO:** aktueller Screenshot mit sichtbarem cm-Standard und Umschalter ergänzen.
+- **Bezug zur Evaluation:** Ja. Issue Map: Rückmeldung zur ft/in-Eingabe; Commit `64f448b` hatte cm bereits als Standard. Die Testunterlagen belegen nicht, ob TP 1 während des Tests manuell auf imperial umgeschaltet hatte.
 
-- **Bedarf:** Nutzende sollen Beispielverteilungen vergleichen und eigene Prozentanteile berechnen können.
-- **Lösung und Umsetzung:** Der Kalorienrechner bietet Balanced (15/30/55), Higher Protein, Lower Carb, Keto-inspired und Mediterranean-/Paleo-inspired Beispiele sowie Custom. Eigene ganzzahlige Anteile müssen jeweils mindestens 5 % betragen und zusammen 100 % ergeben. Grammwerte werden aus dem geschätzten Energiebedarf mit 4 kcal/g für Protein und Kohlenhydrate sowie 9 kcal/g für Fett berechnet. Auswahl und Prozentanteile werden mit dem Ergebnis gespeichert, in History und CSV angezeigt und beim Bearbeiten vorbelegt. Vorhandene Einträge ohne Makro-Metadaten behalten beim Bearbeiten ihre bisherige 30/30/40-Verteilung.
-- **Einordnung:** Presets sind bearbeitbare Rechenbeispiele, keine offiziellen Definitionen oder individuellen Ernährungsempfehlungen. Paleo bezeichnet eine Lebensmittelauswahl und hat keine feste Makroverteilung. Hinweise, Sicherheitsgrenzen und Quellen: [`docs/health-content.md`](docs/health-content.md).
+#### 4.1.2 Personalisierbare Makroverteilung
+- **Beschreibung & Nutzen:** Vordefinierte und eigene Makroanteile ermöglichen den Vergleich verschiedener Rechenbeispiele und machen den Kalorienworkflow anpassbar.
+- **Abgrenzung zum Mindestumfang:** Die Erweiterung ergänzt den Tagesenergie-Schätzwert um bearbeitbare Makroverteilungen; sie ist keine Voraussetzung für die reine Kalorienberechnung. Die genaue Abgrenzung zur Übungsvorgabe ist anhand der Wochen-8-Unterlagen zu bestätigen.
+- **Umsetzung:** [`MacroDistribution.svelte`](src/lib/components/MacroDistribution.svelte) bietet Presets und Custom. Individuelle ganzzahlige Anteile müssen mindestens 5 % betragen und zusammen 100 % ergeben. Grammwerte werden mit 4 kcal/g für Protein und Kohlenhydrate sowie 9 kcal/g für Fett berechnet und mit Einträgen gespeichert. Hinweise und Quellen stehen in [`health-content.md`](docs/health-content.md).
+- **Nachweise:** Code: [`MacroDistribution.svelte`](src/lib/components/MacroDistribution.svelte), [`calculations.js`](src/lib/calculations.js), History-Edit unter [`src/routes/history/[id]/edit/+page.svelte`](src/routes/history/%5Bid%5D/edit/+page.svelte). [`calorie.png`](docs/screenshots/calorie.png) zeigt die frühere Rechneransicht ohne diese Erweiterung. **TODO:** aktueller Screenshot mit Preset und Custom-Anteilen ergänzen.
+- **Bezug zur Evaluation:** Nein.
 
-### FAQ, Health Guide und lokaler Bot
+#### 4.1.3 FAQ, Health Guide und lokaler Bot
+- **Beschreibung & Nutzen:** `/faq` bietet durchsuchbare Antworten; `/learn` strukturiert allgemeine Gesundheitsinformationen mit Themenmarkern und Callouts. Der lokale FAQ-Matcher hilft bei der Navigation zu passenden Antworten.
+- **Abgrenzung zum Mindestumfang:** Informationsseiten und Bot ergänzen die Kernrechner; sie berechnen oder speichern keine Werte und ersetzen keine individuelle medizinische Beratung. Die genaue Abgrenzung zur Übungsvorgabe ist anhand der Wochen-8-Unterlagen zu bestätigen.
+- **Umsetzung:** FAQ und Guide liegen in [`src/routes/faq/+page.svelte`](src/routes/faq/+page.svelte) und [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte); der Bot ist [`FAQBot.svelte`](src/lib/components/FAQBot.svelte). Der Bot verwendet feste Antworten und keine KI- oder Drittanbieter-API. Quellen und Grenzen: [`health-content.md`](docs/health-content.md).
+- **Nachweise:** Code und Quellen sind oben verlinkt. **TODO:** aktuelle Screenshots der FAQ-Suche, Guide-Callouts und Bot-Antwort ergänzen; vorhandene `home.png`/`history.png` zeigen diese Ansichten nicht.
+- **Bezug zur Evaluation:** Ja, teilweise. Die visuelle Struktur des Health Guides war eine priorisierte Rückmeldung (Grad 1); FAQ und Bot wurden nicht als daraus abgeleitet dokumentiert.
 
-- **Lösung:** `/faq` stellt durchsuchbare, kategorisierte Antworten bereit; `/learn` behandelt Ernährungsmuster, Nährstoffe, Diätansätze, Hydration, Energie, BMI und alltagstaugliche Gewohnheiten. Beide Seiten sind über die Navigation erreichbar.
-- **Health Guide:** Themenmarker und Callouts strukturieren den Inhalt mit Akzentfarben und erleichtern das Scannen.
-- **Bot:** Der kleine FAQ-Matcher ordnet eingegebene Fragen Schlüsselwörtern zu, liefert fest formulierte Antworten und interne Links; unbekannte Fragen werden zur FAQ geleitet. Er verwendet keine KI-/Drittanbieter-API, übermittelt keine Frage und greift nicht auf History-Daten zu.
-- **Grenzen:** Die Seiten und der Bot ersetzen keine persönliche medizinische Beratung. Kinder, Schwangerschaft, Stillzeit, Essstörungen, Erkrankungen oder Medikamente benötigen individuelle Fachberatung.
+#### 4.1.4 Verbesserungen aus der Usability-Evaluation
+- **Beschreibung & Nutzen:** Ein EN/DE-Schalter, reduzierte Bewegung und visuelle Akzente im Health Guide greifen priorisierte Rückmeldungen auf und verbessern Orientierung sowie Lesbarkeit.
+- **Abgrenzung zum Mindestumfang:** Die Änderungen verfeinern die vorhandene Navigation und Informationsdarstellung; die Rechner-Kernfunktionen bleiben davon unabhängig. Sie sind als Iterationen auf Basis der Evaluation dokumentiert.
+- **Umsetzung:** Der Sprachzustand und `prefers-reduced-motion` liegen in [`src/routes/+layout.svelte`](src/routes/+layout.svelte); Übersetzungen liegen in [`src/lib/i18n.js`](src/lib/i18n.js); Callouts und Themenstruktur in [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte).
+- **Nachweise:** Codeverweise stehen oben. **TODO:** aktuelle Screenshots mit Sprachschalter und Guide-Callouts ergänzen. Reduzierte Bewegung ist zusätzlich im CSS-Media-Query in `+layout.svelte` belegt.
+- **Bezug zur Evaluation:** Ja. Sprachumschalter und Bewegung: Grad 2; Health-Guide-Struktur: Grad 1. Nicht umgesetzt wurden Basisübungen und Trainingsprogramm-Tab (Backlog, Grad 0).
 
-### Änderungen aus der Usability-Evaluation
+#### 4.1.5 Interaktive Home-Illustration
+- **Beschreibung & Nutzen:** Eine animierte Waage mit anklickbaren Elementen macht die Home-Seite interaktiv und führt von Elementen zu passenden App-Seiten.
+- **Abgrenzung zum Mindestumfang:** Die Illustration ist eine zusätzliche Präsentations- und Navigationsfunktion; sie ist für BMI-/Kalorienberechnung und History nicht erforderlich.
+- **Umsetzung:** [`HealthBalanceAnimation.svelte`](src/lib/components/HealthBalanceAnimation.svelte) enthält Waage, fallende Lebensmittel, Reaktionssequenzen, Hotspots, Hover-Hervorhebung und `prefers-reduced-motion`; die Home-Seite bindet die Komponente in [`src/routes/+page.svelte`](src/routes/+page.svelte) ein.
+- **Nachweise:** Codeverweise stehen oben. [`home.png`](docs/screenshots/home.png) zeigt eine frühere statische Illustration, nicht die aktuelle Animation oder Reaktionen. **TODO:** aktueller Screenshot der Animation bzw. ihrer interaktiven Zustände ergänzen.
+- **Bezug zur Evaluation:** Teilweise. Die Reduktion von Bewegung berücksichtigt den Eval-Hinweis; die spätere Animation und ihre gestaffelten Reaktionen wurden nachträglich als weitere Nutzerwünsche umgesetzt.
 
-- **Sprache:** Ein prominenter EN/DE-Schalter links in der Kopfzeile merkt sich die Auswahl und übersetzt die Navigation, History, FAQ, den Health Guide sowie die Rechneroberflächen.
-- **Bewegung:** Die Startseiten-Illustration ist auf späteren Nutzerwunsch animiert. `prefers-reduced-motion` schaltet ihre Animationen und Übergänge ab; dadurch bleibt die Systemeinstellung aus dem Usability-Feedback berücksichtigt.
-- **Backlog:** Basisübungen und ein Trainingsprogramm-Tab bleiben optionale Ideen ausserhalb des Kernumfangs.
+#### 4.1.6 History-Suche und druckbare Ergebnisse
+- **Beschreibung & Nutzen:** Suche, Typ-/Datumsfilter und Sortierung erleichtern das Wiederfinden gespeicherter Berechnungen; BMI- und Kalorienergebnisse lassen sich drucken.
+- **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen. Die konkrete Mindestanforderung für History-Funktionen ist anhand der Übungsunterlagen zu bestätigen.
+- **Umsetzung:** Filterung und Sortierung liegen in [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte); Druckansichten in [`src/routes/bmi/+page.svelte`](src/routes/bmi/+page.svelte) und [`src/routes/calorie/+page.svelte`](src/routes/calorie/+page.svelte).
+- **Nachweise:** Codeverweise stehen oben. [`history.png`](docs/screenshots/history.png) zeigt eine frühere Ansicht mit Datenbankfehler und belegt keine funktionierende Suche. **TODO:** aktuelle History mit Such-/Datumsfiltern und eine Druckansicht ergänzen.
+- **Bezug zur Evaluation:** Ja, die Suche und Korrektur eines gespeicherten BMI-Eintrags war Testaufgabe 3. Task-Level-Erfolgsdaten fehlen.
 
-### History-Suche und druckbare Ergebnisse
+#### 4.1.7 History als CSV exportieren
+- **Beschreibung & Nutzen:** Gefilterte BMI- und Kalorienberechnungen lassen sich zur Archivierung oder Tabellenanalyse herunterladen.
+- **Abgrenzung zum Mindestumfang:** CSV ist ein zusätzlicher Exportweg neben der Anzeige und Bearbeitung in der App.
+- **Umsetzung:** [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte) erzeugt den Export im Browser; [`src/lib/csv.js`](src/lib/csv.js) escaped Zellen und neutralisiert Tabellenformeln. Es ist kein zusätzlicher Datenbank-Endpunkt erforderlich.
+- **Nachweise:** Codeverweise stehen oben. Vorhandene Screenshots zeigen den Export nicht. **TODO:** aktuelle History-Ansicht mit Export-Schaltfläche und eine kurze Beispiel-CSV ergänzen.
+- **Bezug zur Evaluation:** Nein.
 
-- **Lösung:** Die History kann nach Text, Typ und Datum gefiltert sowie chronologisch sortiert werden. CSV exportiert die aktuelle gefilterte Liste einschliesslich gespeicherter Makroanteile. BMI- und Kalorienergebnisse bieten eine Druckansicht.
-- **Prüfung:** Der CSV-Export neutralisiert Tabellenformeln und maskiert Zellen. Die History und die Ergebnisrouten wurden lokal auf HTTP-Erreichbarkeit geprüft.
+#### 4.1.8 MongoDB-Eingabevalidierung
+- **Beschreibung & Nutzen:** Eingaben werden gehärtet, damit unerwartete oder manipulierte Formularwerte nicht als beliebige Datenbankoperatoren verarbeitet werden.
+- **Abgrenzung zum Mindestumfang:** Dies ist eine technische Sicherheitsverbesserung ausserhalb der sichtbaren Rechner-Workflows. Es ist MongoDB-Input-Härtung, keine SQL-Injection-Abwehr.
+- **Umsetzung:** [`calculation-input.js`](src/lib/calculation-input.js) begrenzt Felder und normalisiert Werte. [`entries.js`](src/lib/server/entries.js) validiert ObjectIds und verwendet serverseitig aufgebaute Filter mit Browser-Owner-Schlüssel.
+- **Nachweise:** Relevante Funktionen: `normalizeCalculationInput`, `getCalculationById`, `updateCalculationById`, `deleteCalculationById`. Ein Screenshot ist für serverseitige Eingabevalidierung nicht aussagekräftig; die Codestellen sind der geeignete Nachweis.
+- **Bezug zur Evaluation:** Nein.
 
-### History als CSV exportieren
+#### 4.1.9 Beim Scrollen sichtbare Navigation
+- **Beschreibung & Nutzen:** Die Kopfzeile bleibt beim Scrollen am oberen Rand sichtbar und hält die Seitenwechsel erreichbar.
+- **Abgrenzung zum Mindestumfang:** Die Erweiterung verbessert die Navigation über längere Seiten; sie ändert keine Rechnerfunktion.
+- **Umsetzung:** Sticky-Positionierung und deckender Hintergrund sind in [`src/routes/+layout.svelte`](src/routes/+layout.svelte) umgesetzt.
+- **Nachweise:** Codeverweis steht oben. **TODO:** aktueller Screenshot einer gescrollten Seite ergänzen.
+- **Bezug zur Evaluation:** Nein; Änderung nach der dokumentierten Evaluation auf späteren Nutzerwunsch.
 
-- **Bedarf:** Nutzende können gespeicherte Berechnungen ausserhalb der App archivieren oder in einer Tabellenkalkulation weiterverwenden.
-- **Lösung:** In der History steht `Export CSV` zur Verfügung, sobald passende Einträge vorhanden sind. Exportiert werden die aktuell gefilterten Zeilen. Der Export bündelt BMI- und Kalorienfelder in einer gemeinsamen Tabelle; für den jeweils anderen Berechnungstyp bleiben die nicht zutreffenden Spalten leer.
-- **Umsetzung:** Die CSV wird im Browser aus den bereits geladenen History-Einträgen erzeugt und heruntergeladen. Es ist kein zusätzlicher Datenbank-Endpunkt und kein npm-Paket nötig. CSV-Zellen werden maskiert und korrekt escaped; UTF-8-BOM und CRLF-Zeilenenden verbessern die Kompatibilität mit Tabellenprogrammen. Der Export enthält dieselben Gesundheits- und Messwerte wie die History und sollte entsprechend vertraulich behandelt werden.
-- **Prüfung:** Der CSV-Formatter wurde mit BMI- und Kalorienbeispielen geprüft: 17 gemeinsame Spalten, korrekte UTF-8-BOM/CRLF-Ausgabe, fehlende typfremde Werte als leere Zellen sowie Escaping von Anführungszeichen und Neutralisierung potenzieller Tabellenformeln. Die History-Route lieferte lokal HTTP 200, die Datenbank war verfügbar und die Schaltfläche wurde gerendert. Der Export folgt dem aktuell gefilterten Eintragssatz. Die UI-Anpassungen aus dem Feedback wurden mit Check und Produktionsbuild geprüft. Ein breiter Nutzertest bleibt Teil einer späteren Evaluation.
+### 4.2 Weitere Erweiterungen
 
-### MongoDB-Eingabevalidierung (Erweiterung ausserhalb der Minimalanforderungen)
-
-- **Lösung und Umsetzung:** Formulardaten werden vor Berechnung und Speicherung auf eine Allowlist bekannter Felder begrenzt. Verschachtelte Werte, nicht skalare Werte, nicht endliche Zahlen und überlange Strings werden verworfen. Datenbankzugriffe verwenden serverseitig gebaute MongoDB-Filter; Eintrags-IDs werden als `ObjectId` validiert und Lese-/Änderungs-/Löschoperationen zusätzlich nach dem Browser-Owner-Schlüssel begrenzt. Das ist MongoDB-Input-Härtung gegen manipulierte Eingaben und Operator-Injection, keine SQL-Injection-Abwehr.
-- **Nachweis:** `src/lib/calculation-input.js` (`INPUT_FIELDS`, `normalizeCalculationInput`) und `src/lib/server/entries.js` (`getCalculationById`, `updateCalculationById`, `deleteCalculationById`).
+#### 4.2.1 Strukturierte Commit-Historie
+- **Beschreibung & Nutzen:** Die chronologische Git-Übersicht erleichtert das Nachvollziehen von Meilensteinen und Änderungen über den Projektverlauf.
+- **Abgrenzung zum Mindestumfang:** Die strukturierte Dokumentation der Projektorganisation geht über die laufende Versionsverwaltung hinaus.
+- **Umsetzung:** [`docs/project-history.md`](docs/project-history.md) listet die erreichbaren Commits bis `5d454de` chronologisch und ordnet belegbare Meilensteine den Kursphasen zu. Nicht aus Git ableitbare Details und fehlende Evaluationsergebnisse sind ausdrücklich als Lücken markiert; spätere Commits bleiben über Git nachvollziehbar und werden beim nächsten Log-Update ergänzt.
+- **Nachweise:** [`docs/project-history.md`](docs/project-history.md) und `git log --reverse`; ein Screenshot wäre eine doppelte Darstellung der versionierten Chronologie und ist hier nicht sinnvoll.
+- **Bezug zur Evaluation:** Nein.
 
 ## 5. Projektorganisation [Optional]
 
