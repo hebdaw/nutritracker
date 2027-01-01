@@ -76,7 +76,7 @@ Each row records one commit in chronological order. The subject is the Git commi
 
 | Course material | Expected work and available evidence |
 |---|---|
-| Woche 8, p. 10 | Problem spaces, needs, context, challenges, a How Might We question and research findings. README §§1–3.1 describe the problem and assumptions. The original research and question are missing. |
+| Woche 8, p. 10 | Problem spaces, needs, context, challenges, a How Might We question and research findings. The original exercise addressed an earlier project idea. The [design record](design-evidence.md) provides a retrospective How Might We question for the final NutriTracker concept. A research record for the final concept is still missing. |
 | Woche 9, p. 18 | Two proto-personas, Crazy 8s, peer feedback, choice rationale, refined sketch and target journey are documented from the recovered project submission. See [design evidence](design-evidence.md). |
 | Woche 10, p. 1 | README §3.3 links Figma and annotated mockup images. The original UI submission documents intermittent unexpected navigation in Figma Play. The click paths remain to be rechecked. |
 | Übung 11, pp. 1–2 | The core workflow connects entry, MongoDB storage and overview. The exercise recommends incremental commits and ongoing README updates. This retrospective log was added later. |

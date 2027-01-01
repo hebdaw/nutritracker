@@ -6,7 +6,7 @@ Stand dieser Checkliste: 01.01.2027. Sie dokumentiert den Repository-Stand und o
 
 | Punkt | Verifizierter Stand | Offen / Nachweis |
 |---|---|---|
-| Autor/in | Hebron Dawit; GitHub-Owner `hebdaw` | Identität vor Abgabe mit den persönlichen Angaben im Moodle-Formular abgleichen. |
+| Autor/in | Hebron Dawit (W LE-W-BA-WIN-03-25HS-VZBISA), GitHub-Owner `hebdaw` | Angaben vor Abgabe mit dem Moodle-Formular abgleichen. |
 | Quellstand | `218adc9` ergänzt die beim Scrollen sichtbare Navigation. | Vor Abgabe den finalen Hash mit `git rev-parse origin/main` festhalten. |
 | GitHub-Zugriff | Repository am 1. Januar 2027 als öffentlich bestätigt. | Sichtbarkeit sowie Zugriffsrechte vor Abgabe direkt auf GitHub nochmals prüfen. |
 | Live-Deployment | [Production-Deploy `6b378cff63a5044e543a6451`](https://app.netlify.com/projects/nutritracker-pxd2/deploys/6b378cff63a5044e543a6451), Branch `main`, Status `current` / `ready`, Commit `218adc9ff0e999b97050d15ee2fc9c786a84bd0a`. | Nach diesem Code-Stand folgten Dokumentations- und Screenshot-Änderungen. |
@@ -14,7 +14,7 @@ Stand dieser Checkliste: 01.01.2027. Sie dokumentiert den Repository-Stand und o
 | Evaluation | `n = 2` (TP 1, TP 2), drei Aufgaben, Setup, Kontrollwerte und etwa 10 Minuten Gesamtdauer pro Testperson dokumentiert | Erfolgsquoten allein/mit Hilfe, nicht gelöste Aufgaben und aufgabenbezogene Dauer sind nicht protokolliert und bleiben offen. Keine Zahlen ergänzen oder schätzen. |
 | GitHub-ZIP | Öffentliches GitHub-Archiv von `3ce8f68` heruntergeladen und entpackt. Alle 70 Dateien stimmen bytegenau mit dem Commit überein, darunter 16 Screenshots. | Für den Upload das Archiv des tatsächlich eingereichten Commits verwenden. |
 | Testzugänge | Keine Konten oder Login-Funktion; kein Benutzername/Passwort für die App nötig. History ist an ein Browser-Cookie gebunden. | Diesen Hinweis bei der Moodle-Texteingabe übernehmen, sofern ein Zugangs-/Kontenfeld vorhanden ist. Keine Zugangsdaten dort eintragen. |
-| README-Vorlage | Kapitel und Feldschema mit `VORLAGE_README.md` abgeglichen. [Entwurfsnachweise](design-evidence.md) und [aktuelle App-Screenshots](live-verification.md) sind vorhanden. | Klasse und ursprüngliche HMW-Frage samt Recherche aus Woche 8 ergänzen. Die Prüfung der Figma-Klickpfade benötigt Zugriff auf den Wiedergabemodus. |
+| README-Vorlage | Kapitel und Feldschema mit `VORLAGE_README.md` abgeglichen. Klasse, [Entwurfsnachweise](design-evidence.md) und [aktuelle App-Screenshots](live-verification.md) sind eingetragen. | Die ursprüngliche Wochenabgabe betraf eine frühere Projektidee. Für NutriTracker ist die HMW-Frage rückblickend dokumentiert. Ein Rechercheprotokoll zum finalen Thema ist nicht belegt. Die Figma-Klickpfade benötigen Zugriff auf den Wiedergabemodus. |
 | Technische Prüfung | `npm run check` und `npm run build` erfolgreich. Der [Live-Funktionstest](live-verification.md) belegt den MongoDB-Ablauf über die Oberfläche. | Das Netlify-Badge überlagert den Guide-Button auf einer geprüften Ansicht. |
 
 ## Manuelle Rest-Checks vor Abgabe

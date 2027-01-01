@@ -5,7 +5,7 @@
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | Nutritracker |
-| Verfasser/in | Hebron Dawit; Klasse nicht dokumentiert |
+| Verfasser/in | Hebron Dawit (W LE-W-BA-WIN-03-25HS-VZBISA) |
 | GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; öffentlich, zuletzt am 1. Januar 2027 bestätigt) |
 | Aktuelle App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) · Production-Deploy `6b378cff63a5044e543a6451` von `main`, Commit `218adc9ff0e999b97050d15ee2fc9c786a84bd0a` |
 | Getestete Version | [Peer-Test-App](https://nutritracker-sfv7.netlify.app/), getesteter Prototyp-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` |

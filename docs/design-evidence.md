@@ -2,7 +2,11 @@
 
 ## Woche 8 · Ideenfindung
 
-Problem, Bedürfnisse und Kontext sind in [README §1–3.1](../README.md#1-ausgangslage) beschrieben. Die ursprüngliche How-Might-We-Frage und die Rechercheergebnisse aus der Wochenabgabe liegen nicht vor.
+Problem, Bedürfnisse und Kontext sind in [README §1–3.1](../README.md#1-ausgangslage) beschrieben. Die ursprüngliche Wochenabgabe betraf eine frühere Projektidee. Ein separates Rechercheprotokoll aus Woche 8 für das finale NutriTracker-Konzept liegt nicht vor.
+
+**Rückblickende How-Might-We-Frage für NutriTracker:** Wie können wir Menschen, die ihre Körper- und Ernährungswerte besser einordnen möchten, dabei helfen, BMI und täglichen Energiebedarf schnell zu schätzen und gespeicherte Ergebnisse bei Bedarf zu korrigieren?
+
+Diese Frage fasst den Fokus des finalen Prototyps auf Grundlage der späteren Skizzier- und Mockup-Artefakte zusammen.
 
 ## Woche 9 · Skizzieren
 
