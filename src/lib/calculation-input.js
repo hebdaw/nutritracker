@@ -1,6 +1,6 @@
 const INPUT_FIELDS = new Set([
 	'type', 'age', 'gender', 'unitSystem', 'weightKg', 'heightCm', 'weightLb', 'heightFt', 'heightIn',
-	'activityLevel', 'macroPreset', 'proteinPercent', 'fatPercent', 'carbsPercent'
+	'activityLevel', 'macroPreset', 'proteinPercent', 'fatPercent', 'carbsPercent', 'label'
 ]);
 
 /**

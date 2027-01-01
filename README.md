@@ -77,7 +77,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 #### 3.4.1. Entwurf (Design)
 
-- **Informationsarchitektur:** `/` Startseite, `/bmi` BMI-Rechner, `/calorie` Kalorien- und Makrorechner, `/history` Verlauf, `/history/[id]/edit` zum Bearbeiten, `/learn` Gesundheitsguide und `/faq` FAQ. Der Guide-Bot ist global verfügbar.
+- **Informationsarchitektur:** `/` Startseite, `/bmi` BMI-Rechner, `/calorie` Kalorien- und Makrorechner, `/history` Verlauf, `/history/[id]/edit` zum Bearbeiten, `/learn` Gesundheitsguide, `/training` Wochenplaner und `/faq` FAQ. Der Guide-Bot ist global verfügbar.
 - **User Interface Design:** Die Startseite bietet drei Funktionskarten und die Navigation verknüpft Rechner, History, Guide und FAQ. Rechnerseiten zeigen Formular und Ergebnisbereich; die History bietet Suche, Typ-/Datumsfilter, Sortierung und Export. Die vorhandenen Screenshots [Home](docs/screenshots/home.png), [BMI](docs/screenshots/bmi.png) und [Calorie](docs/screenshots/calorie.png) dokumentieren frühere Rechneransichten, nicht den vollständigen aktuellen Stand.
 - **Designentscheidungen:** Die Oberfläche orientiert sich am Referenz-Mockup und ergänzt die für Datenbankpersistenz nötigen Status- und Fehlermeldungen.
 
@@ -88,7 +88,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Vorgehen bei der Implementierung:** Berechnungen und Validierung liegen in reinen Funktionen. SvelteKit-Form-Actions verarbeiten Eingaben; MongoDB wird ausschliesslich serverseitig verwendet.
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Ein zufälliges HTTP-only Browser-Cookie wird gehasht als Owner-Schlüssel verwendet und begrenzt History-Abfragen auf den Browser; es gibt kein Login. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
-- **Deployment:** Netlify bestätigt `218adc9` als veröffentlichten Code-Stand. Der [Live-Funktionstest](docs/live-verification.md) belegt den Datenbankablauf und die beim Scrollen sichtbare Navigation. Im Repository liegt zusätzlich die lokal geprüfte Korrektur für den Guide-Button neben dem Netlify-Badge.
+- **Deployment:** Der [Live-Funktionstest](docs/live-verification.md) belegt den Datenbankablauf und die beim Scrollen sichtbare Navigation auf `218adc9`. Die Nachprüfung im selben Dokument beschreibt die jüngeren Änderungen im Repository.
 - **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
 ### 3.5 Validate
@@ -108,7 +108,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 - **Nachweise:** [Feedback Grid](docs/evaluation-plan.md#feedback-grid), [Issue Map mit NN/Group-Schweregraden 0–4](docs/evaluation-plan.md#issue-map-and-response), Szenario und Aufgaben in [docs/evaluation-plan.md](docs/evaluation-plan.md). Individuelle Aufgabenprotokolle und Aufgabenzeiten wurden nicht übermittelt.
 - **Zusammenfassung der Resultate:** Beide Testpersonen beschrieben die Kernabläufe grundsätzlich als nutzbar. Als Verbesserungsbedarf wurden störende Bewegung, ein Sprachumschalter und die visuelle Gestaltung des Health Guides genannt; TP 1 äusserte zudem Rückmeldung zur Einheiteneingabe. Die Gesamtdauer betrug nach nachträglicher Nutzerangabe etwa 10 Minuten pro Testperson, während Aufgabenresultate und einzelne Aufgabenzeiten nicht protokolliert sind.
-- **Abgeleitete Verbesserungen:** Priorisiert wurden cm als Standard mit optionalem ft/in (Grad 3), reduzierte Bewegung und `prefers-reduced-motion` (Grad 2), ein prominenter DE/EN-Schalter (Grad 2) und visuelle Strukturierung des Health Guides (Grad 1). Der Umsetzungsstand ist in [Kapitel 4](#4-erweiterungen-optional) dokumentiert. Basisübungen und Trainingsprogramm-Tab bleiben Backlog (Grad 0). Kontrollwerte und same-record History-Korrektur wurden zusätzlich lokal technisch geprüft; das sind keine Teilnehmenden-Ergebnisse.
+- **Abgeleitete Verbesserungen:** Priorisiert wurden cm als Standard mit optionalem ft/in (Grad 3), reduzierte Bewegung und `prefers-reduced-motion` (Grad 2), ein prominenter DE/EN-Schalter (Grad 2) und visuelle Strukturierung des Health Guides (Grad 1). Der Umsetzungsstand ist in [Kapitel 4](#4-erweiterungen-optional) dokumentiert. Die Grad-0-Ideen für Basisübungen und einen Trainingsprogramm-Tab wurden erst in einer späteren Iteration aufgegriffen. Die Kontrollwerte und Korrektur desselben Eintrags wurden zusätzlich technisch geprüft.
 
 ## 4. Erweiterungen [Optional]
 
@@ -142,7 +142,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Abgrenzung zum Mindestumfang:** Die Änderungen verfeinern die vorhandene Navigation und Informationsdarstellung; die Rechner-Kernfunktionen bleiben davon unabhängig. Sie sind als Iterationen auf Basis der Evaluation dokumentiert.
 - **Umsetzung:** Der Sprachzustand und `prefers-reduced-motion` liegen in [`src/routes/+layout.svelte`](src/routes/+layout.svelte); Übersetzungen liegen in [`src/lib/i18n.js`](src/lib/i18n.js); Callouts und Themenstruktur in [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte).
 - **Nachweise:** Der [deutsche Guide](docs/screenshots/live-guide-de.png) zeigt die aktive Sprachwahl und die Callouts. Die [technischen Prüfnotizen](docs/live-verification.md#anforderungen-und-nachweise) dokumentieren, welche Bewegungen die kompilierte Regel für reduzierte Bewegung abschaltet.
-- **Bezug zur Evaluation:** Ja. Sprachumschalter und Bewegung: Grad 2; Health-Guide-Struktur: Grad 1. Nicht umgesetzt wurden Basisübungen und Trainingsprogramm-Tab (Backlog, Grad 0).
+- **Bezug zur Evaluation:** Ja. Die Rückmeldung zu Sprachumschaltung und Bewegung erhielt Grad 2, die zur Health-Guide-Struktur Grad 1. Die spätere Umsetzung der Grad-0-Ideen steht in Kapitel 4.1.12.
 
 #### 4.1.5 Interaktive Home-Illustration
 - **Beschreibung & Nutzen:** Eine animierte Waage mit anklickbaren Elementen macht die Home-Seite interaktiv und führt von Elementen zu passenden App-Seiten.
@@ -178,6 +178,27 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Umsetzung:** Sticky-Positionierung und deckender Hintergrund sind in [`src/routes/+layout.svelte`](src/routes/+layout.svelte) umgesetzt.
 - **Nachweise:** Codeverweis steht oben. Der [gescrollte Gesundheitsratgeber](docs/screenshots/live-guide-de.png) zeigt die Kopfzeile am oberen Fensterrand.
 - **Bezug zur Evaluation:** Nein; Änderung nach der dokumentierten Evaluation auf späteren Nutzerwunsch.
+
+#### 4.1.10 Vergleich, Verlaufstrend und Labels
+- **Beschreibung & Nutzen:** Zwei Berechnungen desselben Typs lassen sich vergleichen. Die letzten zwölf passenden Schätzwerte sind als Trend und Textliste sichtbar. Optionale Labels helfen beim späteren Wiederfinden.
+- **Abgrenzung zum Mindestumfang:** Der Kernablauf erfasst und bearbeitet Berechnungen. Vergleich, Trend und Labels ergänzen den bestehenden Verlauf.
+- **Umsetzung:** Die [Verlaufsanalyse](src/lib/components/HistoryInsights.svelte) verwendet die gefilterten Einträge. Labels werden im [Bearbeitungsformular](src/routes/history/%5Bid%5D/edit/+page.svelte) gesetzt und serverseitig validiert. Das Leeren des Verlaufs verlangt eine Bestätigung und ist auf den Browser-Owner begrenzt.
+- **Nachweise:** Die [technische Nachprüfung](docs/live-verification.md#nachprüfung-der-späteren-erweiterungen) dokumentiert die Prüfung der Labels, des Filters und der Owner-Grenze mit einem In-Memory-Adapter. Die neue Darstellung ist noch visuell zu prüfen.
+- **Bezug zur Evaluation:** Das Wiederfinden und Korrigieren war Peer-Testaufgabe 3. Vergleich, Trend und das Leeren des Verlaufs sind spätere Erweiterungen.
+
+#### 4.1.11 Vorschau und Berechnungserklärung
+- **Beschreibung & Nutzen:** Nutzende können mit Eingaben experimentieren und eine Schätzung anzeigen lassen, bevor sie das Ergebnis speichern. Ein aufklappbarer Hinweis erklärt die Berechnung.
+- **Abgrenzung zum Mindestumfang:** Der bestehende Speichervorgang bleibt verfügbar. Die Vorschau ist ein zusätzlicher Ablauf ohne Speicherung.
+- **Umsetzung:** Die [BMI-Action](src/routes/bmi/+page.server.js) und die [Kalorien-Action](src/routes/calorie/+page.server.js) verzweigen bei der Vorschau zur gleichen serverseitigen Berechnung ohne Datenbankzugriff.
+- **Nachweise:** Die [HTTP-Nachprüfung](docs/live-verification.md#nachprüfung-der-späteren-erweiterungen) prüfte beide Vorschauen, ungültige Messwerte und eine ungültige Makrosumme.
+- **Bezug zur Evaluation:** Die Peer-Aufgaben betrafen das Verständnis der BMI-Kategorie und des Aktivitätsniveaus. Die Vorschau wurde danach ergänzt.
+
+#### 4.1.12 Basisübungen und Trainingsprogramm
+- **Beschreibung & Nutzen:** Der Health Guide verlinkt einfache Kraftübungen. Im Wochenplan lassen sich eigene Aktivitätsentscheidungen pro Wochentag speichern.
+- **Abgrenzung zum Mindestumfang:** Trainingsplanung ergänzt die Rechner. Der Planer gibt keine persönlichen Trainingsempfehlungen.
+- **Umsetzung:** Der [Wochenplaner](src/routes/training/+page.svelte) speichert Aktivitäten im lokalen Browserspeicher. Der [Health Guide](src/routes/learn/+page.svelte) verlinkt den [NHS-Ratgeber zu Kraftübungen](https://www.nhs.uk/live-well/exercise/strength-exercises/).
+- **Nachweise:** Navigation und Route sind im Code verlinkt. Die Route lieferte im lokalen HTTP-Check Status 200. Der Speicherablauf ist noch visuell zu prüfen.
+- **Bezug zur Evaluation:** Beide Ideen stehen als separate Grad-0-Vorschläge in der [Issue Map](docs/evaluation-plan.md#issue-map-and-response).
 
 ### 4.2 Weitere Erweiterungen
 

@@ -19,6 +19,7 @@
 		<input type="hidden" name="type" value={entry.type} />
 		<h2>{tx('Your details')}</h2><p class="helper">{tx('The result is recalculated when you save.')}</p>
 		<MeasurementFields values={values} />
+		<label>{tx('Calculation label (optional)')}<input name="label" type="text" maxlength="64" value={values.label ?? ''} /></label>
 		{#if entry.type === 'calorie'}<label>{tx('Activity level')}<select name="activityLevel" required value={values.activityLevel ?? 'moderate'}>{#each ACTIVITY_LEVELS as activity}<option value={activity.value}>{tx(activity.label)}</option>{/each}</select></label><MacroDistribution values={values} />{/if}
 		{#if form?.error}<p class="notice error" role="alert">{tx(form.error)}</p>{/if}
 		{#if form?.success}<p class="notice success" role="status">{tx('Calculation updated.')}</p>{/if}

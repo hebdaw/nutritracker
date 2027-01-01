@@ -1,5 +1,5 @@
 import { fail } from '@sveltejs/kit';
-import { deleteCalculationById, listCalculations } from '#lib/server/entries.js';
+import { deleteCalculationById, deleteCalculationsByOwner, listCalculations } from '#lib/server/entries.js';
 import { getOwnerKey } from '#lib/server/owner.js';
 
 export async function load({ cookies }) {
@@ -12,6 +12,17 @@ export async function load({ cookies }) {
 }
 
 export const actions = {
+	deleteAll: async ({ request, cookies }) => {
+		const data = await request.formData();
+		if (data.get('confirm') !== 'yes') return fail(400, { error: 'Confirm before clearing your history.' });
+		try {
+			await deleteCalculationsByOwner(getOwnerKey(cookies));
+			return { cleared: true };
+		} catch (error) {
+			console.error('Unable to clear calculation history:', error);
+			return fail(503, { error: 'We could not clear your history. Please try again.' });
+		}
+	},
 	delete: async ({ request, cookies }) => {
 		const data = await request.formData();
 		try {

@@ -48,7 +48,7 @@ Quelle: «UI_Prototyping.pdf», S. 1–3. Dokumentiert sind eine einheitliche ob
 
 «Prototyping_Anpassungen.pdf», S. 1–2, verlangt konsistente Navigation, passende Symbole, zwei gleich gestaltete Startseiten-Buttons ohne Pfeile und eine Löschbestätigung. Der aktuelle Code belegt diese Änderungen in der [Kopfzeile](../src/routes/+layout.svelte), auf der [Startseite](../src/routes/+page.svelte) und im [Verlauf](../src/routes/history/+page.svelte).
 
-Der Wunsch nach einer Jonglieranimation führte zuerst zu einer CSS-Animation auf der Startseite. Später ersetzte die [interaktive Waage](../src/lib/components/HealthBalanceAnimation.svelte) diese Version. Im Peer-Test wurde die Bewegung als störend beschrieben. Die aktuelle Illustration berücksichtigt die Systemeinstellung für reduzierte Bewegung. Der Sprachschalter wurde umgesetzt. Der Trainingsprogramm-Tab blieb eine Backlog-Idee. Beide Rückmeldungen stehen in der [Issue Map](evaluation-plan.md#issue-map-and-response).
+Der Wunsch nach einer Jonglieranimation führte zuerst zu einer CSS-Animation auf der Startseite. Später ersetzte die [interaktive Waage](../src/lib/components/HealthBalanceAnimation.svelte) diese Version. Im Peer-Test wurde die Bewegung als störend beschrieben. Die aktuelle Illustration berücksichtigt die Systemeinstellung für reduzierte Bewegung. Der Sprachschalter wurde umgesetzt. Der Trainingsprogramm-Tab war zunächst eine Backlog-Idee und wurde später als Wochenplaner ergänzt. Beide Rückmeldungen stehen in der [Issue Map](evaluation-plan.md#issue-map-and-response).
 
 ## Zuordnung der bereitgestellten Unterlagen
 

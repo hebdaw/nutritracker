@@ -27,8 +27,8 @@
 | Moving illustration | TP 1, TP 2 | 2 | The current home illustration is animated following a later user request. All motion is disabled for `prefers-reduced-motion`; the original preference to reduce distracting movement remains recorded. |
 | Language switch | TP 1, TP 2 | 2 | Added a persistent EN/DE switch at the left of the header. History (including edit), FAQ, guide content, navigation and calculator controls now use the selected language. |
 | Health Guide styling | TP 1 | 1 | Added varied accent colours to topic markers and callouts. |
-| Basic exercises | TP 1 | 0 | Optional backlog idea; not part of the current calculator scope. |
-| Workout-program tab | TP 2 | 0 | Optional backlog idea; not part of the current calculator scope. |
+| Basic exercises | TP 1 | 0 | Optional idea at the time of testing. A later guide section links to basic exercises. |
+| Workout-program tab | TP 2 | 0 | Optional idea at the time of testing. A weekly planner was added later. |
 
 **NN/Group severity scale (0–4):** 0 = no problem / feature request; 1 = cosmetic; 2 = small issue / low priority; 3 = major issue / high priority; 4 = usability catastrophe / fix immediately.
 
@@ -48,7 +48,7 @@ The notes state only that the basic workflows were generally usable. They includ
 
 Both participants described the core workflows as generally usable, while both found the animation distracting and wanted a language switch in the header. TP 1 questioned the imperial height units and found the Health Guide too plain; commit `64f448b` already defaulted to metric, but the PDF does not say whether TP 1 manually changed the unit selector. Overall sessions lasted about 10 minutes per person; no per-task completion rates or task durations were recorded.
 
-Priorities from the Issue Map: (1) use centimetres by default and keep ft/in optional (grade 3); (2) reduce motion and respect `prefers-reduced-motion` (grade 2); (3) add a prominent DE/EN switch at the upper left (grade 2); (4) add colour and visual structure to the Health Guide (grade 1). Implemented changes and current status are documented in [README Kapitel 4](../README.md#4-erweiterungen-optional); basic exercises and a workout-program tab remain backlog (grade 0).
+Priorities from the Issue Map: (1) use centimetres by default and keep ft/in optional (grade 3); (2) reduce motion and respect `prefers-reduced-motion` (grade 2); (3) add a prominent DE/EN switch at the upper left (grade 2); (4) add colour and visual structure to the Health Guide (grade 1). Basic exercises and a workout-program tab were grade-0 ideas at the time of evaluation. The later implementation is documented in [README Kapitel 4](../README.md#4-erweiterungen-optional).
 
 ## Purpose
 
@@ -74,6 +74,18 @@ Check whether people can complete the BMI and calorie workflows, understand the 
 - Keep observations separate from interpretation. Summarize recurring issues after sessions and turn them into prioritized improvements.
 
 ## Additional scenarios not covered by the supplied notes
+
+### Follow-up test record
+
+Run the three Luca tasks again on the revision being assessed. Start each participant in a fresh browser profile. Use a new anonymous participant code and note the session date and deployed commit. Time each task from the end of the prompt until completion or cutoff. Record whether it was completed unaided, completed with help, or left unfinished, and describe any help given.
+
+| Participant code | Task | Outcome | Help given | Elapsed time | Observation |
+|---|---|---|---|---|---|
+|  | BMI and category |  |  |  |  |
+|  | Activity and calories |  |  |  |  |
+|  | Find and correct saved BMI |  |  |  |  |
+
+Repeat the rows for each participant. Report counts with the sample size and report timings from the observed tasks only. This template has no follow-up results.
 
 | Task | Completion | Time | Observations |
 |---|---|---|---|

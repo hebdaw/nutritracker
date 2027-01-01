@@ -26,6 +26,10 @@ export function buildCalculationDocument(input) {
 	const calculated = type === 'bmi' ? calculateBmi(input) : calculateCalories(input);
 	if (!calculated.ok) return calculated;
 	const { age, weightKg, heightCm, gender } = calculated.values;
+	if (input.label !== undefined && typeof input.label !== 'string') {
+		return { ok: false, error: 'Enter a valid calculation label.' };
+	}
+	const label = input.label?.trim() ?? '';
 
 	const now = new Date().toISOString();
 
@@ -38,6 +42,7 @@ export function buildCalculationDocument(input) {
 				weightKg,
 				heightCm,
 				gender,
+				label,
 				result: calculated.result,
 				createdAt: now,
 				updatedAt: now
@@ -55,6 +60,7 @@ export function buildCalculationDocument(input) {
 			weightKg,
 			heightCm,
 			gender,
+			label,
 			activityLevel,
 			result: calculated.result,
 			createdAt: now,
@@ -114,7 +120,7 @@ export async function updateCalculationById(id, input, ownerKey) {
 	const current = await collection.findOne({ _id: objectId, ownerKey });
 	if (!current) return { ok: false, error: 'This calculation no longer exists.' };
 
-	const built = buildCalculationDocument({ ...input, type: current.type });
+	const built = buildCalculationDocument({ label: current.label ?? '', ...input, type: current.type });
 	if (!built.ok) return built;
 	const updatedAt = new Date().toISOString();
 	const doc = { ...built.doc, ownerKey, _id: objectId, createdAt: current.createdAt, updatedAt };
@@ -131,4 +137,15 @@ export async function deleteCalculationById(id, ownerKey) {
 	const db = await getDb();
 	const res = await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id), ownerKey });
 	return { ok: res.deletedCount === 1 };
+}
+
+export async function deleteCalculationsByOwner(ownerKey) {
+	if (!ownerKey) throw new Error('Missing history owner.');
+	const db = await getDb();
+	const cutoff = new Date().toISOString();
+	const result = await db.collection(COLLECTION_NAME).deleteMany({
+		ownerKey,
+		createdAt: { $lte: cutoff }
+	});
+	return result.deletedCount;
 }

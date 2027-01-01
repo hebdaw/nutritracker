@@ -26,6 +26,8 @@ Die Klickpfade wurden in einer angemeldeten Sitzung im Präsentationsmodus gepr�
 
 Die Fehlleitung betrifft den Figma-Referenzentwurf. Der separate Live-Funktionstest der Web-App bestätigte den Kalorienrechner und das Speichern im Verlauf. Die Figma-Links wurden bei der Prüfung nicht geändert.
 
+Die Ursache der Fehlleitung wurde nicht überprüft. Das beobachtete Verhalten allein bestätigt keine falsch konfigurierte Verknüpfung.
+
 ## Anforderungen und Nachweise
 
 Die Beobachtungen aus dem Live-Test oben beziehen sich auf Deploy `218adc9`. Die ergänzenden lokalen Prüfungen unten betreffen den späteren Repository-Stand.
@@ -41,3 +43,14 @@ Die Beobachtungen aus dem Live-Test oben beziehen sich auf Deploy `218adc9`. Die
 | Guide bei sichtbarem Netlify-Badge erreichen (US-08) | [Guide](../src/lib/components/FAQBot.svelte) | Lokale Korrektur und kompilierte CSS-Regel geprüft. Wenn der Netlify-Rahmen vorhanden ist, rückt der Button 64 px nach oben. Das maximale Chatfenster berücksichtigt den zusätzlichen Abstand. Die Mausprüfung auf Desktop und schmalem Bildschirm steht nach der Veröffentlichung noch aus. |
 
 Der lokale Svelte-Check und der Netlify-Build liefen erfolgreich. Diese technischen Prüfungen ergänzen die Peer-Evaluation. Deren aufgabenbezogene Daten bleiben als nicht protokolliert gekennzeichnet.
+
+## Nachprüfung der späteren Erweiterungen
+
+| Erweiterung oder Fehlerfall | Technischer Nachweis |
+|---|---|
+| Vorschau und Validierung | Lokale HTTP-Formularprüfung mit absichtlich unerreichbarer Datenbank. BMI 24,7 mit metrischer und imperialer Eingabe, 2'798 kcal bei moderater Aktivität. Ungültige Grösse und Makrosumme wurden abgewiesen. |
+| DB-Ausfall | History zeigte den Ausfallzustand. Ein Speicherversuch gab eine klare Fehlermeldung zurück. Vorschauen liefen weiterhin. |
+| Label, Korrektur, Verlauf und Löschen | Mit einem In-Memory-Datenbankadapter geprüft: Einträge sind nach Owner getrennt. Eine Korrektur behält ID und Datum. Labels werden gespeichert. Der CSV-Formatter enthält bei der BMI-Auswahl nur diesen Typ. Das Leeren des Verlaufs löscht nur Einträge des angewählten Browser-Owners. HTTP-Prüfung: Ohne Bestätigung wird die Löschaktion abgelehnt. |
+| Trainingsprogramm und Tastatureinstieg | Lokale HTTP-Prüfung der Startseite, beider Rechner, des Guides, der FAQ und des Trainingsprogramms. Die Navigation enthält einen Sprunglink zum Inhalt. Speicherung des Wochenplans und sichtbarer Tastaturfokus sind noch visuell zu prüfen. |
+
+Offene Prüfungen im Browser sind der CSV-Download, die Druckvorschau, die sichtbare Wirkung reduzierter Bewegung sowie Tastatur- und Layout-Prüfungen auf schmalen Bildschirmen. Die [Folgetest-Vorlage](evaluation-plan.md#follow-up-test-record) ist für echte Testpersonen vorbereitet.

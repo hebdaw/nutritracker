@@ -7,9 +7,9 @@ The submission requires a roughly five-minute prototype presentation as a video 
 | 0:00–0:25 | Home and navigation | Introduce Nutritracker, its audience, and calculator, history, guide, and FAQ routes. |
 | 0:25–1:05 | BMI Calculator | Use fictional adult values (age 18+); switch units and explain BMI value, adult screening category, and limitations. |
 | 1:05–2:05 | Calorie Calculator | Use fictional adult values; select activity and one macro approach; show percentages and approximate grams; briefly demonstrate custom values adding to 100%. Explain that presets are examples, not personalized advice. |
-| 2:05–3:05 | History | Search/filter/sort results, edit an entry, show saved macro details, export CSV, and confirm deletion of a disposable example. |
+| 2:05–3:05 | History | Find and correct a saved entry, compare two results, export the filtered rows, and show the deletion confirmation using disposable data. |
 | 3:05–4:05 | Health Guide, FAQ, and bot | Find a health topic and its sources; search an FAQ; ask the local bot one supported question and mention that it is keyword-based, not an AI or medical advisor. |
-| 4:05–5:00 | Wrap-up and limitations | Summarize the prototype, state the no-account/history limitations, and explain that estimates are general information rather than medical advice. |
+| 4:05–5:00 | Training and wrap-up | Save an example weekly activity choice and explain that it stays in this browser. Recap the account-free calculation history and the limits of estimates. |
 
 ## Before recording
 
