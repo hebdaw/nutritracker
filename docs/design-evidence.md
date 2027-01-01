@@ -52,6 +52,12 @@ Der Wunsch nach einer Jonglieranimation führte zuerst zu einer CSS-Animation au
 
 ## Zuordnung der bereitgestellten Unterlagen
 
+| Entscheidung | Begründung und Beleg |
+|---|---|
+| Von der Bahn-Idee zu NutriTracker | Die [Skizzierphase](#woche-9--skizzieren) dokumentiert den Wechsel und die Abwägung: unmittelbar nützliche Schätzwerte mit Berechnungen, die ohne externe Nährwert-API umsetzbar sind. |
+| Vom Dashboard mit Mahlzeitenverwaltung zu zwei Rechnern | Die frühe Skizze zeigt Profil, Dashboard und Mahlzeitenliste. Das [Figma-Mockup](#woche-10--referenz-mockup) trennt BMI und Kalorienbedarf. Die fertige App speichert die Rechnerergebnisse in einem gemeinsamen, bearbeitbaren Verlauf. |
+| Erweiterungen erst nach dem Kernablauf | Der [Peer-Test](evaluation-plan.md) befasste sich mit den beiden Rechnern und der Korrektur eines gespeicherten Eintrags. Vergleich, Vorschau und Wochenplaner wurden danach ergänzt. Der [Live-Nachweis](live-verification.md) trennt technische Prüfungen von den ursprünglichen Beobachtungen. |
+
 | Unterlage | Nachweis im Projekt |
 |---|---|
 | PT_HS2026_Einzelprojekt_Projektidee.pdf | Woche 8: Problemraum und Recherche zur früheren Bahn-Idee. |

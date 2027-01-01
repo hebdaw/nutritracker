@@ -63,7 +63,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ### 3.3 Decide
 
-- **Gewählte Variante & Begründung:** Umgesetzt ist ein zurückhaltendes Layout mit gemeinsamer Top-Navigation, getrennten Rechnerseiten, Dropdowns für feste Optionen und sichtbaren Erfolgs- und Fehlermeldungen. Die UI unterstützt Englisch und Deutsch.
+- **Gewählte Variante & Begründung:** Die App trennt BMI und Kalorienbedarf in zwei kurze Rechnerabläufe und hält gespeicherte Ergebnisse in einem gemeinsamen Verlauf. Eine einheitliche Navigation, feste Auswahlfelder und sichtbare Rückmeldungen erleichtern die Orientierung. Die [Entwurfsentscheidungen](docs/design-evidence.md#zuordnung-der-bereitgestellten-unterlagen) zeigen den Weg von der Bahn-Idee über das erste NutriTracker-Dashboard bis zum aktuellen Rechnerablauf.
 - **Überarbeitung anhand des Anpassungs-PDFs:** Die Navigation bleibt auf allen Routen an derselben Position. Die zwei Startseiten-Aktionen sind gleich gestaltete Buttons ohne Pfeile. BMI, Kalorienbedarf und History haben semantisch passende Symbole; abgehakte Ergebnis-Icons wurden ersetzt. Löschaktionen verlangen eine Bestätigung. Die später auf Nutzerwunsch animierte Startseiten-Illustration und Übergänge werden bei `prefers-reduced-motion` abgeschaltet.
 - **End-to-End-Ablauf:**
   1. Auf der Startseite einen Rechner wählen.
@@ -141,7 +141,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Ein EN/DE-Schalter, reduzierte Bewegung und visuelle Akzente im Health Guide greifen priorisierte Rückmeldungen auf und verbessern Orientierung sowie Lesbarkeit.
 - **Abgrenzung zum Mindestumfang:** Die Änderungen verfeinern die vorhandene Navigation und Informationsdarstellung; die Rechner-Kernfunktionen bleiben davon unabhängig. Sie sind als Iterationen auf Basis der Evaluation dokumentiert.
 - **Umsetzung:** Der Sprachzustand und `prefers-reduced-motion` liegen in [`src/routes/+layout.svelte`](src/routes/+layout.svelte); Übersetzungen liegen in [`src/lib/i18n.js`](src/lib/i18n.js); Callouts und Themenstruktur in [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte).
-- **Nachweise:** Der [deutsche Guide](docs/screenshots/live-guide-de.png) zeigt die aktive Sprachwahl und die Callouts. Die [technischen Prüfnotizen](docs/live-verification.md#anforderungen-und-nachweise) dokumentieren, welche Bewegungen die kompilierte Regel für reduzierte Bewegung abschaltet.
+- **Nachweise:** Der [deutsche Guide](docs/screenshots/live-guide-de.png) zeigt die aktive Sprachwahl und die Callouts. Die [Live-Nachprüfung](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) hat die veröffentlichte CSS-Regel für reduzierte Bewegung mit dem Build verglichen.
 - **Bezug zur Evaluation:** Ja. Die Rückmeldung zu Sprachumschaltung und Bewegung erhielt Grad 2, die zur Health-Guide-Struktur Grad 1. Die spätere Umsetzung der Grad-0-Ideen steht in Kapitel 4.1.12.
 
 #### 4.1.5 Interaktive Home-Illustration
@@ -155,14 +155,14 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Suche, Typ-/Datumsfilter und Sortierung erleichtern das Wiederfinden gespeicherter Berechnungen; BMI- und Kalorienergebnisse lassen sich drucken.
 - **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen.
 - **Umsetzung:** Filterung und Sortierung liegen in [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte); Druckansichten in [`src/routes/bmi/+page.svelte`](src/routes/bmi/+page.svelte) und [`src/routes/calorie/+page.svelte`](src/routes/calorie/+page.svelte).
-- **Nachweise:** Der [gefilterte Verlauf](docs/screenshots/live-filtered-history.png) zeigt den Suchtreffer für «78» und die Datumsfilter. Die [technischen Prüfnotizen](docs/live-verification.md#anforderungen-und-nachweise) belegen die Druckaktion und die kompilierten Druckregeln.
+- **Nachweise:** Der [gefilterte Verlauf](docs/screenshots/live-filtered-history.png) zeigt den Suchtreffer für «78» und die Datumsfilter. Im [Live-HTTP-Check](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) lieferten beide Rechner nach dem Speichern die Druckaktion und die zugehörigen Print-Stylesheets aus. Die Druckvorschau bleibt visuell ungeprüft.
 - **Bezug zur Evaluation:** Nein. Die Suchfunktion bestand vor dem Test. Aufgabe 3 betraf das Finden und Korrigieren eines Eintrags.
 
 #### 4.1.7 History als CSV exportieren
 - **Beschreibung & Nutzen:** Gefilterte BMI- und Kalorienberechnungen lassen sich zur Archivierung oder Tabellenanalyse herunterladen.
 - **Abgrenzung zum Mindestumfang:** CSV ist ein zusätzlicher Exportweg neben der Anzeige und Bearbeitung in der App.
 - **Umsetzung:** [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte) erzeugt den Export im Browser; [`src/lib/csv.js`](src/lib/csv.js) escaped Zellen und neutralisiert Tabellenformeln. Es ist kein zusätzlicher Datenbank-Endpunkt erforderlich.
-- **Nachweise:** Der [Live-Verlauf](docs/screenshots/live-history.png) zeigt die CSV-Schaltfläche. Die [geprüfte Beispiel-CSV](docs/examples/filtered-history.csv) enthält einen synthetischen BMI-Eintrag, der mit dem Projekt-Formatter aus einer gefilterten Liste erzeugt wurde.
+- **Nachweise:** Der [Live-Check](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) bestätigte die CSV-Schaltfläche bei gespeicherten Einträgen. Die [Beispiel-CSV](docs/examples/filtered-history.csv) enthält einen gefilterten synthetischen BMI-Eintrag. Geprüft wurde der Formatter, der Download im Browser blieb offen.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.1.8 MongoDB-Eingabevalidierung
@@ -183,7 +183,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Zwei Berechnungen desselben Typs lassen sich vergleichen. Die letzten zwölf passenden Schätzwerte sind als Trend und Textliste sichtbar. Optionale Labels helfen beim späteren Wiederfinden.
 - **Abgrenzung zum Mindestumfang:** Der Kernablauf erfasst und bearbeitet Berechnungen. Vergleich, Trend und Labels ergänzen den bestehenden Verlauf.
 - **Umsetzung:** Die [Verlaufsanalyse](src/lib/components/HistoryInsights.svelte) verwendet die gefilterten Einträge. Labels werden im [Bearbeitungsformular](src/routes/history/%5Bid%5D/edit/+page.svelte) gesetzt und serverseitig validiert. Das Leeren des Verlaufs verlangt eine Bestätigung und ist auf den Browser-Owner begrenzt.
-- **Nachweise:** Die [technische Nachprüfung](docs/live-verification.md#nachprüfung-der-späteren-erweiterungen) dokumentiert die Prüfung der Labels, des Filters und der Owner-Grenze mit einem In-Memory-Adapter. Die neue Darstellung ist noch visuell zu prüfen.
+- **Nachweise:** Die [Live-Nachprüfung](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) bestätigte den Vergleich zweier gespeicherter BMI-Werte, die Differenz von 0,6 und die Trendwerte in der Serverantwort. Eine zweite Sitzung konnte die Testeinträge nicht aufrufen. Die visuelle Prüfung der Darstellung steht aus.
 - **Bezug zur Evaluation:** Das Wiederfinden und Korrigieren war Peer-Testaufgabe 3. Vergleich, Trend und das Leeren des Verlaufs sind spätere Erweiterungen.
 
 #### 4.1.11 Vorschau und Berechnungserklärung
@@ -197,7 +197,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Der Health Guide verlinkt einfache Kraftübungen. Im Wochenplan lassen sich eigene Aktivitätsentscheidungen pro Wochentag speichern.
 - **Abgrenzung zum Mindestumfang:** Trainingsplanung ergänzt die Rechner. Der Planer gibt keine persönlichen Trainingsempfehlungen.
 - **Umsetzung:** Der [Wochenplaner](src/routes/training/+page.svelte) speichert Aktivitäten im lokalen Browserspeicher. Der [Health Guide](src/routes/learn/+page.svelte) verlinkt den [NHS-Ratgeber zu Kraftübungen](https://www.nhs.uk/live-well/exercise/strength-exercises/).
-- **Nachweise:** Navigation und Route sind im Code verlinkt. Die Route lieferte im lokalen HTTP-Check Status 200. Der Speicherablauf ist noch visuell zu prüfen.
+- **Nachweise:** Die [Live-Nachprüfung](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) bestätigte die sieben Tagesauswahlen, die Speicheraktion und die verlinkten Basisübungen. Der Browser-Speicherablauf nach Neuladen bleibt ungeprüft.
 - **Bezug zur Evaluation:** Beide Ideen stehen als separate Grad-0-Vorschläge in der [Issue Map](docs/evaluation-plan.md#issue-map-and-response).
 
 ### 4.2 Weitere Erweiterungen

@@ -56,3 +56,17 @@ Die Version aus `8655f03b32837fdf2f4c9658ba1b1a74bd2e4db8` wurde im [Netlify-Dep
 | Trainingsprogramm und Tastatureinstieg | Lokale HTTP-Prüfung der Startseite, beider Rechner, des Guides, der FAQ und des Trainingsprogramms. Die Navigation enthält einen Sprunglink zum Inhalt. Speicherung des Wochenplans und sichtbarer Tastaturfokus sind noch visuell zu prüfen. |
 
 Offene Prüfungen im Browser sind der CSV-Download, die Druckvorschau, die sichtbare Wirkung reduzierter Bewegung sowie Tastatur- und Layout-Prüfungen auf schmalen Bildschirmen. Die [Folgetest-Vorlage](evaluation-plan.md#follow-up-test-record) ist für echte Testpersonen vorbereitet.
+
+### Geprüfte Funktionen der veröffentlichten Version
+
+Die folgenden Prüfungen liefen per HTTP auf `nutritracker-pxd2`, Deploy `6b37f24f00c1fe44f9abcbc3` aus `8655f03`. Für den Verlauf wurde eine leere Testsession mit drei synthetischen Einträgen verwendet. Eine zweite Session konnte die Einträge weder sehen noch den Bearbeitungslink öffnen. Die Einträge wurden anschliessend gelöscht.
+
+| Funktion | Prüfung und Ergebnis |
+|---|---|
+| Vergleich und Trend | Zwei gespeicherte BMI-Werte (24,7 und 24,1) und ein Kalorieneintrag erzeugt. Die ausgelieferte Verlaufsseite enthielt den Vergleich derselben Berechnungsart, eine Differenz von 0,6 BMI-Punkten und die beschriftete Liste der Trendwerte. |
+| CSV aus dem gefilterten Verlauf | Die ausgelieferte Seite zeigte den Export an. Eine gleichartige synthetische Liste wurde nach BMI gefiltert und mit dem Projekt-Formatter exportiert. Geprüft wurde eine BMI-Zeile mit 78 kg und 24,1 ohne Kalorienzeile. Siehe [Beispiel-CSV](examples/filtered-history.csv). |
+| Druckbare Ergebnisse | Nach einer erfolgreichen Berechnung zeigten beide ausgelieferten Ergebnisansichten die Druckaktion. Die beiden veröffentlichten Druck-Stylesheets waren bytegleich mit den lokalen Build-Dateien und enthalten Regeln zum Ausblenden von Formularen und Bedienelementen. |
+| Guide und reduzierte Bewegung | Die veröffentlichten Stylesheets waren bytegleich mit dem lokalen Build. Enthalten sind der zusätzliche Abstand bei vorhandenem Netlify-Badge, die Darstellung bis 500 px, die Druckregeln und der Modus für reduzierte Bewegung. |
+| Wochenplaner und Übungen | Die veröffentlichte Trainingsseite enthielt alle sieben Wochentage, die Speicheraktion und den Sprunglink zum Inhalt. Die Guide-Route lieferte den Abschnitt mit den Basisübungen aus. |
+
+Diese Prüfungen belegen die Serverantworten, die CSS-Regeln und den Formatter. Das tatsächliche Anklicken des Downloads, die Druckvorschau, die Speicherung des Wochenplans nach Neuladen sowie Maus-, Fokus- und Touch-Verhalten wurden in diesem Durchlauf nicht visuell geprüft.
