@@ -1,11 +1,11 @@
 # Evaluation plan
 
-**Status:** The tested prototype commit is `64f448b98a031a2605ba898ffd12933059e66a1a`, identified by the user. Commit `f59275b` is a later documentation-only commit on `staging`, not the tested prototype. The supplied PDF does not identify the test URL or calendar date and does not record task completion rates, help needed, or times. Do not infer those missing measures.
+**Status:** The tested prototype commit is `64f448b98a031a2605ba898ffd12933059e66a1a`, identified by the user. Commit `f59275b` is a later documentation-only commit on `staging`, not the tested prototype. The user later reported that testing took place on 16 December at 15:00; the year was not supplied, and the date/time are not present in the supplied PDF. The test URL, task completion rates, help needed, and times remain unrecorded. Do not infer those missing details.
 
 ## Week 14 peer evaluation (supplied notes)
 
 - **Participants:** n = 2 (TP 1 and TP 2); no profile details were supplied.
-- **Setup:** Moderated on-site in the PT-Kleinklasse, think-aloud, about 10 minutes per person. The database connection was to be checked before the test. The prototype was opened on a MacBook at its start page in a fresh browser profile because History is browser-bound. The written task sheet was on a smartphone. Tested prototype commit: `64f448b`; the PDF's URL and date fields are blank.
+- **Setup:** Moderated on-site in the PT-Kleinklasse, think-aloud, about 10 minutes per person. The database connection was to be checked before the test. The prototype was opened on a MacBook at its start page in a fresh browser profile because History is browser-bound. The written task sheet was on a smartphone. Tested prototype commit: `64f448b`. The user later reported the session date/time as 16 December at 15:00 (year not supplied); the PDF's URL and date fields are blank.
 - **Scenario:** “Ein Trainingstag mit Luca.” Luca is 25, male, 180 cm, 80 kg, and trains four days per week. The supplied control values were BMI 24.7, estimated energy 2,798 kcal/day, and corrected BMI 24.1 at 78 kg.
 - **Test goals and tasks:** (1) Calculate Luca’s BMI and explain the displayed category. (2) Choose a suitable activity level and read the estimated daily calories for his four-training-day routine. (3) Find the saved BMI entry in History, correct the weight from 80 kg to 78 kg in place, and check the corrected value.
 - **Recorded performance measures:** The notes contain no per-task completion outcome, assistance level, error count or duration. These remain unknown.

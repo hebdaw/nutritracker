@@ -10,7 +10,7 @@
 | Bereitgestellte App | [Nutritracker](https://nutritracker-sfv7.netlify.app/) (Netlify meldet den aktuellen Production-Deploy als `ready`, Branch `main`, Quellcommit `64f448b98a031a2605ba898ffd12933059e66a1a`; dieser Live-Deploy entspricht noch nicht dem finalen Quellstand unten.) |
 | Geprüfter Quellstand | Finaler Anwendungscode auf `main`: `eb22ae4e2a98f81f53fd8d02781aa3b71a260ce9`. `npm run check`, `npm run build` und `git diff --check` liefen lokal erfolgreich nach dem Fast-Forward. Netlify hat den Live-Deploy noch nicht auf diesen Commit aktualisiert. |
 | Repository-Zugriff | Repository ist privat. Zugriff der Dozierenden `mmeisterhans` und `bkuehnis` muss vor Abgabe bestätigt werden. |
-| Evaluation | Qualitative Notizen von zwei Testpersonen dokumentiert; getesteter Prototyp-Commit `64f448b`. Erfolgsquoten, Hilfebedarf, nicht gelöste Aufgaben, Dauer, Test-URL und Testdatum sind nicht protokolliert (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)). |
+| Evaluation | Qualitative Notizen von zwei Testpersonen dokumentiert; getesteter Prototyp-Commit `64f448b`. Der Termin 16. Dezember, 15:00 Uhr wurde nachträglich vom Nutzer mitgeteilt (Jahr nicht angegeben); Test-URL, Erfolgsquoten, Hilfebedarf, nicht gelöste Aufgaben und Dauer sind nicht protokolliert (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)). |
 | Walkthrough-Video | Noch durch die abgebende Person aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
 | Testzugänge | Nicht erforderlich (die App hat keine Benutzerkonten) |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
@@ -75,7 +75,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ## Usability Evaluation
 
-- **Getesteter Prototyp-Commit:** `64f448b98a031a2605ba898ffd12933059e66a1a`. Der Nutzer hat diesen als den im Peer-Test verwendeten Stand angegeben. `f59275b` ist ein späterer, nur die Dokumentation betreffender Commit auf `staging`; er ist nicht der getestete Prototyp-Commit. Die Unterlagen enthalten keine Test-URL und kein Testdatum.
+- **Getesteter Prototyp-Commit:** `64f448b98a031a2605ba898ffd12933059e66a1a`. Der Nutzer hat diesen als den im Peer-Test verwendeten Stand angegeben. `f59275b` ist ein späterer, nur die Dokumentation betreffender Commit auf `staging`; er ist nicht der getestete Prototyp-Commit. Der Nutzer hat den Termin nachträglich mit 16. Dezember, 15:00 Uhr angegeben; das Jahr wurde nicht genannt. Die Unterlagen enthalten keine Test-URL.
 - **Ziele, Setup und Szenario:** Moderierter Think-aloud-Test vor Ort in der PT-Kleinklasse, etwa 10 Minuten pro Testperson. Vorab wurde die Datenbank-Erreichbarkeit geprüft; getestet wurde auf einem MacBook mit geöffneter Startseite in einem frischen Browserprofil, weil der Verlauf an den Browser gebunden ist. Das Aufgabenblatt lag auf einem Smartphone. Im Szenario «Ein Trainingstag mit Luca» (25 Jahre, männlich, 180 cm, 80 kg, Training an vier Tagen pro Woche) sollte die Testperson (1) den BMI berechnen und die Kategorie erklären, (2) ein passendes Aktivitätsniveau wählen und den täglichen Kalorienbedarf ablesen, (3) den gespeicherten BMI-Eintrag im Verlauf von 80 kg auf 78 kg korrigieren.
 - **Stichprobe:** n = 2 (TP 1 und TP 2); weitere Profilangaben wurden nicht übermittelt.
 - **Kontrollwerte:** BMI **24,7**; täglicher Energiebedarf **2'798 kcal/Tag**; korrigierter BMI bei 78 kg **24,1**.
@@ -164,7 +164,7 @@ KI wurde zur Implementierung und Dokumentation dieses Projekts eingesetzt.
 - **Arbeitsablauf & Aufgabenverteilung:** Projektstand prüfen, Funktionen in kleinen Schritten umsetzen, anschliessend Check und Build ausführen. Es wurden keine weiteren Agenten eingesetzt.
 - **Prompt-Vorgehen & Kontext:** Projektvorgaben und Konventionen aus `AGENTS.md`, README und bereitgestellten Aufgabenunterlagen wurden als Kontext verwendet.
 - **Konfiguration & Werkzeuge:** `AGENTS.md` im Projekt-Root und Protokoll in `docs/ki-einsatz.md`.
-- **Prüfung & Überarbeitung:** Buildfehler aufgrund des projektspezifischen `#lib`-Aliases wurden behoben. Der technische Hand-in-Audit prüfte Check, Build und sechs lokale Routen. Die übermittelten Peer-Notizen enthalten qualitative Rückmeldungen zu BMI, Kalorienschätzung und Bearbeiten, aber keine Aufgabenzeiten oder Erfolgsquoten. Die Version der damaligen Netlify-App ist nicht angegeben. Bot, personalisierte Makros und Browser-Isolation benötigen weiterhin eine eigene Evaluation.
+- **Prüfung & Überarbeitung:** Buildfehler aufgrund des projektspezifischen `#lib`-Aliases wurden behoben. Der technische Hand-in-Audit prüfte Check, Build und sechs lokale Routen. Die übermittelten Peer-Notizen enthalten qualitative Rückmeldungen zu BMI, Kalorienschätzung und Bearbeiten, aber keine Aufgabenzeiten oder Erfolgsquoten. Der Nutzer hat den Testtermin nachträglich mit 16. Dezember, 15:00 Uhr angegeben; Jahr und damalige Netlify-URL sind nicht belegt. Bot, personalisierte Makros und Browser-Isolation benötigen weiterhin eine eigene Evaluation.
 
 ### 6.3 Reflexion
 
