@@ -1,6 +1,6 @@
 # Project history and progress record
 
-This record reconstructs the project's committed history from the first reachable Git commit through `5d454de`, the latest completed commit before the current template-alignment work. It is based on `git log --reverse --date=short --format="%h | %ad | %s"`; commit subjects are reproduced as recorded. The date is the Git author date. Links use short commit IDs and can be opened in the repository's commit history. Later commits remain visible in Git and should be added at the next history update.
+This record reconstructs the project's committed history from the first reachable Git commit through `64e5d4d`, the last commit before the full course-folder audit. It is based on `git log --reverse --date=short --format="%h | %ad | %s"`; commit subjects are reproduced as recorded. The date is the Git author date. Links use short commit IDs and can be opened in the repository's commit history. Later commits remain visible in Git and should be added at the next history update.
 
 This is a retrospective record, not a contemporaneous diary. Git establishes that a change was committed, but does not establish every design discussion, attempt, test run, or reason behind it. Those details are included only where existing project documentation or user-provided evaluation information supports them. Missing task-level usability measurements remain missing; they are not inferred from the commit history.
 
@@ -69,18 +69,24 @@ Each row records one commit in chronological order. The subject is the Git commi
 | 2027-01-01 | [`218adc9`](https://github.com/hebdaw/nutritracker/commit/218adc9) | feat: keep navigation visible while scrolling |
 | 2027-01-01 | [`47defe5`](https://github.com/hebdaw/nutritracker/commit/47defe5) | docs: record complete project history [skip ci] |
 | 2027-01-01 | [`5d454de`](https://github.com/hebdaw/nutritracker/commit/5d454de) | docs: align history with course brief [skip ci] |
+| 2027-01-01 | [`868da25`](https://github.com/hebdaw/nutritracker/commit/868da25) | docs: align README with ZHAW template [skip ci] |
+| 2027-01-01 | [`64e5d4d`](https://github.com/hebdaw/nutritracker/commit/64e5d4d) | docs: map course exercises to project evidence [skip ci] |
 
 ## Exercise requirements and project evidence
 
 | Course material | Expected work and available evidence |
 |---|---|
 | Woche 8, p. 10 | Problem spaces, needs, context, challenges, a How Might We question and research findings. README §§1–3.1 describe the problem and assumptions. The original research and question are missing. |
-| Woche 9, p. 18 | Two or three proto-personas, Crazy 8s with votes and comments, feedback, choice rationale, refined sketch and target journey map. The [workflow](user-flow.md) documents navigation. The original design exercise remains unverified. |
-| Woche 10, p. 1 | Clickable reference mockup, design decisions and workflows. README §3.3 links Figma and the flow. Verify click paths and add annotated mockup images. |
+| Woche 9, p. 18 | Two proto-personas, Crazy 8s, peer feedback, choice rationale, refined sketch and target journey are documented from the recovered project submission. See [design evidence](design-evidence.md). |
+| Woche 10, p. 1 | README §3.3 links Figma and annotated mockup images. The original UI submission documents intermittent unexpected navigation in Figma Play. The click paths remain to be rechecked. |
 | Übung 11, pp. 1–2 | The core workflow connects entry, MongoDB storage and overview. The exercise recommends incremental commits and ongoing README updates. This retrospective log was added later. |
 | Usability Evaluation, p. 20 | A commit identifies the tested version. On 16 December 2026, two peers evaluated `64f448b`. [Notes](evaluation-plan.md) document feedback and limitations. |
 
 ## Process documentation and known gaps
+
+The course folder contains the project brief, module roadmap, README template, the exercises for weeks 8–11 and 14, and the lecture materials on methodology, UI prototyping, AI assisted prototyping, tools and evaluation. The brief and exercises establish the required deliverables. The lecture slides provide method and implementation guidance, including examples such as sample agent rules and workflows.
+
+During the full course-folder audit, the original sketch and mockup evidence was recovered and linked from README §§3.2–3.3. The local Svelte check and Netlify build both passed. The production homepage returned HTTP 200. This check establishes availability of the homepage. Deployment revision and database workflows still require separate confirmation.
 
 The project README documents the course phases and deliverables, and links to the user stories, user flow, usability evaluation, health-content sources, AI-use record, and submission checklist. These records provide design and submission context, but they do not establish a complete day-by-day work diary. The initial two course-work commits have no explanatory subjects, and commit subjects alone do not recover the exact lecturer feedback or the reasoning behind each implementation choice.
 
@@ -94,9 +100,9 @@ The following is a cross-check against the ZHAW assignment excerpt and `VORLAGE_
 
 | Course expectation | Repository evidence | Status / gap |
 |---|---|---|
-| Understand / Define: clarify problem, target-group needs, starting point, and goals. | README §§1 and 3.1 describe the problem, audience, goals, and assumptions. | The README says interviews and developed personas are not in the repository. Do not read the assumptions as user-research findings. |
-| Sketch: develop and document solution variants. | README §3.2 describes the intended simple layout. | Layout variants and sketch files/photos are explicitly not present. |
-| Decide: record selection criteria, workflows, and the selected reference mockup. | README §3.3 describes the selected layout and end-to-end workflows; the project overview links the Figma reference. | The high-level choice and workflows are present. A comparative variant record and explicit selection criteria are not evidenced in the repository. |
+| Understand / Define: clarify problem, target-group needs, starting point, and goals. | README §§1 and 3.1 describe the problem, audience, goals, and assumptions. | Two proto-personas are documented in the recovered sketch assignment. Original week 8 research remains missing. |
+| Sketch: develop and document solution variants. | README §3.2 links the recovered Crazy 8s and refined sketch. | The images and documented peer feedback are available. |
+| Decide: record selection criteria, workflows, and the selected reference mockup. | README §3.3 describes the selected layout and end-to-end workflows; the project overview links the Figma reference. | The high-level choice and workflows are present. The recovered assignment documents variants, peer feedback and the decision rationale. |
 | Prototype: implement the exercise-scope core functionality. | README §§2–3.4 and source routes/components document the SvelteKit application, calculators, history, guide, and FAQ. | Implementation is versioned; this history file does not itself certify functional correctness. |
 | Validate: conduct user evaluation, record observations and key measures, and derive improvements. | README §3.5 Validate and [`evaluation-plan.md`](evaluation-plan.md) record the two-person setup, tasks, qualitative notes, issue map, and prioritized changes. | The reported session date/time and approximate overall duration are present. Per-task completion/help/not-solved counts and task durations remain unrecorded; no numeric outcomes are inferred. |
 | Document each optional extension in Chapter 4 using the provided field names/order, benefit, scope boundary, implementation, and evidence. | README §4 now uses separate 4.1/4.2 sections and the five required fields for each extension. | Relevant screenshots for later UI changes are still missing; existing screenshots show earlier views. Code-only input hardening and the structured history entry explain why a screenshot is not meaningful and provide code/document references instead. |

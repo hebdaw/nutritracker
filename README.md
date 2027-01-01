@@ -53,13 +53,13 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ### 3.1 Understand & Define
 
-- **Zielgruppenverständnis:** Die Projektunterlagen benennen Personen, die schnell BMI- und Ernährungsbedarfsschätzungen erhalten möchten. Interviews oder ausgearbeitete Personas liegen im Repository nicht vor; es werden daher keine Forschungsergebnisse behauptet.
+- **Zielgruppenverständnis:** Die Skizzieraufgabe beschreibt einen fitnessorientierten Pendler, der Kalorien und Makros schnell erfassen möchte, und eine gesundheitsbewusste Einsteigerin, die verständliche Kennzahlen braucht. Beide sind Proto-Personas aus der Entwurfsphase. Die ursprüngliche Recherche aus Woche 8 fehlt als Nachweis.
 - **Wesentliche Erkenntnisse:** Die Rechner sollen Nutzende klar durch die Eingaben führen, feste Optionen anbieten und nach dem Absenden verständliches Feedback zeigen.
 
 ### 3.2 Sketch
 
 - **Variantenüberblick:** Im Repository sind keine Layoutvarianten dokumentiert. Als Ziel wurde ein schlichtes, übersichtliches Rechnerlayout festgehalten.
-- **Skizzen:** Skizzen-Dateien oder Fotos liegen nicht vor. Das Referenz-Mockup ist in der Projektübersicht verlinkt.
+- **Skizzen:** Die [Crazy 8s mit Punkten und Randnotizen](docs/screenshots/crazy-8s.png) vergleichen Aktivitätsschieber, BMI-Skalen, Diagramme und Karten. Die [ausgearbeitete Skizze](docs/screenshots/happy-path-sketch.png) zeigt Profil, Dashboard und Mahlzeitenliste. Beide Abbildungen stammen aus der NutriTracker-Skizzierabgabe, S. 2–3. Die [Entwurfsnachweise](docs/design-evidence.md) fassen Peer-Feedback, Entscheid und Soll-Journey zusammen.
 
 ### 3.3 Decide
 
@@ -71,7 +71,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
   3. Im Calorie Calculator Angaben und Aktivitätslevel wählen und Kalorien- sowie Makronährstoffschätzungen ansehen.
   4. Gespeicherte Resultate in der History ansehen, nach Typ filtern, bearbeiten und löschen.
 - **Anforderungsartefakte:** Testbare User Stories mit Akzeptanzkriterien stehen in [`docs/user-stories.md`](docs/user-stories.md); der visuelle Hauptablauf ist in [`docs/user-flow.md`](docs/user-flow.md) als Mermaid-Diagramm dokumentiert.
-- **Mockup:** Siehe [Figma-Referenz](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1). Mockup-Screenshots sind nicht im Repository enthalten.
+- **Mockup:** Figma-Link in der Projektübersicht. Der [BMI-Entwurf](docs/screenshots/figma-bmi.png) zeigt Eingabe und Kategorieskala. Der [Kalorienentwurf](docs/screenshots/figma-calorie.png) zeigt Eingabe und Makroübersicht. Beide stammen aus der ursprünglichen UI-Abgabe, S. 3. Die UI-Abgabe vermerkt vereinzelte unerwartete Sprünge im Figma-Play-Modus. Die Klickpfade bleiben separat zu prüfen.
 
 ### 3.4 Prototype
 
@@ -134,7 +134,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** `/faq` bietet durchsuchbare Antworten; `/learn` strukturiert allgemeine Gesundheitsinformationen mit Themenmarkern und Callouts. Der lokale FAQ-Matcher hilft bei der Navigation zu passenden Antworten.
 - **Abgrenzung zum Mindestumfang:** Informationsseiten und Bot ergänzen die Kernrechner; sie berechnen oder speichern keine Werte und ersetzen keine individuelle medizinische Beratung.
 - **Umsetzung:** FAQ und Guide liegen in [`src/routes/faq/+page.svelte`](src/routes/faq/+page.svelte) und [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte); der Bot ist [`FAQBot.svelte`](src/lib/components/FAQBot.svelte). Der Bot verwendet feste Antworten und keine KI- oder Drittanbieter-API. Quellen und Grenzen: [`health-content.md`](docs/health-content.md).
-- **Nachweise:** Code und Quellen sind oben verlinkt. **TODO:** aktuelle Screenshots der FAQ-Suche, Guide-Callouts und Bot-Antwort ergänzen; vorhandene `home.png`/`history.png` zeigen diese Ansichten nicht.
+- **Nachweise:** Code und Quellen sind oben verlinkt. **TODO:** aktuelle Screenshots der FAQ-Suche, Guide-Callouts und Bot-Antwort ergänzen.
 - **Bezug zur Evaluation:** Ja, teilweise. Die visuelle Struktur des Health Guides war eine priorisierte Rückmeldung (Grad 1); FAQ und Bot wurden nicht als daraus abgeleitet dokumentiert.
 
 #### 4.1.4 Verbesserungen aus der Usability-Evaluation
@@ -155,7 +155,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Suche, Typ-/Datumsfilter und Sortierung erleichtern das Wiederfinden gespeicherter Berechnungen; BMI- und Kalorienergebnisse lassen sich drucken.
 - **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen.
 - **Umsetzung:** Filterung und Sortierung liegen in [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte); Druckansichten in [`src/routes/bmi/+page.svelte`](src/routes/bmi/+page.svelte) und [`src/routes/calorie/+page.svelte`](src/routes/calorie/+page.svelte).
-- **Nachweise:** Codeverweise stehen oben. [`history.png`](docs/screenshots/history.png) zeigt eine frühere Ansicht mit Datenbankfehler und belegt keine funktionierende Suche. **TODO:** aktuelle History mit Such-/Datumsfiltern und eine Druckansicht ergänzen.
+- **Nachweise:** Codeverweise stehen oben. **TODO:** aktuelle History mit Such-/Datumsfiltern und eine Druckansicht ergänzen.
 - **Bezug zur Evaluation:** Nein. Die Suchfunktion bestand vor dem Test. Aufgabe 3 betraf das Finden und Korrigieren eines Eintrags.
 
 #### 4.1.7 History als CSV exportieren
@@ -184,7 +184,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 #### 4.2.1 Strukturierte Commit-Historie
 - **Beschreibung & Nutzen:** Die chronologische Git-Übersicht erleichtert das Nachvollziehen von Meilensteinen und Änderungen über den Projektverlauf.
 - **Abgrenzung zum Mindestumfang:** Die strukturierte Dokumentation der Projektorganisation geht über die laufende Versionsverwaltung hinaus.
-- **Umsetzung:** [`docs/project-history.md`](docs/project-history.md) listet die erreichbaren Commits bis `5d454de` chronologisch und ordnet belegbare Meilensteine den Kursphasen zu. Nicht aus Git ableitbare Details und fehlende Evaluationsergebnisse sind ausdrücklich als Lücken markiert; spätere Commits bleiben über Git nachvollziehbar und werden beim nächsten Log-Update ergänzt.
+- **Umsetzung:** [`docs/project-history.md`](docs/project-history.md) listet die erreichbaren Commits bis `64e5d4d` chronologisch und ordnet belegbare Meilensteine den Kursphasen zu. Nicht aus Git ableitbare Details und fehlende Evaluationsergebnisse sind ausdrücklich als Lücken markiert; spätere Commits bleiben über Git nachvollziehbar und werden beim nächsten Log-Update ergänzt.
 - **Nachweise:** [`docs/project-history.md`](docs/project-history.md) und `git log --reverse`; ein Screenshot wäre eine doppelte Darstellung der versionierten Chronologie und ist hier nicht sinnvoll.
 - **Bezug zur Evaluation:** Nein.
 
