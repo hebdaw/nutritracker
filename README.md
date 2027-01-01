@@ -88,7 +88,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Vorgehen bei der Implementierung:** Berechnungen und Validierung liegen in reinen Funktionen. SvelteKit-Form-Actions verarbeiten Eingaben; MongoDB wird ausschliesslich serverseitig verwendet.
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Ein zufälliges HTTP-only Browser-Cookie wird gehasht als Owner-Schlüssel verwendet und begrenzt History-Abfragen auf den Browser; es gibt kein Login. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
-- **Deployment:** Netlify bestätigt `218adc9` als veröffentlichten Code-Stand. Die nachfolgenden Änderungen betreffen Dokumentation und Screenshots. Der [Live-Funktionstest](docs/live-verification.md) belegt den Datenbankablauf und die beim Scrollen sichtbare Navigation.
+- **Deployment:** Netlify bestätigt `218adc9` als veröffentlichten Code-Stand. Der [Live-Funktionstest](docs/live-verification.md) belegt den Datenbankablauf und die beim Scrollen sichtbare Navigation. Im Repository liegt zusätzlich die lokal geprüfte Korrektur für den Guide-Button neben dem Netlify-Badge.
 - **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
 ### 3.5 Validate
@@ -141,7 +141,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Ein EN/DE-Schalter, reduzierte Bewegung und visuelle Akzente im Health Guide greifen priorisierte Rückmeldungen auf und verbessern Orientierung sowie Lesbarkeit.
 - **Abgrenzung zum Mindestumfang:** Die Änderungen verfeinern die vorhandene Navigation und Informationsdarstellung; die Rechner-Kernfunktionen bleiben davon unabhängig. Sie sind als Iterationen auf Basis der Evaluation dokumentiert.
 - **Umsetzung:** Der Sprachzustand und `prefers-reduced-motion` liegen in [`src/routes/+layout.svelte`](src/routes/+layout.svelte); Übersetzungen liegen in [`src/lib/i18n.js`](src/lib/i18n.js); Callouts und Themenstruktur in [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte).
-- **Nachweise:** Codeverweise stehen oben. Der [deutsche Guide](docs/screenshots/live-guide-de.png) zeigt die aktive Sprachwahl und die Callouts. Das Media-Query für reduzierte Bewegung ist in `+layout.svelte` belegt.
+- **Nachweise:** Der [deutsche Guide](docs/screenshots/live-guide-de.png) zeigt die aktive Sprachwahl und die Callouts. Die [technischen Prüfnotizen](docs/live-verification.md#anforderungen-und-nachweise) dokumentieren, welche Bewegungen die kompilierte Regel für reduzierte Bewegung abschaltet.
 - **Bezug zur Evaluation:** Ja. Sprachumschalter und Bewegung: Grad 2; Health-Guide-Struktur: Grad 1. Nicht umgesetzt wurden Basisübungen und Trainingsprogramm-Tab (Backlog, Grad 0).
 
 #### 4.1.5 Interaktive Home-Illustration
@@ -155,14 +155,14 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Suche, Typ-/Datumsfilter und Sortierung erleichtern das Wiederfinden gespeicherter Berechnungen; BMI- und Kalorienergebnisse lassen sich drucken.
 - **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen.
 - **Umsetzung:** Filterung und Sortierung liegen in [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte); Druckansichten in [`src/routes/bmi/+page.svelte`](src/routes/bmi/+page.svelte) und [`src/routes/calorie/+page.svelte`](src/routes/calorie/+page.svelte).
-- **Nachweise:** Codeverweise stehen oben. Der [gefilterte Verlauf](docs/screenshots/live-filtered-history.png) zeigt den Suchtreffer für «78» und die Datumsfilter. Die Druckfunktion ist im Code belegt.
+- **Nachweise:** Der [gefilterte Verlauf](docs/screenshots/live-filtered-history.png) zeigt den Suchtreffer für «78» und die Datumsfilter. Die [technischen Prüfnotizen](docs/live-verification.md#anforderungen-und-nachweise) belegen die Druckaktion und die kompilierten Druckregeln.
 - **Bezug zur Evaluation:** Nein. Die Suchfunktion bestand vor dem Test. Aufgabe 3 betraf das Finden und Korrigieren eines Eintrags.
 
 #### 4.1.7 History als CSV exportieren
 - **Beschreibung & Nutzen:** Gefilterte BMI- und Kalorienberechnungen lassen sich zur Archivierung oder Tabellenanalyse herunterladen.
 - **Abgrenzung zum Mindestumfang:** CSV ist ein zusätzlicher Exportweg neben der Anzeige und Bearbeitung in der App.
 - **Umsetzung:** [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte) erzeugt den Export im Browser; [`src/lib/csv.js`](src/lib/csv.js) escaped Zellen und neutralisiert Tabellenformeln. Es ist kein zusätzlicher Datenbank-Endpunkt erforderlich.
-- **Nachweise:** Codeverweise stehen oben. Vorhandene Screenshots zeigen den Export nicht. Der [Live-Verlauf](docs/screenshots/live-history.png) zeigt die CSV-Schaltfläche für einen synthetischen Datensatz. Die CSV-Erzeugung ist im Code belegt.
+- **Nachweise:** Der [Live-Verlauf](docs/screenshots/live-history.png) zeigt die CSV-Schaltfläche. Die [geprüfte Beispiel-CSV](docs/examples/filtered-history.csv) enthält einen synthetischen BMI-Eintrag, der mit dem Projekt-Formatter aus einer gefilterten Liste erzeugt wurde.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.1.8 MongoDB-Eingabevalidierung

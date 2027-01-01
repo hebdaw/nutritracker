@@ -25,3 +25,19 @@ Die Klickpfade wurden in einer angemeldeten Sitzung im Präsentationsmodus gepr�
 | BMI-Formular → Calorie in der Navigation | Der Link führte erneut zum BMI-Formular. Das Kalorienresultat war über die beiden geprüften Links nicht erreichbar. |
 
 Die Fehlleitung betrifft den Figma-Referenzentwurf. Der separate Live-Funktionstest der Web-App bestätigte den Kalorienrechner und das Speichern im Verlauf. Die Figma-Links wurden bei der Prüfung nicht geändert.
+
+## Anforderungen und Nachweise
+
+Die Beobachtungen aus dem Live-Test oben beziehen sich auf Deploy `218adc9`. Die ergänzenden lokalen Prüfungen unten betreffen den späteren Repository-Stand.
+
+| Anforderung | Stelle im Code | Prüfung und Ergebnis |
+|---|---|---|
+| BMI und Kategorie berechnen (US-01) | [BMI-Action](../src/routes/bmi/+page.server.js) | Live 24,7 mit Kategorie und Speicherbestätigung. |
+| Tagesbedarf und Makros berechnen (US-02) | [Kalorien-Action](../src/routes/calorie/+page.server.js), [Berechnung](../src/lib/calculations.js) | Live 2'798 kcal und Eintrag mit Makroanteilen im Verlauf. |
+| Berechnungen wiederfinden, korrigieren und löschen (US-03 bis US-05) | [Verlauf](../src/routes/history/+page.svelte), [Bearbeitungs-Action](../src/routes/history/%5Bid%5D/edit/+page.server.js) | Live nach Neuladen gefunden, auf 78 kg korrigiert und mit unverändertem Bearbeitungslink als 24,1 angezeigt. Beide synthetischen Einträge wieder gelöscht. |
+| Gefilterte Ergebnisse exportieren (US-06) | [Verlauf](../src/routes/history/+page.svelte), [CSV-Formatter](../src/lib/csv.js) | Der Export erhält dieselbe gefilterte Liste wie die Tabelle. Lokal zwei synthetische Berechnungen erstellt, nach BMI gefiltert und mit dem Formatter exportiert. Die [Beispiel-CSV](examples/filtered-history.csv) enthält 17 Spalten, genau einen BMI-Eintrag zu 78 kg und ein leeres Kalorienfeld. Der Download per Browser wurde nicht geprüft. |
+| Ergebnisse drucken (US-09) | [BMI](../src/routes/bmi/+page.svelte), [Kalorien](../src/routes/calorie/+page.svelte), [Guide](../src/lib/components/FAQBot.svelte) | Lokal geprüft, dass beide erfolgreichen Ergebnisse eine Druckaktion aufrufen. Die kompilierten Druckregeln blenden Navigation, Formulare und den Guide samt Netlify-Badge aus. Die Druckvorschau wurde nicht visuell geprüft. |
+| Reduzierte Bewegung beachten | [Waagenillustration](../src/lib/components/HealthBalanceAnimation.svelte) | Die kompilierte Regel für `prefers-reduced-motion` stoppt die Animationen und Hover-Übergänge. Die Regel ist im Build belegt. |
+| Guide bei sichtbarem Netlify-Badge erreichen (US-08) | [Guide](../src/lib/components/FAQBot.svelte) | Lokale Korrektur und kompilierte CSS-Regel geprüft. Wenn der Netlify-Rahmen vorhanden ist, rückt der Button 64 px nach oben. Das maximale Chatfenster berücksichtigt den zusätzlichen Abstand. Die Mausprüfung auf Desktop und schmalem Bildschirm steht nach der Veröffentlichung noch aus. |
+
+Der lokale Svelte-Check und der Netlify-Build liefen erfolgreich. Diese technischen Prüfungen ergänzen die Peer-Evaluation. Deren aufgabenbezogene Daten bleiben als nicht protokolliert gekennzeichnet.

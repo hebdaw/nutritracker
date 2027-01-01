@@ -43,11 +43,35 @@
 </div>
 
 <style>
-	.bot-widget { position: fixed; z-index: 20; right: 22px; bottom: 20px; display: grid; justify-items: end; gap: 10px; }
+	.bot-widget {
+		--guide-inset: 20px;
+		--badge-clearance: 0px;
+		--guide-bottom: calc(var(--guide-inset) + var(--badge-clearance) + env(safe-area-inset-bottom, 0px));
+		position: fixed;
+		z-index: 20;
+		right: 22px;
+		bottom: var(--guide-bottom);
+		display: grid;
+		justify-items: end;
+		gap: 10px;
+	}
+	/* Netlify can inject its launcher in the same corner after the page loads. */
+	:global(html:has(#nl-badge-frame)) .bot-widget { --badge-clearance: 64px; }
 	.launcher { display: flex; align-items: center; gap: 9px; border: 0; border-radius: 28px; padding: 8px 15px 8px 9px; background: #28563d; color: #fff; box-shadow: 0 8px 24px #18352c30; cursor: pointer; }
 	.launcher > span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #d4ed98; color: #244832; font-size: 18px; font-weight: 750; }
 	.launcher small { font-size: 11px; font-weight: 700; }
-	.chat { display: grid; grid-template-rows: auto minmax(170px, 1fr) auto auto; width: min(360px, calc(100vw - 28px)); max-height: min(520px, calc(100vh - 105px)); overflow: hidden; border: 1px solid #dce6d8; border-radius: 15px; background: #fff; box-shadow: 0 14px 42px #18352c25; }
+	.chat {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto auto;
+		width: min(360px, calc(100vw - 28px));
+		max-height: min(520px, calc(100vh - var(--guide-bottom) - 70px));
+		max-height: min(520px, calc(100dvh - var(--guide-bottom) - 70px));
+		overflow: hidden;
+		border: 1px solid #dce6d8;
+		border-radius: 15px;
+		background: #fff;
+		box-shadow: 0 14px 42px #18352c25;
+	}
 	.chat header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #28563d; color: white; }
 	.chat header div { display: grid; gap: 4px; }.chat header strong { font-size: 13px; }.chat header small { color: #d1dfcf; font-size: 10px; }
 	.close { border: 0; background: transparent; color: #fff; font-size: 23px; cursor: pointer; }
@@ -58,5 +82,10 @@
 	.chat form { display: flex; gap: 7px; padding: 10px 12px; border-top: 1px solid #edf0eb; }.chat input { flex: 1; min-width: 0; border: 1px solid #dfe6dc; border-radius: 8px; padding: 9px; font-size: 11px; }.chat form button { border: 0; border-radius: 8px; padding: 0 11px; background: #28563d; color: #fff; font-size: 11px; cursor: pointer; }.chat form button:disabled { opacity: .45; cursor: default; }
 	.scope { margin: 0; padding: 0 13px 10px; color: #819086; font-size: 9px; }
 	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-	@media(max-width:500px) { .bot-widget { right: 12px; bottom: 12px; }.chat { max-height: calc(100vh - 92px); } }
+	@media (max-width: 500px) {
+		.bot-widget { --guide-inset: 12px; right: 12px; }
+	}
+	@media print {
+		.bot-widget, :global(#nl-badge-frame) { display: none !important; }
+	}
 </style>
