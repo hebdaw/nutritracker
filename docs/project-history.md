@@ -78,7 +78,7 @@ Each row records one commit in chronological order. The subject is the Git commi
 |---|---|
 | Woche 8, p. 10 | Problem spaces, needs, context, challenges, a How Might We question and research findings. The original exercise addressed an earlier project idea. The [design record](design-evidence.md) provides a retrospective How Might We question for the final NutriTracker concept. A research record for the final concept is still missing. |
 | Woche 9, p. 18 | Two proto-personas, Crazy 8s, peer feedback, choice rationale, refined sketch and target journey are documented from the recovered project submission. See [design evidence](design-evidence.md). |
-| Woche 10, p. 1 | README §3.3 links Figma and annotated mockup images. The original UI submission documents intermittent unexpected navigation in Figma Play. The click paths remain to be rechecked. |
+| Woche 10, p. 1 | README §3.3 links Figma and annotated mockup images. In the [playback check](live-verification.md#figma-prototyp), the BMI path reached its result and returned Home. Both tested calorie links opened the BMI form. |
 | Übung 11, pp. 1–2 | The core workflow connects entry, MongoDB storage and overview. The exercise recommends incremental commits and ongoing README updates. This retrospective log was added later. |
 | Usability Evaluation, p. 20 | A commit identifies the tested version. On 16 December 2026, two peers evaluated `64f448b`. [Notes](evaluation-plan.md) document feedback and limitations. |
 
@@ -86,7 +86,7 @@ Each row records one commit in chronological order. The subject is the Git commi
 
 The submission check confirmed Netlify production deploy `6b378cff63a5044e543a6451` at application commit `218adc9`. GitHub's ZIP for documentation commit `3ce8f68` extracted successfully and all 70 files matched the Git tree. The Svelte check and Netlify build passed.
 
-The [live verification](live-verification.md) records synthetic save, reload, correction and deletion checks, along with screenshots of the deployed app. The Figma presentation controls required sign-in. The click paths remain unverified.
+The [live verification](live-verification.md) records synthetic save, reload, correction and deletion checks, along with screenshots of the deployed app. A separate signed-in Figma playback check confirmed the BMI path and found that both tested calorie links opened the BMI form.
 
 The course folder contains the project brief, module roadmap, README template, the exercises for weeks 8–11 and 14, and the lecture materials on methodology, UI prototyping, AI assisted prototyping, tools and evaluation. The brief and exercises establish the required deliverables. The lecture slides provide method and implementation guidance, including examples such as sample agent rules and workflows.
 

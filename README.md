@@ -71,7 +71,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
   3. Im Calorie Calculator Angaben und Aktivitätslevel wählen und Kalorien- sowie Makronährstoffschätzungen ansehen.
   4. Gespeicherte Resultate in der History ansehen, nach Typ filtern, bearbeiten und löschen.
 - **Anforderungsartefakte:** Testbare User Stories mit Akzeptanzkriterien stehen in [`docs/user-stories.md`](docs/user-stories.md); der visuelle Hauptablauf ist in [`docs/user-flow.md`](docs/user-flow.md) als Mermaid-Diagramm dokumentiert.
-- **Mockup:** Figma-Link in der Projektübersicht. Der [BMI-Entwurf](docs/screenshots/figma-bmi.png) zeigt Eingabe und Kategorieskala. Der [Kalorienentwurf](docs/screenshots/figma-calorie.png) zeigt Eingabe und Makroübersicht. Beide stammen aus der ursprünglichen UI-Abgabe, S. 3. Die UI-Abgabe vermerkt vereinzelte unerwartete Sprünge im Figma-Play-Modus. Die Klickpfade bleiben separat zu prüfen.
+- **Mockup:** Figma-Link in der Projektübersicht. Der [BMI-Entwurf](docs/screenshots/figma-bmi.png) zeigt Eingabe und Kategorieskala. Der [Kalorienentwurf](docs/screenshots/figma-calorie.png) zeigt Eingabe und Makroübersicht. Beide stammen aus der ursprünglichen UI-Abgabe, S. 3. Im Präsentationsmodus funktionierte der BMI-Pfad bis zum Beispielresultat und zurück zur Startseite. Beide geprüften Kalorienlinks öffneten das BMI-Formular. Die [Prüfnotizen](docs/live-verification.md#figma-prototyp) halten den Fehler im Mockup fest.
 
 ### 3.4 Prototype
 

@@ -16,4 +16,12 @@ Der Test prüfte die Persistenz über die Oberfläche. Der spätere Abgleich mit
 
 ## Figma-Prototyp
 
-Die verlinkte Figma-Datei liess sich im Browser öffnen. Sowohl «Präsentieren» als auch «Prototyp-Ansicht» führten in der verfügbaren Sitzung zur Figma-Anmeldung. Für die Prüfung der Klickpfade Home → Rechner → Ergebnis → Home oder anderer Rechner ist ein abspielbarer Prototype-Link oder eine angemeldete Sitzung mit Zugriff erforderlich.
+Die Klickpfade wurden in einer angemeldeten Sitzung im Präsentationsmodus geprüft.
+
+| Klickpfad | Beobachtung |
+|---|---|
+| Home → BMI Calculator → Enter → Ergebnis → Home | Das BMI-Formular öffnete sich, «Enter» zeigte das Beispielresultat «BMI = 20.1» und der Home-Link führte zurück zur Startseite. |
+| Home → Calorie Calculator | Der Link öffnete das BMI-Formular. |
+| BMI-Formular → Calorie in der Navigation | Der Link führte erneut zum BMI-Formular. Das Kalorienresultat war über die beiden geprüften Links nicht erreichbar. |
+
+Die Fehlleitung betrifft den Figma-Referenzentwurf. Der separate Live-Funktionstest der Web-App bestätigte den Kalorienrechner und das Speichern im Verlauf. Die Figma-Links wurden bei der Prüfung nicht geändert.
