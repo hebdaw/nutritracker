@@ -84,6 +84,8 @@ Each row records one commit in chronological order. The subject is the Git commi
 
 ## Process documentation and known gaps
 
+The [live verification](live-verification.md) records synthetic save, reload, correction and deletion checks, along with screenshots of the deployed app. The Figma presentation controls required sign-in. The click paths remain unverified.
+
 The course folder contains the project brief, module roadmap, README template, the exercises for weeks 8–11 and 14, and the lecture materials on methodology, UI prototyping, AI assisted prototyping, tools and evaluation. The brief and exercises establish the required deliverables. The lecture slides provide method and implementation guidance, including examples such as sample agent rules and workflows.
 
 During the full course-folder audit, the original sketch and mockup evidence was recovered and linked from README §§3.2–3.3. The local Svelte check and Netlify build both passed. The production homepage returned HTTP 200. This check establishes availability of the homepage. Deployment revision and database workflows still require separate confirmation.

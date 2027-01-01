@@ -14,8 +14,8 @@ Stand dieser Checkliste: 01.01.2027. Sie dokumentiert den Repository-Stand und o
 | Evaluation | `n = 2` (TP 1, TP 2), drei Aufgaben, Setup, Kontrollwerte und etwa 10 Minuten Gesamtdauer pro Testperson dokumentiert | Erfolgsquoten allein/mit Hilfe, nicht gelöste Aufgaben und aufgabenbezogene Dauer sind nicht protokolliert und bleiben offen. Keine Zahlen ergänzen oder schätzen. |
 | GitHub-ZIP | Das veraltete lokale `Nutritracker-Abgabe.zip` wurde aus dem Index entfernt und lokal gelöscht. | Erst nach der Branch-/Tag-Entscheidung über GitHub **Code → Download ZIP** aus dem finalen Quellstand erzeugen bzw. herunterladen und Inhalt kontrollieren. |
 | Testzugänge | Keine Konten oder Login-Funktion; kein Benutzername/Passwort für die App nötig. History ist an ein Browser-Cookie gebunden. | Diesen Hinweis bei der Moodle-Texteingabe übernehmen, sofern ein Zugangs-/Kontenfeld vorhanden ist. Keine Zugangsdaten dort eintragen. |
-| README-Vorlage | Kapitel und Feldschema mit `VORLAGE_README.md` abgeglichen. [Skizzen, Soll-Journey und Mockup-Nachweise](design-evidence.md) sind vorhanden. | Klasse, ursprüngliche HMW-Frage und Recherche aus Woche 8, Figma-Klickpfade sowie aktuelle Screenshots der Erweiterungen bleiben offen. |
-| Technische Prüfung | `npm run check` und `npm run build` erfolgreich. Die veröffentlichte Startseite antwortete mit HTTP 200. | Veröffentlichte Revision und MongoDB-Ablauf auf dem finalen Stand bestätigen. |
+| README-Vorlage | Kapitel und Feldschema mit `VORLAGE_README.md` abgeglichen. [Entwurfsnachweise](design-evidence.md) und [aktuelle App-Screenshots](live-verification.md) sind vorhanden. | Klasse und ursprüngliche HMW-Frage samt Recherche aus Woche 8 ergänzen. Die Prüfung der Figma-Klickpfade benötigt Zugriff auf den Wiedergabemodus. |
+| Technische Prüfung | `npm run check` und `npm run build` erfolgreich. Der [Live-Funktionstest](live-verification.md) belegt den MongoDB-Ablauf über die Oberfläche. | Exakten Deploy-Commit bestätigen. Das Netlify-Badge überlagert den Guide-Button auf einer geprüften Ansicht. |
 
 ## Manuelle Rest-Checks vor Abgabe
 

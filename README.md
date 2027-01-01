@@ -88,7 +88,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Vorgehen bei der Implementierung:** Berechnungen und Validierung liegen in reinen Funktionen. SvelteKit-Form-Actions verarbeiten Eingaben; MongoDB wird ausschliesslich serverseitig verwendet.
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Ein zufälliges HTTP-only Browser-Cookie wird gehasht als Owner-Schlüssel verwendet und begrenzt History-Abfragen auf den Browser; es gibt kein Login. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
-- **Deployment:** Die aktuelle App und der letzte bestätigte Netlify-Quellstand stehen in der [Projektübersicht](#projektübersicht--zugänge). Der letzte bestätigte Deploy ist älter als die Anwendungscode-Änderung `218adc9`; ein neuerer Live-Stand ist nicht belegt.
+- **Deployment:** Die aktuelle App und der letzte bestätigte Netlify-Quellstand stehen in der [Projektübersicht](#projektübersicht--zugänge). Der letzte bestätigte Deploy ist älter als die Anwendungscode-Änderung `218adc9`; ein neuerer Live-Stand ist nicht belegt. Der [Live-Funktionstest](docs/live-verification.md) belegt die Datenbankabläufe und die beim Scrollen sichtbare Navigation auf der veröffentlichten App.
 - **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
 ### 3.5 Validate
@@ -120,49 +120,49 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** BMI-, Kalorien- und Bearbeitungsformulare erlauben kg/cm sowie lb/ft/in; metrische Einheiten sind Standard. So können Personen ihr bevorzugtes Einheitensystem wählen.
 - **Abgrenzung zum Mindestumfang:** Die Kernaufgabe bleibt die Berechnung und Bearbeitung von BMI- und Kalorienwerten. Die zusätzliche Einheitenwahl und Umrechnung geht über diese Rechner-Workflows hinaus.
 - **Umsetzung:** [`MeasurementFields.svelte`](src/lib/components/MeasurementFields.svelte) verwaltet Standard und Umschaltung; [`calculations.js`](src/lib/calculations.js) normalisiert Eingaben in kg/cm. Serverseitige Validierung bleibt aktiv.
-- **Nachweise:** Code: [`MeasurementFields.svelte`](src/lib/components/MeasurementFields.svelte), [`calculations.js`](src/lib/calculations.js), [`calculation-input.js`](src/lib/calculation-input.js). [`bmi.png`](docs/screenshots/bmi.png) zeigt eine frühere metrische Eingabe, aber nicht den Umschalter. **TODO:** aktueller Screenshot mit sichtbarem cm-Standard und Umschalter ergänzen.
+- **Nachweise:** Code: [`MeasurementFields.svelte`](src/lib/components/MeasurementFields.svelte), [`calculations.js`](src/lib/calculations.js), [`calculation-input.js`](src/lib/calculation-input.js). [`bmi.png`](docs/screenshots/bmi.png) zeigt eine frühere metrische Eingabe, aber nicht den Umschalter. Der [Live-BMI-Rechner](docs/screenshots/live-bmi.png) zeigt cm als Standard und das Auswahlfeld für die Einheiten.
 - **Bezug zur Evaluation:** Nein. Die Einheitenwahl bestand schon vor der [Rückmeldung zu ft/in](docs/evaluation-plan.md#issue-map-and-response); Commit `64f448b` hatte cm bereits als Standard. Die Testunterlagen belegen nicht, ob TP 1 während des Tests manuell auf imperial umgeschaltet hatte.
 
 #### 4.1.2 Personalisierbare Makroverteilung
 - **Beschreibung & Nutzen:** Vordefinierte und eigene Makroanteile ermöglichen den Vergleich verschiedener Rechenbeispiele und machen den Kalorienworkflow anpassbar.
 - **Abgrenzung zum Mindestumfang:** Die Erweiterung ergänzt den Tagesenergie-Schätzwert um bearbeitbare Makroverteilungen; sie ist keine Voraussetzung für die reine Kalorienberechnung.
 - **Umsetzung:** [`MacroDistribution.svelte`](src/lib/components/MacroDistribution.svelte) bietet Presets und Custom. Individuelle ganzzahlige Anteile müssen mindestens 5 % betragen und zusammen 100 % ergeben. Grammwerte werden mit 4 kcal/g für Protein und Kohlenhydrate sowie 9 kcal/g für Fett berechnet und mit Einträgen gespeichert. Hinweise und Quellen stehen in [`health-content.md`](docs/health-content.md).
-- **Nachweise:** Code: [`MacroDistribution.svelte`](src/lib/components/MacroDistribution.svelte), [`calculations.js`](src/lib/calculations.js), History-Edit unter [`src/routes/history/[id]/edit/+page.svelte`](src/routes/history/%5Bid%5D/edit/+page.svelte). [`calorie.png`](docs/screenshots/calorie.png) zeigt die frühere Rechneransicht ohne diese Erweiterung. **TODO:** aktueller Screenshot mit Preset und Custom-Anteilen ergänzen.
+- **Nachweise:** Code: [`MacroDistribution.svelte`](src/lib/components/MacroDistribution.svelte), [`calculations.js`](src/lib/calculations.js), History-Edit unter [`src/routes/history/[id]/edit/+page.svelte`](src/routes/history/%5Bid%5D/edit/+page.svelte). [`calorie.png`](docs/screenshots/calorie.png) zeigt die frühere Rechneransicht ohne diese Erweiterung. Die [benutzerdefinierte Makroverteilung](docs/screenshots/live-macros.png) zeigt die Auswahl und Prozentfelder. Der [Kalorien-Screenshot](docs/screenshots/live-calorie.png) zeigt das gespeicherte Ergebnis.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.1.3 FAQ, Health Guide und lokaler Bot
 - **Beschreibung & Nutzen:** `/faq` bietet durchsuchbare Antworten; `/learn` strukturiert allgemeine Gesundheitsinformationen mit Themenmarkern und Callouts. Der lokale FAQ-Matcher hilft bei der Navigation zu passenden Antworten.
 - **Abgrenzung zum Mindestumfang:** Informationsseiten und Bot ergänzen die Kernrechner; sie berechnen oder speichern keine Werte und ersetzen keine individuelle medizinische Beratung.
 - **Umsetzung:** FAQ und Guide liegen in [`src/routes/faq/+page.svelte`](src/routes/faq/+page.svelte) und [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte); der Bot ist [`FAQBot.svelte`](src/lib/components/FAQBot.svelte). Der Bot verwendet feste Antworten und keine KI- oder Drittanbieter-API. Quellen und Grenzen: [`health-content.md`](docs/health-content.md).
-- **Nachweise:** Code und Quellen sind oben verlinkt. **TODO:** aktuelle Screenshots der FAQ-Suche, Guide-Callouts und Bot-Antwort ergänzen.
+- **Nachweise:** Code und Quellen sind oben verlinkt. Die [FAQ-Suche](docs/screenshots/live-faq.png) zeigt den Filter «BMI». Der [Guide](docs/screenshots/live-guide-de.png) zeigt die farbigen Callouts. Die [Bot-Antwort](docs/screenshots/live-guide-helper.png) zeigt eine lokale BMI-Auskunft.
 - **Bezug zur Evaluation:** Ja, teilweise. Die visuelle Struktur des Health Guides war eine priorisierte Rückmeldung (Grad 1); FAQ und Bot wurden nicht als daraus abgeleitet dokumentiert.
 
 #### 4.1.4 Verbesserungen aus der Usability-Evaluation
 - **Beschreibung & Nutzen:** Ein EN/DE-Schalter, reduzierte Bewegung und visuelle Akzente im Health Guide greifen priorisierte Rückmeldungen auf und verbessern Orientierung sowie Lesbarkeit.
 - **Abgrenzung zum Mindestumfang:** Die Änderungen verfeinern die vorhandene Navigation und Informationsdarstellung; die Rechner-Kernfunktionen bleiben davon unabhängig. Sie sind als Iterationen auf Basis der Evaluation dokumentiert.
 - **Umsetzung:** Der Sprachzustand und `prefers-reduced-motion` liegen in [`src/routes/+layout.svelte`](src/routes/+layout.svelte); Übersetzungen liegen in [`src/lib/i18n.js`](src/lib/i18n.js); Callouts und Themenstruktur in [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte).
-- **Nachweise:** Codeverweise stehen oben. **TODO:** aktuelle Screenshots mit Sprachschalter und Guide-Callouts ergänzen. Reduzierte Bewegung ist zusätzlich im CSS-Media-Query in `+layout.svelte` belegt.
+- **Nachweise:** Codeverweise stehen oben. Der [deutsche Guide](docs/screenshots/live-guide-de.png) zeigt die aktive Sprachwahl und die Callouts. Das Media-Query für reduzierte Bewegung ist in `+layout.svelte` belegt.
 - **Bezug zur Evaluation:** Ja. Sprachumschalter und Bewegung: Grad 2; Health-Guide-Struktur: Grad 1. Nicht umgesetzt wurden Basisübungen und Trainingsprogramm-Tab (Backlog, Grad 0).
 
 #### 4.1.5 Interaktive Home-Illustration
 - **Beschreibung & Nutzen:** Eine animierte Waage mit anklickbaren Elementen macht die Home-Seite interaktiv und führt von Elementen zu passenden App-Seiten.
 - **Abgrenzung zum Mindestumfang:** Die Illustration ist eine zusätzliche Präsentations- und Navigationsfunktion; sie ist für BMI-/Kalorienberechnung und History nicht erforderlich.
 - **Umsetzung:** [`HealthBalanceAnimation.svelte`](src/lib/components/HealthBalanceAnimation.svelte) enthält Waage, fallende Lebensmittel, Reaktionssequenzen, Hotspots, Hover-Hervorhebung und `prefers-reduced-motion`; die Home-Seite bindet die Komponente in [`src/routes/+page.svelte`](src/routes/+page.svelte) ein.
-- **Nachweise:** Codeverweise stehen oben. [`home.png`](docs/screenshots/home.png) zeigt eine frühere statische Illustration, nicht die aktuelle Animation oder Reaktionen. **TODO:** aktueller Screenshot der Animation bzw. ihrer interaktiven Zustände ergänzen.
+- **Nachweise:** Codeverweise stehen oben. [`home.png`](docs/screenshots/home.png) zeigt eine frühere statische Illustration, nicht die aktuelle Animation oder Reaktionen. Die [Live-Startseite](docs/screenshots/live-home.png) zeigt einen Frame der Waagenillustration. Animation und Hotspots sind im oben verlinkten Code belegt.
 - **Bezug zur Evaluation:** Teilweise. Die Reduktion von Bewegung berücksichtigt den Eval-Hinweis; die spätere Animation und ihre gestaffelten Reaktionen wurden nachträglich als weitere Nutzerwünsche umgesetzt.
 
 #### 4.1.6 History-Suche und druckbare Ergebnisse
 - **Beschreibung & Nutzen:** Suche, Typ-/Datumsfilter und Sortierung erleichtern das Wiederfinden gespeicherter Berechnungen; BMI- und Kalorienergebnisse lassen sich drucken.
 - **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen.
 - **Umsetzung:** Filterung und Sortierung liegen in [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte); Druckansichten in [`src/routes/bmi/+page.svelte`](src/routes/bmi/+page.svelte) und [`src/routes/calorie/+page.svelte`](src/routes/calorie/+page.svelte).
-- **Nachweise:** Codeverweise stehen oben. **TODO:** aktuelle History mit Such-/Datumsfiltern und eine Druckansicht ergänzen.
+- **Nachweise:** Codeverweise stehen oben. Der [gefilterte Verlauf](docs/screenshots/live-filtered-history.png) zeigt den Suchtreffer für «78» und die Datumsfilter. Die Druckfunktion ist im Code belegt.
 - **Bezug zur Evaluation:** Nein. Die Suchfunktion bestand vor dem Test. Aufgabe 3 betraf das Finden und Korrigieren eines Eintrags.
 
 #### 4.1.7 History als CSV exportieren
 - **Beschreibung & Nutzen:** Gefilterte BMI- und Kalorienberechnungen lassen sich zur Archivierung oder Tabellenanalyse herunterladen.
 - **Abgrenzung zum Mindestumfang:** CSV ist ein zusätzlicher Exportweg neben der Anzeige und Bearbeitung in der App.
 - **Umsetzung:** [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte) erzeugt den Export im Browser; [`src/lib/csv.js`](src/lib/csv.js) escaped Zellen und neutralisiert Tabellenformeln. Es ist kein zusätzlicher Datenbank-Endpunkt erforderlich.
-- **Nachweise:** Codeverweise stehen oben. Vorhandene Screenshots zeigen den Export nicht. **TODO:** aktuelle History-Ansicht mit Export-Schaltfläche und eine kurze Beispiel-CSV ergänzen.
+- **Nachweise:** Codeverweise stehen oben. Vorhandene Screenshots zeigen den Export nicht. Der [Live-Verlauf](docs/screenshots/live-history.png) zeigt die CSV-Schaltfläche für einen synthetischen Datensatz. Die CSV-Erzeugung ist im Code belegt.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.1.8 MongoDB-Eingabevalidierung
@@ -176,7 +176,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Die Kopfzeile bleibt beim Scrollen am oberen Rand sichtbar und hält die Seitenwechsel erreichbar.
 - **Abgrenzung zum Mindestumfang:** Die Erweiterung verbessert die Navigation über längere Seiten; sie ändert keine Rechnerfunktion.
 - **Umsetzung:** Sticky-Positionierung und deckender Hintergrund sind in [`src/routes/+layout.svelte`](src/routes/+layout.svelte) umgesetzt.
-- **Nachweise:** Codeverweis steht oben. **TODO:** aktueller Screenshot einer gescrollten Seite ergänzen.
+- **Nachweise:** Codeverweis steht oben. Der [gescrollte Gesundheitsratgeber](docs/screenshots/live-guide-de.png) zeigt die Kopfzeile am oberen Fensterrand.
 - **Bezug zur Evaluation:** Nein; Änderung nach der dokumentierten Evaluation auf späteren Nutzerwunsch.
 
 ### 4.2 Weitere Erweiterungen
