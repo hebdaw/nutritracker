@@ -18,6 +18,7 @@ Updated: 2026-12-04
 - [CDC: About BMI](https://www.cdc.gov/BMI/about/index.html) — BMI use and interpretation as an adult screening measure.
 - [FDA Food Labeling Guide](https://www.fda.gov/media/81606/download) — general 4/4/9 kcal-per-gram conversion factors used for protein, carbohydrate, and fat.
 - [CDC: Adult physical activity overview](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html) — general activity information.
+- [NHS: Strength exercises](https://www.nhs.uk/live-well/exercise/strength-exercises/) — reference for the chair sit-to-stand and wall press-up examples linked from the Health Guide.
 - [Paleo ratio study (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8002510/) — notes that Paleo does not specify a standard macronutrient proportion.
 
 ## Guide bot

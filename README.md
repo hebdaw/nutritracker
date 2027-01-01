@@ -209,17 +209,23 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Nachweise:** [`docs/project-history.md`](docs/project-history.md) und `git log --reverse`; ein Screenshot wäre eine doppelte Darstellung der versionierten Chronologie und ist hier nicht sinnvoll.
 - **Bezug zur Evaluation:** Nein.
 
+#### 4.2.2 Anforderungs- und Nachweismatrix
+- **Beschreibung & Nutzen:** Die Matrix verbindet Nutzungsanforderungen mit Akzeptanzkriterien, Codestellen und konkreten Beobachtungen. Prüfende können erkennen, welcher Ablauf geprüft wurde und welche Sichtprüfungen noch offen sind.
+- **Abgrenzung zum Mindestumfang:** Die Matrix ergänzt die phasenbasierte Dokumentation um eine überprüfbare Zuordnung von Anforderungen, Umsetzung und Evidenz.
+- **Umsetzung:** Die [User Stories](docs/user-stories.md) formulieren prüfbare Kriterien. Die [Nachweismatrix](docs/live-verification.md#anforderungen-und-nachweise) verweist für dieselben Anforderungen auf Routen, Code und Prüfresultate. Sie unterscheidet Browserbeobachtungen, lokale technische Prüfungen und spätere Prüfungen der Live-Version.
+- **Nachweise:** Der BMI-Ablauf ist über US-01, den [BMI-Servercode](src/routes/bmi/+page.server.js), die [gespeicherte Korrektur im Verlauf](docs/screenshots/live-history.png) und das [Live-Prüfprotokoll](docs/live-verification.md) nachvollziehbar. Die versionierte Matrix ist der direkte Nachweis dieses Dokumentationsartefakts.
+- **Bezug zur Evaluation:** Die drei Peer-Testaufgaben sind in der [Evaluation](docs/evaluation-plan.md) dokumentiert. Technische Ergebnisse stehen separat. Die fehlenden Aufgabenresultate der Testpersonen bleiben als nicht protokolliert erfasst.
+
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** [GitHub-Repository](https://github.com/hebdaw/nutritracker); Projektregeln in `AGENTS.md`, Projektdokumentation in `README.md`.
 - **Issue-Management:** User Stories und Status sind in [`docs/backlog.md`](docs/backlog.md) nachvollziehbar. GitHub-Vorlagen für reproduzierbare Fehlerberichte und testbare Feature-Anfragen liegen unter [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/). Die Vorlagen richten den Issue-Prozess ein; sie sind kein Nachweis für bereits erstellte Issues.
 - **Commit-Praxis:** Änderungen sollen in kleinen Schritten mit beschreibenden Commit-Messages festgehalten werden. Geheimnisse und `.env`-Dateien dürfen nicht eingecheckt werden. Die chronologische Übersicht der erreichbaren Commits und belegbaren Projektmeilensteine steht in [`docs/project-history.md`](docs/project-history.md); nicht belegte Prozessdetails werden dort ausdrücklich als Lücken ausgewiesen.
 
-### Netlify Staging-Workflow
+### Veröffentlichungsablauf
 
-- Änderungen für laufende Arbeit auf `staging` pushen. Netlify aktualisiert den Branch-Deploy unter [staging--nutritracker-sfv7.netlify.app](https://staging--nutritracker-sfv7.netlify.app/); Branch-Deploys verbrauchen keine Produktions-Deploy-Credits. Server-Compute und Web-Traffic können weiterhin separat gemessen werden.
-- `main` bleibt der Produktionsbranch. Nur einen geprüften Stand per Pull Request nach `main` mergen; ein Push dorthin kann einen kostenpflichtigen Produktions-Deploy auslösen.
-- Bei reinen Nicht-Code-Änderungen direkt auf `main` `[skip ci]` in die Commit-Message setzen, damit dieser Push keinen Netlify-Deploy startet. Der nächste unmarkierte Push auf `main` löst wieder einen Deploy aus und nimmt auch übersprungene Commits mit.
+- Die Produktions-App für die Abgabe steht in der Projektübersicht. Die im Peer-Test genutzte Deployment-URL ist dort separat aufgeführt.
+- Die App-Version und den Dokumentationsstand über den [Abgabe-Check](docs/submission-checklist.md) nachvollziehen. Dokumentations-Commits verwenden `[skip ci]`.
 - Für diesen SvelteKit-Adapter steht der Build-Befehl in `netlify.toml`; der Adapter verwaltet das Ausgabe-Verzeichnis und die Functions.
 
 ## 6. KI-Deklaration
@@ -230,7 +236,7 @@ KI wurde zur Implementierung und Dokumentation dieses Projekts eingesetzt.
 
 - **Eingesetzte Tools:** OpenAI Codex für die Coding-Arbeit (Modellvariante nicht verlässlich ausgewiesen). Claude Agent für die Netlify-Fehlersuche (in den SW11-Notizen als Opus 5.5 bezeichnet). Details stehen im [KI-Protokoll](docs/ki-einsatz.md).
 - **Zweck & Umfang:** Unterstützung bei Routen, Berechnungslogik, Form-Actions, FAQ-/Guide-Texten, festen Bot-Antworten, Dokumentation und Fehlerbehebung. Gesundheitsinhalte wurden mit den in [`docs/health-content.md`](docs/health-content.md) verlinkten Quellen abgeglichen. Der Bot ist regelbasiert und verwendet keinen KI-Dienst. Laufende Notizen: [`docs/ki-einsatz.md`](docs/ki-einsatz.md).
-- **Eigene Leistung (Abgrenzung):** Der Coding-Agent hat Änderungen vorgeschlagen und umgesetzt. Die verantwortliche Person prüft fachliche Passung und Ergebnisse und trägt die Verantwortung für Nutzertests und Abgabe.
+- **Eigene Leistung (Abgrenzung):** Hebron Dawit entschied sich in der Skizzierphase für NutriTracker, führte die Peer-Evaluation durch und hielt die qualitativen Rückmeldungen fest. Der [Entwurfsnachweis](docs/design-evidence.md) belegt den Themenwechsel. Die [Evaluationsnotizen](docs/evaluation-plan.md) dokumentieren die Durchführung und Auswertung. Codex unterstützte die Umsetzung und Dokumentation. Claude unterstützte die Netlify-Fehlersuche.
 
 ### 6.2 Vorgehen mit KI
 
@@ -245,7 +251,7 @@ Die gemeinsame Berechnungslogik vermeidet Abweichungen zwischen der Anzeige und 
 
 ## 7. Anhang [Optional]
 
-- **Quellen:** Aufgaben- und Projektunterlagen des Moduls Prototyping, Vorlesung 12 «Weitere Tools und Methoden», SvelteKit- und MongoDB-Dokumentation sowie das eigene Figma-Referenz-Mockup.
+- **Quellen:** Kursunterlagen und angelieferte Entwurfsartefakte sind im [Entwurfsnachweis](docs/design-evidence.md#zuordnung-der-bereitgestellten-unterlagen) zugeordnet. Die verwendeten Gesundheitsquellen stehen im [Quellenverzeichnis](docs/health-content.md#references-used). Das [Svelte-Favicon](src/lib/assets/favicon.svg) stammt aus dem Projektgerüst. Die Projektübersicht verlinkt das eigene Figma-Referenz-Mockup.
 - **Testskript & Materialien:** `npm run check`; Peer-Evaluationsnotizen, Ergebnisse und zusätzliche, noch nicht durchgeführte Szenarien stehen in [`docs/evaluation-plan.md`](docs/evaluation-plan.md). Fehlende Erfolgsquoten, Hilfebedarf und Zeiten sind dort ausdrücklich als nicht protokolliert markiert.
 - **Rohdaten/Auswertung:** Qualitative, anonymisierte Peer-Notizen und Issue Map sind in [`docs/evaluation-plan.md`](docs/evaluation-plan.md) dokumentiert. Roh-Feedback-Grids sowie individuelle Aufgabenabschlüsse und Zeiten wurden nicht übermittelt.
 - **Abgabe-Checkliste:** Repository-ZIP, Video, Zugangsdaten und Dozierendenzugriff werden in [`docs/submission-checklist.md`](docs/submission-checklist.md) mit Status und Nachweisen geführt.
