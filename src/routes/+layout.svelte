@@ -69,7 +69,7 @@
 	}
 	:global(a) { color: inherit; }
 	.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
-	.topbar { width: min(1120px, calc(100% - 48px)); margin: 0 auto; min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #e1e9df; position: relative; }
+	.topbar { position: sticky; top: 0; z-index: 20; width: 100%; min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid #e1e9df; background: #f5f7f2; }
 	.topbar nav { position: absolute; left: 50%; transform: translateX(-50%); }
 	.brand-cluster { display: inline-flex; align-items: center; gap: 13px; }
 	.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; font-size: 19px; letter-spacing: -.04em; }
@@ -84,5 +84,5 @@
 	main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; flex: 1; padding: 60px 0 72px; }
 	footer { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 20px 0 28px; border-top: 1px solid #e1e9df; color: #819086; font-size: 12px; }
 	footer span { margin: 0 6px; }
-	@media (max-width: 900px) { .topbar { align-items: flex-start; flex-direction: column; padding: 19px 0 14px; gap: 13px; } .topbar nav { position: static; transform: none; align-self: center; } nav { max-width: 100%; overflow-x: auto; } nav a { white-space: nowrap; padding: 9px 10px; } main { padding: 38px 0 50px; } }
+	@media (max-width: 900px) { .topbar { align-items: flex-start; flex-direction: column; padding: 19px 24px 14px; gap: 13px; } .topbar nav { position: static; transform: none; align-self: center; } nav { max-width: 100%; overflow-x: auto; } nav a { white-space: nowrap; padding: 9px 10px; } main { padding: 38px 0 50px; } }
 </style>
