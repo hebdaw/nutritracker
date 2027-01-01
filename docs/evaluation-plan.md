@@ -1,6 +1,6 @@
 # Evaluation plan
 
-**Status:** The tested prototype commit is `64f448b98a031a2605ba898ffd12933059e66a1a`, identified by the user. Commit `f59275b` is a later documentation-only commit on `staging`, not the tested prototype. The user later confirmed the test URL as `https://nutritracker-sfv7.netlify.app/` for the tested commit and reported the session on 16 December 2026 at around 15:30. The supplied PDF's URL/date fields are blank. The overall session lasted about 10 minutes per test person. Per-task completion rates, help needed, and task durations remain unrecorded. Do not infer those missing measures.
+**Status:** Qualitative evaluation of prototype commit `64f448b98a031a2605ba898ffd12933059e66a1a`. The student later confirmed the [test URL](https://nutritracker-sfv7.netlify.app/), the session date of 16 December 2026 around 15:30, and about 10 minutes per participant. Commit `f59275b` records later documentation. Individual task outcomes, assistance and duration were not recorded.
 
 ## Week 14 peer evaluation (supplied notes)
 
@@ -9,6 +9,16 @@
 - **Scenario:** “Ein Trainingstag mit Luca.” Luca is 25, male, 180 cm, 80 kg, and trains four days per week. The supplied control values were BMI 24.7, estimated energy 2,798 kcal/day, and corrected BMI 24.1 at 78 kg.
 - **Test goals and tasks:** (1) Calculate Luca’s BMI and explain the displayed category. (2) Choose a suitable activity level and read the estimated daily calories for his four-training-day routine. (3) Find the saved BMI entry in History, correct the weight from 80 kg to 78 kg in place, and check the corrected value.
 - **Recorded performance measures:** The overall session duration was about 10 minutes per test person. The notes contain no per-task completion outcome, assistance level, error count or task duration. These remain unknown.
+
+### Evidence used
+
+| Source | What it establishes |
+|---|---|
+| NutriTracker_Testplan.pdf | Planned moderation, setup, and the three Luca task prompts. |
+| NutriTracker Usability-Test Unterlagen (1).pdf | Scenario, control values, anonymized feedback grid, issue map and priorities. |
+| Feedback_Usability Testing.docx | Additional notes corroborate the animation concern, the request for a language switch at the upper left, and the training-program suggestion. |
+| Student confirmation | Two participants, the tested commit and URL, and the date, approximate start time, and overall session duration per person. |
+| [Technical verification](live-verification.md) | Separate synthetic checks of the application. These establish behavior of the app, without adding participant results. |
 
 ### Feedback grid
 
@@ -21,26 +31,26 @@
 
 ### Issue map and response
 
-| Area | Participant(s) | Severity | Response / status |
+| Area and observed feedback | Participant(s) | Severity | Response and evidence |
 |---|---|---:|---|
-| Height units | TP 1 | 3 | Commit `64f448b` already defaults to metric (kg, cm), verified in its source. The PDF does not confirm whether TP 1 manually switched to imperial units during testing. Keep imperial as an optional choice. |
-| Moving illustration | TP 1, TP 2 | 2 | The current home illustration is animated following a later user request. All motion is disabled for `prefers-reduced-motion`; the original preference to reduce distracting movement remains recorded. |
-| Language switch | TP 1, TP 2 | 2 | Added a persistent EN/DE switch at the left of the header. History (including edit), FAQ, guide content, navigation and calculator controls now use the selected language. |
-| Health Guide styling | TP 1 | 1 | Added varied accent colours to topic markers and callouts. |
-| Basic exercises | TP 1 | 0 | Optional idea at the time of testing. A later guide section links to basic exercises. |
-| Workout-program tab | TP 2 | 0 | Optional idea at the time of testing. A weekly planner was added later. |
+| Expected centimetres for height | TP 1 | 3 | Keep cm as the default and ft/in optional. The [tested revision](https://github.com/hebdaw/nutritracker/blob/64f448b98a031a2605ba898ffd12933059e66a1a/src/lib/components/MeasurementFields.svelte) already defaulted to metric. The notes do not say whether TP 1 switched units. |
+| Found the illustration distracting | TP 1, TP 2 | 2 | The later interactive illustration remains animated in normal mode. Its [reduced-motion rule](../src/lib/components/HealthBalanceAnimation.svelte) turns off scene animations and hotspot transitions. The [technical CSS check](live-verification.md#anforderungen-und-nachweise) verified the rules. |
+| Asked for a language switch at the upper left | TP 1, TP 2 | 2 | Added a persistent EN/DE control to the [shared header](../src/routes/+layout.svelte). The [German guide screenshot](screenshots/live-guide-de.png) shows the control and translated content. |
+| Found the Health Guide too plain | TP 1 | 1 | Added accent colours, topic markers and callouts. These are visible in the [guide screenshot](screenshots/live-guide-de.png). |
+| Suggested basic exercises | TP 1 | 0 | A later [guide section](../src/routes/learn/+page.svelte) links to exercise examples. |
+| Suggested a training-program tab | TP 2 | 0 | Added a [browser-local weekly planner](../src/routes/training/+page.svelte) in a later iteration. The [technical live check](live-verification.md#nachprüfung-der-späteren-erweiterungen) confirmed the route. |
 
 **NN/Group severity scale (0–4):** 0 = no problem / feature request; 1 = cosmetic; 2 = small issue / low priority; 3 = major issue / high priority; 4 = usability catastrophe / fix immediately.
 
-The supplied notes support qualitative observations only. They do not support a claim that all participants completed every task independently or within a particular time.
+The recurring findings were animation and language access, each raised by both participants. Height units and guide styling were each raised by TP 1. These counts refer to remarks in the supplied notes. They are distinct from the task outcomes below.
 
 ## Week 14 task outcomes from supplied notes
 
-| Task | Success rate alone (%) | Success rate with help (%) | Not completed (%) | Duration |
-|---|---|---|---|---|
-| Calculate BMI and explain its category | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] |
-| Choose activity level and read estimated calories for four training days | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] |
-| Find the saved BMI record and correct it from 80 kg to 78 kg | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] | [TODO: not recorded] |
+| Task | Control result | Completed alone | Completed with help | Not completed | Duration |
+|---|---|---|---|---|---|
+| Calculate BMI and explain its category | BMI 24.7 and an explanation of the displayed category | Not recorded | Not recorded | Not recorded | Not recorded |
+| Choose activity level and read estimated calories for four training days | Moderate, 2,798 kcal/day | Not recorded | Not recorded | Not recorded | Not recorded |
+| Find and correct the saved BMI record from 80 kg to 78 kg | BMI 24.1 on the original entry | Not recorded | Not recorded | Not recorded | Not recorded |
 
 The notes state only that the basic workflows were generally usable. They include no per-task outcomes or task times, so completion percentages cannot be calculated. The qualitative Feedback Grid and Issue Map above are the available evidence from the supplied PDF. Separately, local technical checks confirmed the control calculations (BMI 24.7, 2,798 kcal/day, corrected BMI 24.1) and same-record editing; these are implementation checks, not participant results.
 
