@@ -1,14 +1,14 @@
 # Evaluation plan
 
-**Status:** The tested prototype commit is `64f448b98a031a2605ba898ffd12933059e66a1a`, identified by the user. Commit `f59275b` is a later documentation-only commit on `staging`, not the tested prototype. The user later reported that testing took place on 16 December at 15:00; the year was not supplied, and the date/time are not present in the supplied PDF. The test URL, task completion rates, help needed, and times remain unrecorded. Do not infer those missing details.
+**Status:** The tested prototype commit is `64f448b98a031a2605ba898ffd12933059e66a1a`, identified by the user. Commit `f59275b` is a later documentation-only commit on `staging`, not the tested prototype. The user later confirmed the test URL as `https://nutritracker-sfv7.netlify.app/` for the tested commit and reported the session on 16 December 2026 at 15:00. The supplied PDF's URL/date fields are blank. The overall session lasted about 10 minutes per test person. Per-task completion rates, help needed, and task durations remain unrecorded. Do not infer those missing measures.
 
 ## Week 14 peer evaluation (supplied notes)
 
 - **Participants:** n = 2 (TP 1 and TP 2); no profile details were supplied.
-- **Setup:** Moderated on-site in the PT-Kleinklasse, think-aloud, about 10 minutes per person. The database connection was to be checked before the test. The prototype was opened on a MacBook at its start page in a fresh browser profile because History is browser-bound. The written task sheet was on a smartphone. Tested prototype commit: `64f448b`. The user later reported the session date/time as 16 December at 15:00 (year not supplied); the PDF's URL and date fields are blank.
+- **Setup:** Moderated on-site in the PT-Kleinklasse, think-aloud, about 10 minutes per test person (overall session duration, as later confirmed by the user). The database connection was to be checked before the test. The prototype was opened on a MacBook at its start page in a fresh browser profile because History is browser-bound. The written task sheet was on a smartphone. Tested prototype commit: `64f448b`; user-confirmed test URL: `https://nutritracker-sfv7.netlify.app/`. The user later reported the session date/time as 16 December 2026 at 15:00; the PDF's URL/date fields are blank.
 - **Scenario:** “Ein Trainingstag mit Luca.” Luca is 25, male, 180 cm, 80 kg, and trains four days per week. The supplied control values were BMI 24.7, estimated energy 2,798 kcal/day, and corrected BMI 24.1 at 78 kg.
 - **Test goals and tasks:** (1) Calculate Luca’s BMI and explain the displayed category. (2) Choose a suitable activity level and read the estimated daily calories for his four-training-day routine. (3) Find the saved BMI entry in History, correct the weight from 80 kg to 78 kg in place, and check the corrected value.
-- **Recorded performance measures:** The notes contain no per-task completion outcome, assistance level, error count or duration. These remain unknown.
+- **Recorded performance measures:** The overall session duration was about 10 minutes per test person. The notes contain no per-task completion outcome, assistance level, error count or task duration. These remain unknown.
 
 ### Feedback grid
 
@@ -46,7 +46,7 @@ The notes state only that the basic workflows were generally usable. They includ
 
 ### Summary and prioritized improvements
 
-Both participants described the core workflows as generally usable, while both found the animation distracting and wanted a language switch in the header. TP 1 questioned the imperial height units and found the Health Guide too plain; commit `64f448b` already defaulted to metric, but the PDF does not say whether TP 1 manually changed the unit selector. No per-task completion rates or durations were recorded.
+Both participants described the core workflows as generally usable, while both found the animation distracting and wanted a language switch in the header. TP 1 questioned the imperial height units and found the Health Guide too plain; commit `64f448b` already defaulted to metric, but the PDF does not say whether TP 1 manually changed the unit selector. Overall sessions lasted about 10 minutes per person; no per-task completion rates or task durations were recorded.
 
 Priorities from the Issue Map: (1) use centimetres by default and keep ft/in optional (grade 3); (2) reduce motion and respect `prefers-reduced-motion` (grade 2); (3) add a prominent DE/EN switch at the upper left (grade 2); (4) add colour and visual structure to the Health Guide (grade 1). Implemented changes and current status are documented in [README Kapitel 4](../README.md#4-erweiterungen-optional); basic exercises and a workout-program tab remain backlog (grade 0).
 
