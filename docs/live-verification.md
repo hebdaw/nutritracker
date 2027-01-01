@@ -46,6 +46,8 @@ Der lokale Svelte-Check und der Netlify-Build liefen erfolgreich. Diese technisc
 
 ## Nachprüfung der späteren Erweiterungen
 
+Die Version aus `8655f03b32837fdf2f4c9658ba1b1a74bd2e4db8` wurde im [Netlify-Deploy `6b37f24f00c1fe44f9abcbc3`](https://app.netlify.com/projects/nutritracker-pxd2/deploys/6b37f24f00c1fe44f9abcbc3) veröffentlicht. Die anschliessende Live-Prüfung per HTTP bestätigte die Trainingsseite, Vorschauen ohne Speicherung, BMI-Speicherung und Korrektur mit Label, Zugriffstrennung zwischen zwei Sitzungen und die Bestätigung beim Leeren des Verlaufs. Der synthetische Testeintrag wurde entfernt. Danach war der Testverlauf leer.
+
 | Erweiterung oder Fehlerfall | Technischer Nachweis |
 |---|---|
 | Vorschau und Validierung | Lokale HTTP-Formularprüfung mit absichtlich unerreichbarer Datenbank. BMI 24,7 mit metrischer und imperialer Eingabe, 2'798 kcal bei moderater Aktivität. Ungültige Grösse und Makrosumme wurden abgewiesen. |
