@@ -84,6 +84,8 @@ Each row records one commit in chronological order. The subject is the Git commi
 
 ## Process documentation and known gaps
 
+The submission check confirmed Netlify production deploy `6b378cff63a5044e543a6451` at application commit `218adc9`. GitHub's ZIP for documentation commit `3ce8f68` extracted successfully and all 70 files matched the Git tree. The Svelte check and Netlify build passed.
+
 The [live verification](live-verification.md) records synthetic save, reload, correction and deletion checks, along with screenshots of the deployed app. The Figma presentation controls required sign-in. The click paths remain unverified.
 
 The course folder contains the project brief, module roadmap, README template, the exercises for weeks 8–11 and 14, and the lecture materials on methodology, UI prototyping, AI assisted prototyping, tools and evaluation. The brief and exercises establish the required deliverables. The lecture slides provide method and implementation guidance, including examples such as sample agent rules and workflows.

@@ -12,7 +12,7 @@ Geprüft am 1. Januar 2027 auf der [veröffentlichten App](https://nutritracker-
 | Sprache und Kopfzeile | Der Gesundheitsratgeber zeigte deutsche Texte. Nach 720 px Scrollen lag die Oberkante der Kopfzeile weiterhin bei 0 px. | [Gesundheitsratgeber](screenshots/live-guide-de.png) |
 | Guide und FAQ | Die FAQ-Suche nach «BMI» filterte die Fragen. Der Guide lieferte auf «What is BMI?» eine lokale Antwort. Das Netlify-Badge überlagerte auf einer geprüften Ansicht den Guide-Button und fing den Mausklick ab. Mit der Tastatur war der Guide aufrufbar. | [FAQ](screenshots/live-faq.png), [Guide-Antwort](screenshots/live-guide-helper.png) |
 
-Der Test prüfte die Persistenz über die Oberfläche. Der exakte Git-Commit des Live-Deploys wurde dabei nicht ermittelt. Die sichtbare CSV-Schaltfläche ist im Verlaufsscreenshot belegt. Export und Druck waren nicht Teil dieses Durchlaufs.
+Der Test prüfte die Persistenz über die Oberfläche. Der spätere Abgleich mit Netlify bestätigte den veröffentlichten Commit `218adc9ff0e999b97050d15ee2fc9c786a84bd0a` und Deploy `6b378cff63a5044e543a6451`. Die sichtbare CSV-Schaltfläche ist im Verlaufsscreenshot belegt. Export und Druck waren nicht Teil dieses Durchlaufs.
 
 ## Figma-Prototyp
 

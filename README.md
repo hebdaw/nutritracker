@@ -7,7 +7,7 @@
 | Projekttitel | Nutritracker |
 | Verfasser/in | Hebron Dawit; Klasse nicht dokumentiert |
 | GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; öffentlich, zuletzt am 1. Januar 2027 bestätigt) |
-| Aktuelle App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) (zuletzt bestätigter Production-Deploy `6b378c0802ce0ad64f4298bf`, Quellstand `edab5f222c76963b7b4f460f7eb5bcb824dbcd76`; Deploy nach `218adc9` noch nicht bestätigt) |
+| Aktuelle App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) · Production-Deploy `6b378cff63a5044e543a6451` von `main`, Commit `218adc9ff0e999b97050d15ee2fc9c786a84bd0a` |
 | Getestete Version | [Peer-Test-App](https://nutritracker-sfv7.netlify.app/), getesteter Prototyp-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` |
 | Testzugänge | Nicht erforderlich: keine App-Konten oder Testpasswörter; die History ist browsergebunden. |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
@@ -88,7 +88,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Vorgehen bei der Implementierung:** Berechnungen und Validierung liegen in reinen Funktionen. SvelteKit-Form-Actions verarbeiten Eingaben; MongoDB wird ausschliesslich serverseitig verwendet.
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Ein zufälliges HTTP-only Browser-Cookie wird gehasht als Owner-Schlüssel verwendet und begrenzt History-Abfragen auf den Browser; es gibt kein Login. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
-- **Deployment:** Die aktuelle App und der letzte bestätigte Netlify-Quellstand stehen in der [Projektübersicht](#projektübersicht--zugänge). Der letzte bestätigte Deploy ist älter als die Anwendungscode-Änderung `218adc9`; ein neuerer Live-Stand ist nicht belegt. Der [Live-Funktionstest](docs/live-verification.md) belegt die Datenbankabläufe und die beim Scrollen sichtbare Navigation auf der veröffentlichten App.
+- **Deployment:** Netlify bestätigt `218adc9` als veröffentlichten Code-Stand. Die nachfolgenden Änderungen betreffen Dokumentation und Screenshots. Der [Live-Funktionstest](docs/live-verification.md) belegt den Datenbankablauf und die beim Scrollen sichtbare Navigation.
 - **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
 ### 3.5 Validate
