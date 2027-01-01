@@ -53,7 +53,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ### 3.1 Understand & Define
 
-- **Zielgruppenverständnis:** Die Skizzieraufgabe beschreibt einen fitnessorientierten Pendler, der Kalorien und Makros schnell erfassen möchte, und eine gesundheitsbewusste Einsteigerin, die verständliche Kennzahlen braucht. Beide sind Proto-Personas aus der Entwurfsphase. Die ursprüngliche Recherche aus Woche 8 fehlt als Nachweis.
+- **Zielgruppenverständnis:** Die Skizzieraufgabe beschreibt einen fitnessorientierten Pendler, der Kalorien und Makros schnell erfassen möchte, und eine gesundheitsbewusste Einsteigerin, die verständliche Kennzahlen braucht. Beide sind Proto-Personas aus der Entwurfsphase. Die [nachträgliche Recherche](docs/design-evidence.md#woche-8--ideenfindung) ordnet diese Annahmen für NutriTracker ein und vergleicht zwei bestehende Rechner. Die ursprüngliche Wochenabgabe behandelte die Bahn-Idee.
 - **Wesentliche Erkenntnisse:** Die Rechner sollen Nutzende klar durch die Eingaben führen, feste Optionen anbieten und nach dem Absenden verständliches Feedback zeigen.
 
 ### 3.2 Sketch
@@ -184,7 +184,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 #### 4.2.1 Strukturierte Commit-Historie
 - **Beschreibung & Nutzen:** Die chronologische Git-Übersicht erleichtert das Nachvollziehen von Meilensteinen und Änderungen über den Projektverlauf.
 - **Abgrenzung zum Mindestumfang:** Die strukturierte Dokumentation der Projektorganisation geht über die laufende Versionsverwaltung hinaus.
-- **Umsetzung:** [`docs/project-history.md`](docs/project-history.md) listet die erreichbaren Commits bis `64e5d4d` chronologisch und ordnet belegbare Meilensteine den Kursphasen zu. Nicht aus Git ableitbare Details und fehlende Evaluationsergebnisse sind ausdrücklich als Lücken markiert; spätere Commits bleiben über Git nachvollziehbar und werden beim nächsten Log-Update ergänzt.
+- **Umsetzung:** [`docs/project-history.md`](docs/project-history.md) listet die erreichbaren Commits bis `bb1a129` chronologisch und ordnet belegbare Meilensteine den Kursphasen zu. Die Chronologie markiert Lücken in der Prozess- und Evaluationsdokumentation. Spätere Commits sind im Git-Verlauf sichtbar.
 - **Nachweise:** [`docs/project-history.md`](docs/project-history.md) und `git log --reverse`; ein Screenshot wäre eine doppelte Darstellung der versionierten Chronologie und ist hier nicht sinnvoll.
 - **Bezug zur Evaluation:** Nein.
 
@@ -207,13 +207,13 @@ KI wurde zur Implementierung und Dokumentation dieses Projekts eingesetzt.
 
 ### 6.1 KI-Tools
 
-- **Eingesetzte Tools:** OpenAI Codex (Coding-Agent; die Modellvariante wird in der Laufzeitumgebung nicht verlässlich ausgewiesen).
+- **Eingesetzte Tools:** OpenAI Codex für die Coding-Arbeit (Modellvariante nicht verlässlich ausgewiesen). Claude Agent für die Netlify-Fehlersuche (in den SW11-Notizen als Opus 5.5 bezeichnet). Details stehen im [KI-Protokoll](docs/ki-einsatz.md).
 - **Zweck & Umfang:** Unterstützung bei Routen, Berechnungslogik, Form-Actions, FAQ-/Guide-Texten, festen Bot-Antworten, Dokumentation und Fehlerbehebung. Gesundheitsinhalte wurden mit den in [`docs/health-content.md`](docs/health-content.md) verlinkten Quellen abgeglichen. Der Bot ist regelbasiert und verwendet keinen KI-Dienst. Laufende Notizen: [`docs/ki-einsatz.md`](docs/ki-einsatz.md).
 - **Eigene Leistung (Abgrenzung):** Der Coding-Agent hat Änderungen vorgeschlagen und umgesetzt. Die verantwortliche Person prüft fachliche Passung und Ergebnisse und trägt die Verantwortung für Nutzertests und Abgabe.
 
 ### 6.2 Vorgehen mit KI
 
-- **Arbeitsablauf & Aufgabenverteilung:** Projektstand prüfen, Funktionen in kleinen Schritten umsetzen, anschliessend Check und Build ausführen. Es wurden keine weiteren Agenten eingesetzt.
+- **Arbeitsablauf & Aufgabenverteilung:** Mit Codex den Projektstand prüfen, Funktionen in kleinen Schritten umsetzen und anschliessend Check und Build ausführen. Hebron Dawit nutzte Claude separat zur Diagnose blockierter Netlify-Deploys.
 - **Prompt-Vorgehen & Kontext:** Projektvorgaben und Konventionen aus `AGENTS.md`, README und bereitgestellten Aufgabenunterlagen wurden als Kontext verwendet.
 - **Konfiguration & Werkzeuge:** `AGENTS.md` im Projekt-Root und Protokoll in `docs/ki-einsatz.md`.
 - **Prüfung & Überarbeitung:** Buildfehler aufgrund des projektspezifischen `#lib`-Aliases wurden behoben. Der technische Hand-in-Audit prüfte Check, Build und sechs lokale Routen. Die übermittelten Peer-Notizen enthalten qualitative Rückmeldungen zu BMI, Kalorienschätzung und Bearbeiten, aber keine Aufgabenzeiten oder Erfolgsquoten. Der Nutzer hat die Test-URL als `https://nutritracker-sfv7.netlify.app/` beim getesteten Commit `64f448b` sowie den Termin 16. Dezember 2026, gegen 15:30 Uhr nachträglich mitgeteilt. Bot, personalisierte Makros und Browser-Isolation benötigen weiterhin eine eigene Evaluation.

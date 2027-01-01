@@ -1,6 +1,6 @@
 # Project history and progress record
 
-This record reconstructs the project's committed history from the first reachable Git commit through `64e5d4d`, the last commit before the full course-folder audit. It is based on `git log --reverse --date=short --format="%h | %ad | %s"`; commit subjects are reproduced as recorded. The date is the Git author date. Links use short commit IDs and can be opened in the repository's commit history. Later commits remain visible in Git and should be added at the next history update.
+This record lists the project's committed history from the first reachable Git commit through `bb1a129`, the last commit before this documentation review. The dates and subjects come from the Git author dates and commit messages. Git retains later commits.
 
 This is a retrospective record, not a contemporaneous diary. Git establishes that a change was committed, but does not establish every design discussion, attempt, test run, or reason behind it. Those details are included only where existing project documentation or user-provided evaluation information supports them. Missing task-level usability measurements remain missing; they are not inferred from the commit history.
 
@@ -71,18 +71,26 @@ Each row records one commit in chronological order. The subject is the Git commi
 | 2027-01-01 | [`5d454de`](https://github.com/hebdaw/nutritracker/commit/5d454de) | docs: align history with course brief [skip ci] |
 | 2027-01-01 | [`868da25`](https://github.com/hebdaw/nutritracker/commit/868da25) | docs: align README with ZHAW template [skip ci] |
 | 2027-01-01 | [`64e5d4d`](https://github.com/hebdaw/nutritracker/commit/64e5d4d) | docs: map course exercises to project evidence [skip ci] |
+| 2027-01-01 | [`10bb107`](https://github.com/hebdaw/nutritracker/commit/10bb107) | docs: restore course evidence and audit requirements [skip ci] |
+| 2027-01-01 | [`56dd772`](https://github.com/hebdaw/nutritracker/commit/56dd772) | docs: verify live workflows and add screenshots [skip ci] |
+| 2027-01-01 | [`3ce8f68`](https://github.com/hebdaw/nutritracker/commit/3ce8f68) | docs: correct usability test start time [skip ci] |
+| 2027-01-01 | [`5726c5e`](https://github.com/hebdaw/nutritracker/commit/5726c5e) | docs: confirm production revision and GitHub archive [skip ci] |
+| 2027-01-01 | [`c341093`](https://github.com/hebdaw/nutritracker/commit/c341093) | docs: add class and clarify project research evidence [skip ci] |
+| 2027-01-01 | [`bb1a129`](https://github.com/hebdaw/nutritracker/commit/bb1a129) | docs: record Figma calculator navigation issue [skip ci] |
 
 ## Exercise requirements and project evidence
 
 | Course material | Expected work and available evidence |
 |---|---|
-| Woche 8, p. 10 | Problem spaces, needs, context, challenges, a How Might We question and research findings. The original exercise addressed an earlier project idea. The [design record](design-evidence.md) provides a retrospective How Might We question for the final NutriTracker concept. A research record for the final concept is still missing. |
+| Woche 8, p. 10 | The original exercise addressed the rail-transfer idea. The [design record](design-evidence.md#woche-8--ideenfindung) adds a retrospective How Might We question, a description of the problem and audience, and a comparison of two public calculators for NutriTracker. |
 | Woche 9, p. 18 | Two proto-personas, Crazy 8s, peer feedback, choice rationale, refined sketch and target journey are documented from the recovered project submission. See [design evidence](design-evidence.md). |
 | Woche 10, p. 1 | README §3.3 links Figma and annotated mockup images. In the [playback check](live-verification.md#figma-prototyp), the BMI path reached its result and returned Home. Both tested calorie links opened the BMI form. |
 | Übung 11, pp. 1–2 | The core workflow connects entry, MongoDB storage and overview. The exercise recommends incremental commits and ongoing README updates. This retrospective log was added later. |
 | Usability Evaluation, p. 20 | A commit identifies the tested version. On 16 December 2026, two peers evaluated `64f448b`. [Notes](evaluation-plan.md) document feedback and limitations. |
 
 ## Process documentation and known gaps
+
+The recovered project files establish the sequence from the Week 8 rail-transfer idea through the Week 9 switch to NutriTracker and the Week 10 calculator mockups. The Week 11 working notes describe early implementation and deployment troubleshooting. See the [design record](design-evidence.md) and [AI-use log](ki-einsatz.md).
 
 The submission check confirmed Netlify production deploy `6b378cff63a5044e543a6451` at application commit `218adc9`. GitHub's ZIP for documentation commit `3ce8f68` extracted successfully and all 70 files matched the Git tree. The Svelte check and Netlify build passed.
 
@@ -104,7 +112,7 @@ The following is a cross-check against the ZHAW assignment excerpt and `VORLAGE_
 
 | Course expectation | Repository evidence | Status / gap |
 |---|---|---|
-| Understand / Define: clarify problem, target-group needs, starting point, and goals. | README §§1 and 3.1 describe the problem, audience, goals, and assumptions. | Two proto-personas are documented in the recovered sketch assignment. Original week 8 research remains missing. |
+| Understand / Define: clarify problem, target-group needs, starting point, and goals. | README §§1 and 3.1 describe the problem, audience, goals, and assumptions. | The sketch assignment provides two proto-personas. The original Week 8 exercise covers rail transfers. The design record contains the retrospective research for NutriTracker. |
 | Sketch: develop and document solution variants. | README §3.2 links the recovered Crazy 8s and refined sketch. | The images and documented peer feedback are available. |
 | Decide: record selection criteria, workflows, and the selected reference mockup. | README §3.3 describes the selected layout and end-to-end workflows; the project overview links the Figma reference. | The high-level choice and workflows are present. The recovered assignment documents variants, peer feedback and the decision rationale. |
 | Prototype: implement the exercise-scope core functionality. | README §§2–3.4 and source routes/components document the SvelteKit application, calculators, history, guide, and FAQ. | Implementation is versioned; this history file does not itself certify functional correctness. |

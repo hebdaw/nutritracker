@@ -4,10 +4,13 @@
 
 - IDE / Agent: OpenAI Codex im Projekt-Workspace.
 - Modell / Modus: Modellvariante wird in der Laufzeitumgebung nicht verlässlich ausgewiesen; interaktive Coding-Unterstützung.
+- Netlify-Fehlersuche: Hebron Dawit nutzte Claude Agent zur Diagnose blockierter Deploys. Die SW11-Erarbeitungsnotizen bezeichnen das Modell als Opus 5.5.
 
 ## Arbeitsablauf
 
-Projektkontext und vorhandene Dateien geprüft, Berechnungslogik und Routen in kleinen Schritten umgesetzt, danach Check, Build und lokale HTTP-Routen geprüft. Keine weiteren Agenten eingesetzt. Der Netlify-Adapter ist eine Dev-Abhängigkeit für die Bereitstellung; der CSV-Export benötigt keine zusätzliche Laufzeit-Abhängigkeit.
+**Coding mit Codex.** Projektkontext und vorhandene Dateien geprüft, Berechnungslogik und Routen in kleinen Schritten umgesetzt, danach Check, Build und lokale HTTP-Routen geprüft. Der Netlify-Adapter ist eine Dev-Abhängigkeit für die Bereitstellung. Der CSV-Export benötigt keine zusätzliche Laufzeit-Abhängigkeit.
+
+**Netlify-Fehlersuche mit Claude.** Die Diagnose bezog sich auf die damalige Contributor-Prüfung des privaten Repositories. Die betroffenen Deploys wurden laut den SW11-Notizen vor dem Build blockiert. Diese Diagnose gehört zur Bereitstellung.
 
 ## Logbuch
 
