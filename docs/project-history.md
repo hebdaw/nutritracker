@@ -92,7 +92,7 @@ During the full course-folder audit, the original sketch and mockup evidence was
 
 The project README documents the course phases and deliverables, and links to the user stories, user flow, usability evaluation, health-content sources, AI-use record, and submission checklist. These records provide design and submission context, but they do not establish a complete day-by-day work diary. The initial two course-work commits have no explanatory subjects, and commit subjects alone do not recover the exact lecturer feedback or the reasoning behind each implementation choice.
 
-The usability record identifies the tested prototype as commit `64f448b`, the test date as 16 December 2026 at 15:00, and about 10 minutes per participant. The task-level success/help/not-solved counts and task timings were not recorded, and remain open in [`evaluation-plan.md`](evaluation-plan.md). No values are derived from later commits or retrospective assumptions.
+The usability record identifies the tested prototype as commit `64f448b`, the test date as 16 December 2026 at around 15:30, and about 10 minutes per participant. The task-level success/help/not-solved counts and task timings were not recorded, and remain open in [`evaluation-plan.md`](evaluation-plan.md). No values are derived from later commits or retrospective assumptions.
 
 For future work, update this document when a meaningful project milestone is completed: record the date, decision or outcome, evidence path/commit, and any unresolved follow-up. Git remains the authoritative record of committed code and documentation changes; this file adds the project-level context that commit subjects cannot provide. Do not add secrets or personal data about test participants.
 
