@@ -6,10 +6,10 @@
 |---|---|
 | Projekttitel | Nutritracker |
 | Verfasser/in | GitHub-Projektinhaber: hebdaw; Hebron Dawit |
-| GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; collaborator: `dawitheb`) |
-| Bereitgestellte App | [Nutritracker](https://nutritracker-sfv7.netlify.app/) (Netlify meldet den aktuellen Production-Deploy als `ready`, Branch `main`, Quellcommit `64f448b98a031a2605ba898ffd12933059e66a1a`; dieser Live-Deploy entspricht noch nicht dem finalen Quellstand unten.) |
-| Geprüfter Quellstand | Finaler Anwendungscode auf `main`: `eb22ae4e2a98f81f53fd8d02781aa3b71a260ce9`. `npm run check`, `npm run build` und `git diff --check` liefen lokal erfolgreich nach dem Fast-Forward. Netlify hat den Live-Deploy noch nicht auf diesen Commit aktualisiert. |
-| Repository-Zugriff | Repository ist privat. Zugriff der Dozierenden `mmeisterhans` und `bkuehnis` muss vor Abgabe bestätigt werden. |
+| GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; öffentlich, zuletzt am 1. Januar 2027 bestätigt) |
+| Bereitgestellte App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) — zuletzt bestätigter Production-Deploy `6b378c0802ce0ad64f4298bf`, Quellstand `edab5f222c76963b7b4f460f7eb5bcb824dbcd76`. Dieser Deploy liegt vor der Navigationsänderung `218adc9`; ein nachfolgender automatischer Deploy ist nicht bestätigt. Die ältere URL [nutritracker-sfv7.netlify.app](https://nutritracker-sfv7.netlify.app/) ist die URL des Peer-Tests, nicht der zuletzt bestätigte Production-Deploy. |
+| Aktueller Quellstand | `origin/main` enthält `47defe5` (Dokumentation); die letzte Anwendungscode-Änderung ist `218adc9`. `npm run check` und `npm run build` waren zuletzt beim früheren Stand `eb22ae4` erfolgreich; sie wurden nach `218adc9` nicht erneut protokolliert. |
+| Repository-Zugriff | Das öffentliche Repository wurde am 1. Januar 2027 bestätigt. Die Sichtbarkeit und Dozierendenzugriffe vor der Abgabe nochmals auf GitHub prüfen. |
 | Evaluation | Qualitative Notizen von zwei Testpersonen dokumentiert; getestet wurden `https://nutritracker-sfv7.netlify.app/` bei Commit `64f448b`. Der Termin 16. Dezember 2026, 15:00 Uhr und etwa 10 Minuten Gesamtdauer pro Testperson wurden nachträglich vom Nutzer mitgeteilt. Erfolgsquoten, Hilfebedarf, nicht gelöste Aufgaben und aufgabenbezogene Dauer sind nicht protokolliert (Details: [`docs/evaluation-plan.md`](docs/evaluation-plan.md)). |
 | Walkthrough-Video | Noch durch die abgebende Person aufzunehmen; siehe [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md) |
 | Testzugänge | Nicht erforderlich (die App hat keine Benutzerkonten) |
