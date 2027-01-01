@@ -97,7 +97,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Ziele der Prüfung:** (1) BMI berechnen und die Kategorie erklären; (2) Aktivitätsniveau wählen und den täglichen Kalorienbedarf ablesen; (3) einen gespeicherten BMI-Verlaufseintrag finden und von 80 kg auf 78 kg korrigieren.
 - **Vorgehen:** Moderierter Think-aloud-Test vor Ort in der PT-Kleinklasse, am 16. Dezember 2026 um 15:00 Uhr. Pro Testperson etwa 10 Minuten. Start auf einem MacBook in einem frischen Browserprofil, weil die History browsergebunden ist; Datenbank-Erreichbarkeit wurde vorab geprüft. Das Aufgabenblatt wurde auf einem Smartphone bereitgestellt. Szenario: «Ein Trainingstag mit Luca» (25 Jahre, männlich, 180 cm, 80 kg, Training an vier Tagen pro Woche).
 - **Stichprobe:** `n = 2` (TP 1 und TP 2); weitere Profilangaben sind nicht dokumentiert.
-- **Aufgaben/Szenarien:** Die drei Aufgaben im Luca-Szenario stehen unter «Ziele der Prüfung»; sie wurden in der angegebenen Reihenfolge bearbeitet.
+- **Aufgaben/Szenarien:** «Berechne Lucas BMI und erkläre die Kategorie. Wähle für vier Trainingstage pro Woche ein Aktivitätsniveau und lies den Tagesbedarf ab. Finde den gespeicherten BMI im Verlauf und korrigiere das Gewicht auf 78 kg.» (Sinngemäss nach dem Testplan.)
 - **Kennzahlen & Beobachtungen:** Kontrollwerte: BMI **24,7**, Energiebedarf **2'798 kcal/Tag**, korrigierter BMI bei 78 kg **24,1**. Qualitative Notizen berichten grundsätzlich nutzbare Kernabläufe, störende Animation, Wunsch nach einem Sprachumschalter und Rückmeldung zu ft/in sowie zum Health Guide. Commit `64f448b` hatte cm bereits als Standard; die Unterlagen belegen nicht, ob TP 1 während des Tests manuell auf ft/in wechselte. Individuelle Aufgabenresultate, Hilfebedarf, nicht gelöste Aufgaben und Aufgabenzeiten fehlen; sie wurden nicht geschätzt.
 
 | Aufgabe | Erfolgsquote allein (%) | Erfolgsquote mit Hilfe (%) | Nicht gelöst (%) | Dauer |
@@ -112,27 +112,27 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 
 ## 4. Erweiterungen [Optional]
 
-Die Einträge folgen dem Feldschema und der Reihenfolge aus der offiziellen `VORLAGE_README.md`. Die vorhandenen Screenshots unter [`docs/screenshots/`](docs/screenshots/) zeigen frühere Ansichten und belegen die unten beschriebenen späteren UI-Erweiterungen nicht. Wo ein passender aktueller Screenshot fehlt, ist das als offener Nachweis markiert; Codeverweise ersetzen den geforderten Screenshot nicht, wenn ein Screenshot sinnvoll ist.
+Übung 11 (S. 1) verlangt einen durchgängigen Hauptablauf mit SvelteKit-3-Komponenten, MongoDB-Übersicht und Erfassung oder Bearbeitung sowie GitHub und Deployment. Bei Nutritracker führt dieser Ablauf von der BMI-Eingabe über das gespeicherte Resultat zur Korrektur im Verlauf. Die folgenden Einträge beschreiben zusätzliche Funktionen und Methoden. Ältere Screenshots sind als solche gekennzeichnet.
 
 ### 4.1 Software-Erweiterungen
 
 #### 4.1.1 Metrische und imperiale Eingaben
 - **Beschreibung & Nutzen:** BMI-, Kalorien- und Bearbeitungsformulare erlauben kg/cm sowie lb/ft/in; metrische Einheiten sind Standard. So können Personen ihr bevorzugtes Einheitensystem wählen.
-- **Abgrenzung zum Mindestumfang:** Die Kernaufgabe bleibt die Berechnung und Bearbeitung von BMI- und Kalorienwerten. Die zusätzliche Einheitenwahl und Umrechnung geht über diese Rechner-Workflows hinaus; die genaue Abgrenzung zur Übungsvorgabe ist anhand der Wochen-8-Unterlagen zu bestätigen.
+- **Abgrenzung zum Mindestumfang:** Die Kernaufgabe bleibt die Berechnung und Bearbeitung von BMI- und Kalorienwerten. Die zusätzliche Einheitenwahl und Umrechnung geht über diese Rechner-Workflows hinaus.
 - **Umsetzung:** [`MeasurementFields.svelte`](src/lib/components/MeasurementFields.svelte) verwaltet Standard und Umschaltung; [`calculations.js`](src/lib/calculations.js) normalisiert Eingaben in kg/cm. Serverseitige Validierung bleibt aktiv.
 - **Nachweise:** Code: [`MeasurementFields.svelte`](src/lib/components/MeasurementFields.svelte), [`calculations.js`](src/lib/calculations.js), [`calculation-input.js`](src/lib/calculation-input.js). [`bmi.png`](docs/screenshots/bmi.png) zeigt eine frühere metrische Eingabe, aber nicht den Umschalter. **TODO:** aktueller Screenshot mit sichtbarem cm-Standard und Umschalter ergänzen.
-- **Bezug zur Evaluation:** Ja. Issue Map: Rückmeldung zur ft/in-Eingabe; Commit `64f448b` hatte cm bereits als Standard. Die Testunterlagen belegen nicht, ob TP 1 während des Tests manuell auf imperial umgeschaltet hatte.
+- **Bezug zur Evaluation:** Nein. Die Einheitenwahl bestand schon vor der [Rückmeldung zu ft/in](docs/evaluation-plan.md#issue-map-and-response); Commit `64f448b` hatte cm bereits als Standard. Die Testunterlagen belegen nicht, ob TP 1 während des Tests manuell auf imperial umgeschaltet hatte.
 
 #### 4.1.2 Personalisierbare Makroverteilung
 - **Beschreibung & Nutzen:** Vordefinierte und eigene Makroanteile ermöglichen den Vergleich verschiedener Rechenbeispiele und machen den Kalorienworkflow anpassbar.
-- **Abgrenzung zum Mindestumfang:** Die Erweiterung ergänzt den Tagesenergie-Schätzwert um bearbeitbare Makroverteilungen; sie ist keine Voraussetzung für die reine Kalorienberechnung. Die genaue Abgrenzung zur Übungsvorgabe ist anhand der Wochen-8-Unterlagen zu bestätigen.
+- **Abgrenzung zum Mindestumfang:** Die Erweiterung ergänzt den Tagesenergie-Schätzwert um bearbeitbare Makroverteilungen; sie ist keine Voraussetzung für die reine Kalorienberechnung.
 - **Umsetzung:** [`MacroDistribution.svelte`](src/lib/components/MacroDistribution.svelte) bietet Presets und Custom. Individuelle ganzzahlige Anteile müssen mindestens 5 % betragen und zusammen 100 % ergeben. Grammwerte werden mit 4 kcal/g für Protein und Kohlenhydrate sowie 9 kcal/g für Fett berechnet und mit Einträgen gespeichert. Hinweise und Quellen stehen in [`health-content.md`](docs/health-content.md).
 - **Nachweise:** Code: [`MacroDistribution.svelte`](src/lib/components/MacroDistribution.svelte), [`calculations.js`](src/lib/calculations.js), History-Edit unter [`src/routes/history/[id]/edit/+page.svelte`](src/routes/history/%5Bid%5D/edit/+page.svelte). [`calorie.png`](docs/screenshots/calorie.png) zeigt die frühere Rechneransicht ohne diese Erweiterung. **TODO:** aktueller Screenshot mit Preset und Custom-Anteilen ergänzen.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.1.3 FAQ, Health Guide und lokaler Bot
 - **Beschreibung & Nutzen:** `/faq` bietet durchsuchbare Antworten; `/learn` strukturiert allgemeine Gesundheitsinformationen mit Themenmarkern und Callouts. Der lokale FAQ-Matcher hilft bei der Navigation zu passenden Antworten.
-- **Abgrenzung zum Mindestumfang:** Informationsseiten und Bot ergänzen die Kernrechner; sie berechnen oder speichern keine Werte und ersetzen keine individuelle medizinische Beratung. Die genaue Abgrenzung zur Übungsvorgabe ist anhand der Wochen-8-Unterlagen zu bestätigen.
+- **Abgrenzung zum Mindestumfang:** Informationsseiten und Bot ergänzen die Kernrechner; sie berechnen oder speichern keine Werte und ersetzen keine individuelle medizinische Beratung.
 - **Umsetzung:** FAQ und Guide liegen in [`src/routes/faq/+page.svelte`](src/routes/faq/+page.svelte) und [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte); der Bot ist [`FAQBot.svelte`](src/lib/components/FAQBot.svelte). Der Bot verwendet feste Antworten und keine KI- oder Drittanbieter-API. Quellen und Grenzen: [`health-content.md`](docs/health-content.md).
 - **Nachweise:** Code und Quellen sind oben verlinkt. **TODO:** aktuelle Screenshots der FAQ-Suche, Guide-Callouts und Bot-Antwort ergänzen; vorhandene `home.png`/`history.png` zeigen diese Ansichten nicht.
 - **Bezug zur Evaluation:** Ja, teilweise. Die visuelle Struktur des Health Guides war eine priorisierte Rückmeldung (Grad 1); FAQ und Bot wurden nicht als daraus abgeleitet dokumentiert.
@@ -153,10 +153,10 @@ Die Einträge folgen dem Feldschema und der Reihenfolge aus der offiziellen `VOR
 
 #### 4.1.6 History-Suche und druckbare Ergebnisse
 - **Beschreibung & Nutzen:** Suche, Typ-/Datumsfilter und Sortierung erleichtern das Wiederfinden gespeicherter Berechnungen; BMI- und Kalorienergebnisse lassen sich drucken.
-- **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen. Die konkrete Mindestanforderung für History-Funktionen ist anhand der Übungsunterlagen zu bestätigen.
+- **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen.
 - **Umsetzung:** Filterung und Sortierung liegen in [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte); Druckansichten in [`src/routes/bmi/+page.svelte`](src/routes/bmi/+page.svelte) und [`src/routes/calorie/+page.svelte`](src/routes/calorie/+page.svelte).
 - **Nachweise:** Codeverweise stehen oben. [`history.png`](docs/screenshots/history.png) zeigt eine frühere Ansicht mit Datenbankfehler und belegt keine funktionierende Suche. **TODO:** aktuelle History mit Such-/Datumsfiltern und eine Druckansicht ergänzen.
-- **Bezug zur Evaluation:** Ja, die Suche und Korrektur eines gespeicherten BMI-Eintrags war Testaufgabe 3. Task-Level-Erfolgsdaten fehlen.
+- **Bezug zur Evaluation:** Nein. Die Suchfunktion bestand vor dem Test. Aufgabe 3 betraf das Finden und Korrigieren eines Eintrags.
 
 #### 4.1.7 History als CSV exportieren
 - **Beschreibung & Nutzen:** Gefilterte BMI- und Kalorienberechnungen lassen sich zur Archivierung oder Tabellenanalyse herunterladen.

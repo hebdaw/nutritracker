@@ -7,21 +7,21 @@ Stand dieser Checkliste: 01.01.2027. Sie dokumentiert den Repository-Stand und o
 | Punkt | Verifizierter Stand | Offen / Nachweis |
 |---|---|---|
 | Autor/in | Hebron Dawit; GitHub-Owner `hebdaw` | Identität vor Abgabe mit den persönlichen Angaben im Moodle-Formular abgleichen. |
-| Finaler Repository-Stand | `main` und `origin/main` stehen bei `47defe5` (Dokumentation). Letzte Anwendungscode-Änderung: `218adc9`. | Ein separater Tag wurde nicht erstellt. Die offizielle Moodle-Vorlage und Rubric sind ausserhalb dieses Repositories manuell abzugleichen. |
+| Quellstand | `218adc9` ergänzt die beim Scrollen sichtbare Navigation. | Vor Abgabe den finalen Hash mit `git rev-parse origin/main` festhalten. |
 | GitHub-Zugriff | Repository am 1. Januar 2027 als öffentlich bestätigt. | Sichtbarkeit sowie Zugriffsrechte vor Abgabe direkt auf GitHub nochmals prüfen. |
 | Live-Deployment | [https://nutritracker-pxd2.netlify.app/](https://nutritracker-pxd2.netlify.app/) — bestätigter Production-Deploy `6b378c0802ce0ad64f4298bf`, Quellstand `edab5f222c76963b7b4f460f7eb5bcb824dbcd76`. | Der bestätigte Deploy liegt vor der Code-Änderung `218adc9`. Ein automatischer Deploy auf den aktuellen Quellstand ist nicht bestätigt und muss auf Netlify geprüft werden. |
 | Getesteter Peer-Prototyp | `64f448b98a031a2605ba898ffd12933059e66a1a` unter [https://nutritracker-sfv7.netlify.app/](https://nutritracker-sfv7.netlify.app/); der Commit ist Vorfahr von `main`. Der Nutzer gab den Termin nachträglich als 16. Dezember 2026, 15:00 Uhr an. | Erfolgsquoten, Hilfs-/Nichtlösungswerte und Aufgabenzeiten sind nicht belegt. `f59275b` ist ein späterer Dokumentations-Commit, nicht der getestete Prototyp. Siehe [`evaluation-plan.md`](evaluation-plan.md). |
 | Evaluation | `n = 2` (TP 1, TP 2), drei Aufgaben, Setup, Kontrollwerte und etwa 10 Minuten Gesamtdauer pro Testperson dokumentiert | Erfolgsquoten allein/mit Hilfe, nicht gelöste Aufgaben und aufgabenbezogene Dauer sind nicht protokolliert und bleiben offen. Keine Zahlen ergänzen oder schätzen. |
 | GitHub-ZIP | Das veraltete lokale `Nutritracker-Abgabe.zip` wurde aus dem Index entfernt und lokal gelöscht. | Erst nach der Branch-/Tag-Entscheidung über GitHub **Code → Download ZIP** aus dem finalen Quellstand erzeugen bzw. herunterladen und Inhalt kontrollieren. |
 | Testzugänge | Keine Konten oder Login-Funktion; kein Benutzername/Passwort für die App nötig. History ist an ein Browser-Cookie gebunden. | Diesen Hinweis bei der Moodle-Texteingabe übernehmen, sofern ein Zugangs-/Kontenfeld vorhanden ist. Keine Zugangsdaten dort eintragen. |
-| README-Vorlage | Root-README ist vorhanden. | Die offizielle Moodle-README-Vorlage liegt nicht im Repository; Kapitelbenennung und -reihenfolge daher mit der offiziellen Vorlage manuell vergleichen. |
+| README-Vorlage | Kapitel und Feldschema mit `VORLAGE_README.md` abgeglichen. | Klasse, aktuelle Screenshots und Nachweise aus Woche 8–10 ergänzen. |
 
 ## Manuelle Rest-Checks vor Abgabe
 
 Abgabefrist laut Aufgabenangabe: **10. Januar 2027, 23:59**.
 
-1. **GitHub-Zugriff:** Repository-Sichtbarkeit direkt auf GitHub prüfen. Falls es privat bleibt, Zugriff der Collaborators `mmeisterhans` und `bkuehnis` bestätigen; alternativ sicherstellen, dass die geforderte Sichtbarkeit `public` gesetzt ist. Lokale Git-Daten können diese Rechte nicht bestätigen.
-2. **Finalen Quellstand:** `origin/main` steht bei Dokumentations-Commit `47defe5`; die letzte Code-Änderung ist `218adc9`. `npm run check` und `npm run build` nach dieser Code-Änderung erneut ausführen, bevor sie als verifiziert gelten.
+1. **GitHub-Zugriff:** Repository-Sichtbarkeit direkt auf GitHub prüfen. Falls es wieder privat ist, Zugriff der Collaborators `mmeisterhans` und `bkuehnis` bestätigen; alternativ sicherstellen, dass die geforderte Sichtbarkeit `public` gesetzt ist. Lokale Git-Daten können diese Rechte nicht bestätigen.
+2. **Finalen Quellstand prüfen** und `npm run check` sowie `npm run build` für den Abgabestand protokollieren.
 3. **Live-Deployment:** Die bestätigte App-URL ist [https://nutritracker-pxd2.netlify.app/](https://nutritracker-pxd2.netlify.app/). Der zuletzt bestätigte Deploy stammt von `edab5f2`; auf Netlify prüfen, ob `218adc9` inzwischen live ist. Die ältere URL `nutritracker-sfv7.netlify.app` bleibt der dokumentierte Peer-Teststand `64f448b`.
 4. **ZIP:** Auf GitHub **Code → Download ZIP** für den finalen Branch/Tag wählen, Archiv entpacken und README, Quellcode, Dokumentationsdateien sowie Ausschluss von `.env` und `.git` kontrollieren. Das alte lokale Archiv war kein aktueller Abgabenachweis.
 5. **Moodle-Texteingabe:** Repository-URL eintragen und, falls abgefragt, den Hinweis ergänzen, dass die App keine Benutzerkonten oder Testpasswörter hat. Die offizielle Moodle-Punkterubric öffnen und jeden verlangten Nachweis gegen README und Abgabe prüfen.
