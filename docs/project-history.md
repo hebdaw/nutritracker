@@ -1,0 +1,77 @@
+# Project history and progress record
+
+This record reconstructs the project's committed history from the first reachable Git commit through the current `main` commit. It is based on `git log --reverse --date=short --format="%h | %ad | %s"`; commit subjects are reproduced as recorded. The date is the Git author date. Links use short commit IDs and can be opened in the repository's commit history.
+
+This is a retrospective record, not a contemporaneous diary. Git establishes that a change was committed, but does not establish every design discussion, attempt, test run, or reason behind it. Those details are included only where existing project documentation or user-provided evaluation information supports them. Missing task-level usability measurements remain missing; they are not inferred from the commit history.
+
+## Milestones
+
+| Period | Recorded progress | Evidence |
+|---|---|---|
+| 25 Nov 2026 | Repository initialized and two course-work commits recorded. | [`cfc6cfc`](../commit/cfc6cfc), [`8d02436`](../commit/8d02436), [`07caf71`](../commit/07caf71) |
+| 27 Nov 2026 | Calculator and history functionality, CSV export, Netlify adapter/deployment notes, and initial deployment/user-test documentation were committed. | [`a26a29b`](../commit/a26a29b) through [`8b275a2`](../commit/8b275a2) |
+| 4 Dec 2026 | UI feedback, user stories and issue-planning artifacts, calculator units/history tools, guide bot and macro presets, browser-scoped history, and submission documentation were committed. `64f448b` is the prototype commit later identified as the usability-test version. | [`e74d9c2`](../commit/e74d9c2) through [`64f448b`](../commit/64f448b) |
+| 30 Dec 2026 | MongoDB input hardening and a Netlify staging workflow were committed. | [`b16ebf9`](../commit/b16ebf9), [`c07105d`](../commit/c07105d) |
+| 31 Dec 2026 | History, FAQ, and guide translations; the animated home illustration and its interaction/reaction refinements; and usability/submission documentation were committed. | [`1f48647`](../commit/1f48647) through [`edab5f2`](../commit/edab5f2) |
+| 1 Jan 2027 | The navigation was made sticky. The repository's latest recorded commit is `218adc9`. | [`218adc9`](../commit/218adc9) |
+
+## Complete committed chronology
+
+Each row records one commit in chronological order. The subject is the Git commit subject, so it describes the change at the level recorded by its author and is not an independent verification of every file-level effect.
+
+| Date | Commit | Recorded change |
+|---|---|---|
+| 2026-11-25 | [`cfc6cfc`](../commit/cfc6cfc) | Initial commit |
+| 2026-11-25 | [`8d02436`](../commit/8d02436) | SW11 KK LK1 |
+| 2026-11-25 | [`07caf71`](../commit/07caf71) | SW11 KK LK2 |
+| 2026-11-27 | [`a26a29b`](../commit/a26a29b) | feat: complete Nutritracker calculators and history |
+| 2026-11-27 | [`d3d3b56`](../commit/d3d3b56) | fix: exclude database name from Netlify secret scan |
+| 2026-11-27 | [`b1d4f89`](../commit/b1d4f89) | docs: record deployment and user test outcomes |
+| 2026-11-27 | [`588ee1a`](../commit/588ee1a) | feat: export filtered calculation history as CSV |
+| 2026-11-27 | [`72c97e4`](../commit/72c97e4) | fix: configure the Netlify adapter explicitly |
+| 2026-11-27 | [`8b275a2`](../commit/8b275a2) | docs: clarify Netlify contributor deployment gate |
+| 2026-12-04 | [`e74d9c2`](../commit/e74d9c2) | feat: apply prototyping feedback to the UI |
+| 2026-12-04 | [`b07950a`](../commit/b07950a) | fix: restore active navigation route state |
+| 2026-12-04 | [`523c3f8`](../commit/523c3f8) | docs: add user stories and issue planning artifacts |
+| 2026-12-04 | [`81ed280`](../commit/81ed280) | feat: expand calculator units and history tools |
+| 2026-12-04 | [`eb44d23`](../commit/eb44d23) | feat: add nutrition guide bot and macro presets |
+| 2026-12-04 | [`84bb8bd`](../commit/84bb8bd) | fix: isolate history and finalize hand-in documentation |
+| 2026-12-04 | [`64f448b`](../commit/64f448b) | docs: mark repository archive ready for submission |
+| 2026-12-30 | [`b16ebf9`](../commit/b16ebf9) | feat: secure MongoDB input and update evaluation [skip netlify] |
+| 2026-12-30 | [`c07105d`](../commit/c07105d) | chore: configure Netlify staging workflow |
+| 2026-12-31 | [`1f48647`](../commit/1f48647) | fix: translate history FAQ and guide pages |
+| 2026-12-31 | [`84571de`](../commit/84571de) | feat: animate home health balance illustration |
+| 2026-12-31 | [`4d39ad3`](../commit/4d39ad3) | fix: align doctor glasses with face |
+| 2026-12-31 | [`1ced694`](../commit/1ced694) | feat: add interactive home animation hotspots |
+| 2026-12-31 | [`7ddff6e`](../commit/7ddff6e) | feat: highlight interactive animation elements |
+| 2026-12-31 | [`24dc346`](../commit/24dc346) | feat: animate scale reaction and balancing foods |
+| 2026-12-31 | [`dc58a60`](../commit/dc58a60) | feat: sync scale dial and doctor expressions |
+| 2026-12-31 | [`b287e29`](../commit/b287e29) | fix: slow animation and sync scale indicator |
+| 2026-12-31 | [`d5303aa`](../commit/d5303aa) | feat: intensify reactions as scale load increases |
+| 2026-12-31 | [`3a6e62e`](../commit/3a6e62e) | fix: align reactions with food landing frames |
+| 2026-12-31 | [`1c08016`](../commit/1c08016) | fix: smooth synchronized illustration reactions |
+| 2026-12-31 | [`4062e09`](../commit/4062e09) | feat: add more natural animation details |
+| 2026-12-31 | [`f59275b`](../commit/f59275b) | docs: record tested usability commit |
+| 2026-12-31 | [`3811cff`](../commit/3811cff) | docs: complete usability evaluation requirements |
+| 2026-12-31 | [`081636a`](../commit/081636a) | feat: add relief speech when apple lands |
+| 2026-12-31 | [`57b6637`](../commit/57b6637) | feat: sync doctor lips and smile with relief line |
+| 2026-12-31 | [`8356767`](../commit/8356767) | feat: make doctor look up during relief line |
+| 2026-12-31 | [`81995d3`](../commit/81995d3) | fix: make doctor glance visible during relief |
+| 2026-12-31 | [`92a45ec`](../commit/92a45ec) | feat: raise doctor hands in relief animation |
+| 2026-12-31 | [`82eb424`](../commit/82eb424) | feat: add wow bubble to doctor surprise |
+| 2026-12-31 | [`27d6cae`](../commit/27d6cae) | feat: vary doctor speech by falling item |
+| 2026-12-31 | [`e62302b`](../commit/e62302b) | fix: localize guide and assistant into German |
+| 2026-12-31 | [`575e66b`](../commit/575e66b) | fix: localize calculator results and history search |
+| 2026-12-31 | [`eb22ae4`](../commit/eb22ae4) | docs: prepare final ZHAW submission |
+| 2026-12-31 | [`414044d`](../commit/414044d) | docs: add confirmed live deployment URL |
+| 2027-01-01 | [`46cff56`](../commit/46cff56) | docs: record usability test date |
+| 2027-01-01 | [`edab5f2`](../commit/edab5f2) | docs: complete usability session details |
+| 2027-01-01 | [`218adc9`](../commit/218adc9) | feat: keep navigation visible while scrolling |
+
+## Process documentation and known gaps
+
+The project README documents the course phases and deliverables, and links to the user stories, user flow, usability evaluation, health-content sources, AI-use record, and submission checklist. These records provide design and submission context, but they do not establish a complete day-by-day work diary. The initial two course-work commits have no explanatory subjects, and commit subjects alone do not recover the exact lecturer feedback or the reasoning behind each implementation choice.
+
+The usability record identifies the tested prototype as commit `64f448b`, the test date as 16 December 2026 at 15:00, and about 10 minutes per participant. The task-level success/help/not-solved counts and task timings were not recorded, and remain open in [`evaluation-plan.md`](evaluation-plan.md). No values are derived from later commits or retrospective assumptions.
+
+For future work, update this document when a meaningful project milestone is completed: record the date, decision or outcome, evidence path/commit, and any unresolved follow-up. Git remains the authoritative record of committed code and documentation changes; this file adds the project-level context that commit subjects cannot provide. Do not add secrets or personal data about test participants.
