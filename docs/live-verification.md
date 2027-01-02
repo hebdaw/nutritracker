@@ -70,3 +70,17 @@ Die folgenden Prüfungen liefen per HTTP auf `nutritracker-pxd2`, Deploy `6b37f2
 | Wochenplaner und Übungen | Die veröffentlichte Trainingsseite enthielt alle sieben Wochentage, die Speicheraktion und den Sprunglink zum Inhalt. Die Guide-Route lieferte den Abschnitt mit den Basisübungen aus. |
 
 Diese Prüfungen belegen die Serverantworten, die CSS-Regeln und den Formatter. Das tatsächliche Anklicken des Downloads, die Druckvorschau, die Speicherung des Wochenplans nach Neuladen sowie Maus-, Fokus- und Touch-Verhalten wurden in diesem Durchlauf nicht visuell geprüft.
+
+### Browsernachweise des Studierenden
+
+Die folgenden Screenshots der Live-App zeigen synthetische Beispiele aus einer separaten technischen Prüfung. Die Verlaufsansicht datiert die Einträge auf den 2. Januar 2027.
+
+| Nachweis | Sichtbares Ergebnis |
+|---|---|
+| [BMI gespeichert](screenshots/live-browser-bmi-save.png) | BMI 24,7 und eine sichtbare Speicherbestätigung. |
+| [BMI-Vorschau und Erklärung](screenshots/live-browser-bmi-preview.png) | Für 78 kg und 180 cm zeigt die Vorschau 24,1, die BMI-Formel und den Hinweis, dass die Vorschau nichts speichert. |
+| [Kalorien und Makros](screenshots/live-browser-calorie.png) | Das separate Beispiel für eine 18-jährige Person zeigt 2'852 kcal, die Makroverteilung und die Druckaktion. Alter, Grösse und Gewicht des gespeicherten Beispiels (18 Jahre, 180 cm, 80 kg) stehen im Verlauf. Der Wert von 2'798 kcal aus dem Luca-Szenario gehört zur früheren technischen Prüfung. |
+| [Verlauf und Anordnung des Guide-Buttons](screenshots/live-browser-history.png) | Drei gespeicherte Einträge, die CSV-Schaltfläche und der Guide-Button sichtbar oberhalb des Netlify-Badges auf einer breiten Ansicht. |
+| [BMI-Vergleich und Trend](screenshots/live-browser-comparison.png) | Der Vergleich zeigt 24,7 minus 24,1 als +0,6 BMI-Punkte. Der Trend verwendet die zeitliche Reihenfolge von 24,7 zu 24,1. |
+
+Ein Screenshot mit geöffnetem Guide und die exportierte CSV-Datei liegen für diesen Durchlauf noch nicht vor. Auch die Druckvorschauen, der Wochenplan nach Neuladen und die Tastaturnavigation sind mit diesen Bildern noch nicht belegt.

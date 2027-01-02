@@ -162,7 +162,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Gefilterte BMI- und Kalorienberechnungen lassen sich zur Archivierung oder Tabellenanalyse herunterladen.
 - **Abgrenzung zum Mindestumfang:** CSV ist ein zusätzlicher Exportweg neben der Anzeige und Bearbeitung in der App.
 - **Umsetzung:** [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte) erzeugt den Export im Browser; [`src/lib/csv.js`](src/lib/csv.js) escaped Zellen und neutralisiert Tabellenformeln. Es ist kein zusätzlicher Datenbank-Endpunkt erforderlich.
-- **Nachweise:** Der [Live-Check](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) bestätigte die CSV-Schaltfläche bei gespeicherten Einträgen. Die [Beispiel-CSV](docs/examples/filtered-history.csv) enthält einen gefilterten synthetischen BMI-Eintrag. Geprüft wurde der Formatter, der Download im Browser blieb offen.
+- **Nachweise:** Der [Browser-Verlauf](docs/screenshots/live-browser-history.png) zeigt die CSV-Schaltfläche bei drei gespeicherten Einträgen. Die [Beispiel-CSV](docs/examples/filtered-history.csv) belegt die technische Prüfung des Formatters. Eine im Browser heruntergeladene Datei liegt noch nicht vor.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.1.8 MongoDB-Eingabevalidierung
@@ -183,14 +183,14 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Zwei Berechnungen desselben Typs lassen sich vergleichen. Die letzten zwölf passenden Schätzwerte sind als Trend und Textliste sichtbar. Optionale Labels helfen beim späteren Wiederfinden.
 - **Abgrenzung zum Mindestumfang:** Der Kernablauf erfasst und bearbeitet Berechnungen. Vergleich, Trend und Labels ergänzen den bestehenden Verlauf.
 - **Umsetzung:** Die [Verlaufsanalyse](src/lib/components/HistoryInsights.svelte) verwendet die gefilterten Einträge. Labels werden im [Bearbeitungsformular](src/routes/history/%5Bid%5D/edit/+page.svelte) gesetzt und serverseitig validiert. Das Leeren des Verlaufs verlangt eine Bestätigung und ist auf den Browser-Owner begrenzt.
-- **Nachweise:** Die [Live-Nachprüfung](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) bestätigte den Vergleich zweier gespeicherter BMI-Werte, die Differenz von 0,6 und die Trendwerte in der Serverantwort. Eine zweite Sitzung konnte die Testeinträge nicht aufrufen. Die visuelle Prüfung der Darstellung steht aus.
+- **Nachweise:** Der [Browser-Screenshot](docs/screenshots/live-browser-comparison.png) zeigt den Vergleich von 24,1 und 24,7, die Differenz von +0,6 und den Trend in zeitlicher Reihenfolge. Die [separate Live-Nachprüfung](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) belegte die Trennung der Testverläufe.
 - **Bezug zur Evaluation:** Das Wiederfinden und Korrigieren war Peer-Testaufgabe 3. Vergleich, Trend und das Leeren des Verlaufs sind spätere Erweiterungen.
 
 #### 4.1.11 Vorschau und Berechnungserklärung
 - **Beschreibung & Nutzen:** Nutzende können mit Eingaben experimentieren und eine Schätzung anzeigen lassen, bevor sie das Ergebnis speichern. Ein aufklappbarer Hinweis erklärt die Berechnung.
 - **Abgrenzung zum Mindestumfang:** Der bestehende Speichervorgang bleibt verfügbar. Die Vorschau ist ein zusätzlicher Ablauf ohne Speicherung.
 - **Umsetzung:** Die [BMI-Action](src/routes/bmi/+page.server.js) und die [Kalorien-Action](src/routes/calorie/+page.server.js) verzweigen bei der Vorschau zur gleichen serverseitigen Berechnung ohne Datenbankzugriff.
-- **Nachweise:** Die [HTTP-Nachprüfung](docs/live-verification.md#nachprüfung-der-späteren-erweiterungen) prüfte beide Vorschauen, ungültige Messwerte und eine ungültige Makrosumme.
+- **Nachweise:** Die [BMI-Vorschau im Browser](docs/screenshots/live-browser-bmi-preview.png) zeigt 24,1, die Berechnungserklärung und den Hinweis «Nothing was saved». Ein [separates Kalorienbeispiel](docs/screenshots/live-browser-calorie.png) zeigt die Makroverteilung. Die [HTTP-Nachprüfung](docs/live-verification.md#nachprüfung-der-späteren-erweiterungen) prüfte zusätzlich ungültige Eingaben.
 - **Bezug zur Evaluation:** Die Peer-Aufgaben betrafen das Verständnis der BMI-Kategorie und des Aktivitätsniveaus. Die Vorschau wurde danach ergänzt.
 
 #### 4.1.12 Basisübungen und Trainingsprogramm
