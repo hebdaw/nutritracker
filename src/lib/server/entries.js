@@ -81,7 +81,7 @@ export function getBmiCategory(bmi) {
 }
 
 export async function listCalculations(ownerKey, typeFilter = 'all') {
-	const db = await getDb();
+	const db = getDb();
 	const query = { ownerKey, ...(typeFilter === 'bmi' || typeFilter === 'calorie' ? { type: typeFilter } : {}) };
 	const docs = await db.collection(COLLECTION_NAME).find(query).sort({ createdAt: -1 }).toArray();
 	return docs.map(({ ownerKey: _ownerKey, ...doc }) => ({ ...doc, _id: doc._id.toString() }));
@@ -92,7 +92,7 @@ export async function createCalculation(input, ownerKey) {
 	if (!built.ok) {
 		return built;
 	}
-	const db = await getDb();
+	const db = getDb();
 	const insertResult = await db.collection(COLLECTION_NAME).insertOne({ ...built.doc, ownerKey });
 	return {
 		ok: true,
@@ -105,7 +105,7 @@ export async function createCalculation(input, ownerKey) {
 
 export async function getCalculationById(id, ownerKey) {
 	if (!ObjectId.isValid(id)) return null;
-	const db = await getDb();
+	const db = getDb();
 	const doc = await db.collection(COLLECTION_NAME).findOne({ _id: new ObjectId(id), ownerKey });
 	if (!doc) return null;
 	const { ownerKey: _ownerKey, ...entry } = doc;
@@ -114,7 +114,7 @@ export async function getCalculationById(id, ownerKey) {
 
 export async function updateCalculationById(id, input, ownerKey) {
 	if (!ObjectId.isValid(id)) return { ok: false, error: 'Invalid entry ID.' };
-	const db = await getDb();
+	const db = getDb();
 	const collection = db.collection(COLLECTION_NAME);
 	const objectId = new ObjectId(id);
 	const current = await collection.findOne({ _id: objectId, ownerKey });
@@ -134,14 +134,14 @@ export async function deleteCalculationById(id, ownerKey) {
 	if (!ObjectId.isValid(id)) {
 		return { ok: false, error: 'Invalid entry ID.' };
 	}
-	const db = await getDb();
+	const db = getDb();
 	const res = await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id), ownerKey });
 	return { ok: res.deletedCount === 1 };
 }
 
 export async function deleteCalculationsByOwner(ownerKey) {
 	if (!ownerKey) throw new Error('Missing history owner.');
-	const db = await getDb();
+	const db = getDb();
 	const cutoff = new Date().toISOString();
 	const result = await db.collection(COLLECTION_NAME).deleteMany({
 		ownerKey,

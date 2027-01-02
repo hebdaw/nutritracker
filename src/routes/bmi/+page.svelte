@@ -7,17 +7,39 @@
 	let { form } = $props();
 	const locale = getContext('locale');
 	const tx = (text) => translate(locale.value, text);
+	let pending = $state('');
+
+	function submitCalculation({ formData, cancel }) {
+		if (pending) {
+			cancel();
+			return;
+		}
+		pending = formData.get('intent') === 'preview' ? 'Calculating…' : 'Saving…';
+		return async ({ update }) => {
+			try {
+				await update();
+			} finally {
+				pending = '';
+			}
+		};
+	}
 </script>
 
 <svelte:head><title>{tx('BMI Calculator')} — Nutritracker</title></svelte:head>
 <div class="page-heading"><a class="back" href="/">← {tx('Home')}</a><p class="eyebrow">{tx('BODY METRICS / 01')}</p><h1>{tx('BMI Calculator')}</h1><p>{tx('Enter a few details to estimate your body mass index.')}</p></div>
 <div class="layout">
-	<form method="POST" use:enhance class="panel" class:submitted={form?.success}>
+	<form method="POST" use:enhance={submitCalculation} class="panel" class:submitted={form?.success}>
 		<h2>{tx('Your details')}</h2><p class="helper">{tx('All fields are required for this estimate.')}</p>
 		<MeasurementFields values={form?.values} />
-		{#if form?.error}<p class="notice error" role="alert">{tx(form.error)}</p>{/if}
-		{#if form?.success}<p class="notice success" role="status">{form.preview ? tx('Preview only. Nothing was saved.') : tx('BMI saved to your browser history.')}</p>{/if}
-		<div class="submit-row"><button type="submit" name="intent" value="preview" class="preview-button">{tx('Preview without saving')}</button><button type="submit">{tx('Calculate and save')} <span aria-hidden="true">→</span></button></div>
+		{#if !pending && form?.error}<p class="notice error" role="alert">{tx(form.error)}</p>{/if}
+		<p class="notice" class:pending-announcement={!!pending} class:success={!pending && form?.success} role="status">{pending ? tx(pending) : form?.success ? (form.preview ? tx('Preview only. Nothing was saved.') : tx('BMI saved to your browser history.')) : ''}</p>
+		<div class="submit-row">
+			<button type="submit" name="intent" value="preview" class="preview-button" disabled={!!pending}>{tx(pending === 'Calculating…' ? pending : 'Preview without saving')}</button>
+			<button type="submit" disabled={!!pending}>
+				{tx(pending === 'Saving…' ? pending : 'Calculate and save')}
+				{#if pending !== 'Saving…'}<span aria-hidden="true">→</span>{/if}
+			</button>
+		</div>
 		<p class="privacy">{tx('Saved results are tied to this browser. Clearing browser data can remove access.')}</p>
 	</form>
 	<aside class="result" class:calculated={form?.success} aria-live="polite">
@@ -30,6 +52,9 @@
 
 <style>
 	.submit-row { flex-wrap: wrap; gap: 8px; }
+	.notice:empty { margin: 0; padding: 0; }
+	.notice.pending-announcement { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+	.submit-row button:disabled { cursor: wait; opacity: .65; }
 	.panel .preview-button { background: #e9efe2; color: #28563d; }
 	.panel .preview-button:hover { background: #dce8d4; }
 	.method { margin-top: 16px; font-size: 12px; line-height: 1.5; }

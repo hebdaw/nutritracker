@@ -55,7 +55,7 @@ Die Version aus `8655f03b32837fdf2f4c9658ba1b1a74bd2e4db8` wurde im [Netlify-Dep
 | Label, Korrektur, Verlauf und Löschen | Mit einem In-Memory-Datenbankadapter geprüft: Einträge sind nach Owner getrennt. Eine Korrektur behält ID und Datum. Labels werden gespeichert. Der CSV-Formatter enthält bei der BMI-Auswahl nur diesen Typ. Das Leeren des Verlaufs löscht nur Einträge des angewählten Browser-Owners. HTTP-Prüfung: Ohne Bestätigung wird die Löschaktion abgelehnt. |
 | Trainingsprogramm und Tastatureinstieg | Lokale HTTP-Prüfung der Startseite, beider Rechner, des Guides, der FAQ und des Trainingsprogramms. Die Navigation enthält einen Sprunglink zum Inhalt. Speicherung des Wochenplans und sichtbarer Tastaturfokus sind noch visuell zu prüfen. |
 
-Offene Prüfungen im Browser sind der CSV-Download, die Druckvorschau, die sichtbare Wirkung reduzierter Bewegung sowie Tastatur- und Layout-Prüfungen auf schmalen Bildschirmen. Die [Folgetest-Vorlage](evaluation-plan.md#follow-up-test-record) ist für echte Testpersonen vorbereitet.
+Dieser Prüflauf deckte CSV-Download, Druckvorschau, sichtbare reduzierte Bewegung sowie Tastatur- und Layout-Prüfungen auf schmalen Bildschirmen nicht ab. Spätere Browserbelege stehen [weiter unten](#browsernachweise-des-studierenden). Die [Folgetest-Vorlage](evaluation-plan.md#follow-up-test-record) ist für echte Testpersonen vorbereitet.
 
 ### Geprüfte Funktionen der veröffentlichten Version
 
@@ -73,14 +73,21 @@ Diese Prüfungen belegen die Serverantworten, die CSS-Regeln und den Formatter. 
 
 ### Browsernachweise des Studierenden
 
-Die folgenden Screenshots der Live-App zeigen synthetische Beispiele aus einer separaten technischen Prüfung. Die Verlaufsansicht datiert die Einträge auf den 2. Januar 2027.
+Die folgenden Screenshots und der CSV-Export der Live-App zeigen synthetische Beispiele aus einer separaten technischen Prüfung. Die Verlaufsansicht datiert die Einträge auf den 2. Januar 2027.
 
 | Nachweis | Sichtbares Ergebnis |
 |---|---|
 | [BMI gespeichert](screenshots/live-browser-bmi-save.png) | BMI 24,7 und eine sichtbare Speicherbestätigung. |
 | [BMI-Vorschau und Erklärung](screenshots/live-browser-bmi-preview.png) | Für 78 kg und 180 cm zeigt die Vorschau 24,1, die BMI-Formel und den Hinweis, dass die Vorschau nichts speichert. |
-| [Kalorien und Makros](screenshots/live-browser-calorie.png) | Das separate Beispiel für eine 18-jährige Person zeigt 2'852 kcal, die Makroverteilung und die Druckaktion. Alter, Grösse und Gewicht des gespeicherten Beispiels (18 Jahre, 180 cm, 80 kg) stehen im Verlauf. Der Wert von 2'798 kcal aus dem Luca-Szenario gehört zur früheren technischen Prüfung. |
-| [Verlauf und Anordnung des Guide-Buttons](screenshots/live-browser-history.png) | Drei gespeicherte Einträge, die CSV-Schaltfläche und der Guide-Button sichtbar oberhalb des Netlify-Badges auf einer breiten Ansicht. |
+| [Kalorien und Makros](screenshots/live-browser-calorie.png) | Die Vorschau zeigt bei «Moderate», 25 Jahren, 180 cm und 80 kg den Wert 2'798 kcal und die Makroverteilung 15/30/55. Der Hinweis bestätigt, dass die Vorschau nichts speichert. Der Verlauf zeigt den separat gespeicherten Wert. |
+| [Druckvorschau des Kalorienrechners](screenshots/live-browser-calorie-print.png) | Eine Seite mit 2'798 kcal und den Makros in Gramm. Navigation, Eingabefelder und Guide-Button fehlen in der Ausgabe. |
+| [Verlauf und Anordnung des Guide-Buttons](screenshots/live-browser-history.png) | Drei gespeicherte Einträge: 2'798 kcal bei 80 kg sowie BMI 24,7 bei 80 kg und 24,1 bei 78 kg. Die CSV-Schaltfläche ist sichtbar. In dieser breiten Ansicht liegt der Guide-Button oberhalb des Netlify-Badges. |
 | [BMI-Vergleich und Trend](screenshots/live-browser-comparison.png) | Der Vergleich zeigt 24,7 minus 24,1 als +0,6 BMI-Punkte. Der Trend verwendet die zeitliche Reihenfolge von 24,7 zu 24,1. |
+| [Gefilterter Verlauf](screenshots/live-browser-history-filtered.png) und [heruntergeladene CSV](examples/live-filtered-bmi.csv) | Der Typfilter «BMI» und die Suche «78» zeigen einen Treffer. Der Export enthält genau eine passende Zeile mit 25 Jahren, 180 cm, 78 kg und BMI 24,1. Das Kalorienfeld ist leer. |
+| [Geöffneter Guide auf Desktop](screenshots/live-browser-guide-desktop.png) und [im iPhone-16-Viewport](screenshots/live-browser-guide-mobile.png) | Das Panel mit Begrüssung und Eingabefeld ist in beiden Ansichten oberhalb des sichtbaren Netlify-Badges geöffnet. |
 
-Ein Screenshot mit geöffnetem Guide und die exportierte CSV-Datei liegen für diesen Durchlauf noch nicht vor. Auch die Druckvorschauen, der Wochenplan nach Neuladen und die Tastaturnavigation sind mit diesen Bildern noch nicht belegt.
+Offen bleiben die visuelle BMI-Druckvorschau, der Wochenplan nach Neuladen, die vollständige Tastaturnavigation und die sichtbare Wirkung reduzierter Bewegung. Der Screenshot des schmalen Viewports belegt die Darstellung des geöffneten Guides. Die Touch-Bedienung auf einem physischen Gerät ist separat zu prüfen.
+
+### Rückmeldung beim Speichern
+
+Bei einer späteren manuellen Prüfung fiel auf, dass «Calculate and save» bis zur Rückmeldung wirkungslos erschien. Wer die App noch nicht kennt, könnte deswegen erneut klicken oder die Seite verlassen. In der lokalen Überarbeitung wechselt der Button beider Rechner beim Absenden sofort auf «Saving…». Währenddessen sind weitere Formularaktionen gesperrt. Die App zeigt die Speicherbestätigung erst nach erfolgreichem Datenbankzugriff und gibt bei einem Fehler das Formular wieder frei. Eine Messung der Wartezeit im Live-Deployment steht aus.

@@ -134,7 +134,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** `/faq` bietet durchsuchbare Antworten; `/learn` strukturiert allgemeine Gesundheitsinformationen mit Themenmarkern und Callouts. Der lokale FAQ-Matcher hilft bei der Navigation zu passenden Antworten.
 - **Abgrenzung zum Mindestumfang:** Informationsseiten und Bot ergänzen die Kernrechner; sie berechnen oder speichern keine Werte und ersetzen keine individuelle medizinische Beratung.
 - **Umsetzung:** FAQ und Guide liegen in [`src/routes/faq/+page.svelte`](src/routes/faq/+page.svelte) und [`src/routes/learn/+page.svelte`](src/routes/learn/+page.svelte); der Bot ist [`FAQBot.svelte`](src/lib/components/FAQBot.svelte). Der Bot verwendet feste Antworten und keine KI- oder Drittanbieter-API. Quellen und Grenzen: [`health-content.md`](docs/health-content.md).
-- **Nachweise:** Code und Quellen sind oben verlinkt. Die [FAQ-Suche](docs/screenshots/live-faq.png) zeigt den Filter «BMI». Der [Guide](docs/screenshots/live-guide-de.png) zeigt die farbigen Callouts. Die [Bot-Antwort](docs/screenshots/live-guide-helper.png) zeigt eine lokale BMI-Auskunft.
+- **Nachweise:** Die [FAQ-Suche](docs/screenshots/live-faq.png) zeigt den Filter «BMI». Der [Health Guide](docs/screenshots/live-guide-de.png) zeigt die farbigen Callouts. Die [Bot-Antwort](docs/screenshots/live-guide-helper.png) zeigt eine lokale BMI-Auskunft. Der geöffnete Bot ist auf dem [Desktop](docs/screenshots/live-browser-guide-desktop.png) und im [iPhone-16-Viewport](docs/screenshots/live-browser-guide-mobile.png) oberhalb des sichtbaren Netlify-Badges zu sehen.
 - **Bezug zur Evaluation:** Ja, teilweise. Die visuelle Struktur des Health Guides war eine priorisierte Rückmeldung (Grad 1); FAQ und Bot wurden nicht als daraus abgeleitet dokumentiert.
 
 #### 4.1.4 Verbesserungen aus der Usability-Evaluation
@@ -155,14 +155,14 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Suche, Typ-/Datumsfilter und Sortierung erleichtern das Wiederfinden gespeicherter Berechnungen; BMI- und Kalorienergebnisse lassen sich drucken.
 - **Abgrenzung zum Mindestumfang:** Diese Werkzeuge ergänzen das Speichern und Wiederfinden der Kernberechnungen.
 - **Umsetzung:** Filterung und Sortierung liegen in [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte); Druckansichten in [`src/routes/bmi/+page.svelte`](src/routes/bmi/+page.svelte) und [`src/routes/calorie/+page.svelte`](src/routes/calorie/+page.svelte).
-- **Nachweise:** Der [gefilterte Verlauf](docs/screenshots/live-filtered-history.png) zeigt den Suchtreffer für «78» und die Datumsfilter. Im [Live-HTTP-Check](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) lieferten beide Rechner nach dem Speichern die Druckaktion und die zugehörigen Print-Stylesheets aus. Die Druckvorschau bleibt visuell ungeprüft.
+- **Nachweise:** Der [gefilterte Verlauf](docs/screenshots/live-filtered-history.png) zeigt den Suchtreffer für «78» und die Datumsfilter. Die [Druckvorschau des Kalorienrechners](docs/screenshots/live-browser-calorie-print.png) zeigt 2'798 kcal und die Makros auf einer Seite ohne Eingabefelder. Der [Live-HTTP-Check](docs/live-verification.md#geprüfte-funktionen-der-veröffentlichten-version) bestätigte die Druckaktion und die Print-Stylesheets für beide Rechner. Die BMI-Druckvorschau bleibt visuell ungeprüft.
 - **Bezug zur Evaluation:** Nein. Die Suchfunktion bestand vor dem Test. Aufgabe 3 betraf das Finden und Korrigieren eines Eintrags.
 
 #### 4.1.7 History als CSV exportieren
 - **Beschreibung & Nutzen:** Gefilterte BMI- und Kalorienberechnungen lassen sich zur Archivierung oder Tabellenanalyse herunterladen.
 - **Abgrenzung zum Mindestumfang:** CSV ist ein zusätzlicher Exportweg neben der Anzeige und Bearbeitung in der App.
 - **Umsetzung:** [`src/routes/history/+page.svelte`](src/routes/history/+page.svelte) erzeugt den Export im Browser; [`src/lib/csv.js`](src/lib/csv.js) escaped Zellen und neutralisiert Tabellenformeln. Es ist kein zusätzlicher Datenbank-Endpunkt erforderlich.
-- **Nachweise:** Der [Browser-Verlauf](docs/screenshots/live-browser-history.png) zeigt die CSV-Schaltfläche bei drei gespeicherten Einträgen. Die [Beispiel-CSV](docs/examples/filtered-history.csv) belegt die technische Prüfung des Formatters. Eine im Browser heruntergeladene Datei liegt noch nicht vor.
+- **Nachweise:** Im [Live-Verlauf](docs/screenshots/live-browser-history-filtered.png) zeigen der Typfilter «BMI» und die Suche nach «78» genau einen Treffer. Der [Browser-Export](docs/examples/live-filtered-bmi.csv) enthält dazu passend genau eine BMI-Zeile mit 78 kg, 180 cm und BMI 24,1. Das Kalorienfeld ist leer.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.1.8 MongoDB-Eingabevalidierung
@@ -190,7 +190,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Beschreibung & Nutzen:** Nutzende können mit Eingaben experimentieren und eine Schätzung anzeigen lassen, bevor sie das Ergebnis speichern. Ein aufklappbarer Hinweis erklärt die Berechnung.
 - **Abgrenzung zum Mindestumfang:** Der bestehende Speichervorgang bleibt verfügbar. Die Vorschau ist ein zusätzlicher Ablauf ohne Speicherung.
 - **Umsetzung:** Die [BMI-Action](src/routes/bmi/+page.server.js) und die [Kalorien-Action](src/routes/calorie/+page.server.js) verzweigen bei der Vorschau zur gleichen serverseitigen Berechnung ohne Datenbankzugriff.
-- **Nachweise:** Die [BMI-Vorschau im Browser](docs/screenshots/live-browser-bmi-preview.png) zeigt 24,1, die Berechnungserklärung und den Hinweis «Nothing was saved». Ein [separates Kalorienbeispiel](docs/screenshots/live-browser-calorie.png) zeigt die Makroverteilung. Die [HTTP-Nachprüfung](docs/live-verification.md#nachprüfung-der-späteren-erweiterungen) prüfte zusätzlich ungültige Eingaben.
+- **Nachweise:** Die [BMI-Vorschau im Browser](docs/screenshots/live-browser-bmi-preview.png) zeigt 24,1, die Berechnungserklärung und den Hinweis «Nothing was saved». Die [Kalorienvorschau](docs/screenshots/live-browser-calorie.png) zeigt 2'798 kcal bei moderater Aktivität und die Makroverteilung. Die [HTTP-Nachprüfung](docs/live-verification.md#nachprüfung-der-späteren-erweiterungen) prüfte zusätzlich ungültige Eingaben.
 - **Bezug zur Evaluation:** Die Peer-Aufgaben betrafen das Verständnis der BMI-Kategorie und des Aktivitätsniveaus. Die Vorschau wurde danach ergänzt.
 
 #### 4.1.12 Basisübungen und Trainingsprogramm

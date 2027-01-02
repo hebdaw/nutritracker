@@ -399,6 +399,8 @@ Object.assign(german, {
 	'Explore the health guide': 'Gesundheitsratgeber ansehen',
 	'Read safety FAQs': 'Sicherheits-FAQs lesen',
 	'Calculate and save': 'Berechnen und speichern',
+	'Saving…': 'Wird gespeichert…',
+	'Calculating…': 'Wird berechnet…',
 	'Preview without saving': 'Vorschau ohne Speichern',
 	'Preview only. Nothing was saved.': 'Nur Vorschau. Es wurde nichts gespeichert.',
 	'Saved results are tied to this browser. Clearing browser data can remove access.': 'Gespeicherte Ergebnisse sind an diesen Browser gebunden. Beim Löschen der Browserdaten kann der Zugriff verloren gehen.',

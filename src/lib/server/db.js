@@ -1,32 +1,19 @@
 import { MongoClient } from 'mongodb';
 import { MONGODB_DB_NAME, MONGODB_URI } from '$app/env/private';
 
-let clientPromise;
+let client;
 
-function createClientPromise() {
-	const uri = MONGODB_URI;
-	if (!uri) {
+export function getDb() {
+	if (!MONGODB_URI) {
 		throw new Error('Missing MONGODB_URI environment variable.');
 	}
-	const client = new MongoClient(uri);
-	return client.connect().catch(async (error) => {
-		try {
-			await client.close();
-		} catch {
-			// Preserve the connection error if cleanup also fails.
-		}
-		throw error;
-	});
-}
-
-export async function getDb() {
-	if (!clientPromise) {
-		clientPromise = createClientPromise().catch((error) => {
-			clientPromise = undefined;
-			throw error;
+	if (!client) {
+		// The first database operation connects without a separate startup ping.
+		client = new MongoClient(MONGODB_URI);
+		client.once('topologyClosed', () => {
+			// Retry with a fresh client if the driver's initial connection failed.
+			client = undefined;
 		});
 	}
-	const client = await clientPromise;
-	const dbName = MONGODB_DB_NAME || 'nutritracker';
-	return client.db(dbName);
+	return client.db(MONGODB_DB_NAME || 'nutritracker');
 }
