@@ -7,7 +7,7 @@
 | Projekttitel | Nutritracker |
 | Verfasser/in | Hebron Dawit (W LE-W-BA-WIN-03-25HS-VZBISA) |
 | GitHub-Repository | [hebdaw/nutritracker](https://github.com/hebdaw/nutritracker) (Owner: `hebdaw`; öffentlich, zuletzt am 1. Januar 2027 bestätigt) |
-| Aktuelle App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) · Production-Deploy `6b37f24f00c1fe44f9abcbc3` aus Commit `8655f03b32837fdf2f4c9658ba1b1a74bd2e4db8` |
+| Aktuelle App | [Nutritracker](https://nutritracker-pxd2.netlify.app/) · Production-Deploy `6b38cbf609dec16e664fb383` aus Commit `32145f4406cf2a332645b86640d338fd55c63347` |
 | Getestete Version | [Peer-Test-App](https://nutritracker-sfv7.netlify.app/), getesteter Prototyp-Commit `64f448b98a031a2605ba898ffd12933059e66a1a` |
 | Testzugänge | Nicht erforderlich: keine App-Konten oder Testpasswörter; die History ist browsergebunden. |
 | Figma / Referenz-Mockup | [UI Prototyping](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=0-1&t=AkWZHqDD3cyJmyVZ-1) |
@@ -88,7 +88,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Vorgehen bei der Implementierung:** Berechnungen und Validierung liegen in reinen Funktionen. SvelteKit-Form-Actions verarbeiten Eingaben; MongoDB wird ausschliesslich serverseitig verwendet.
 - **Struktur & Komponenten:** `src/routes/` enthält Startseite, Rechner- und History-Routen sowie deren Actions. `src/lib/calculations.js` kapselt die Berechnungen; `src/lib/server/` enthält MongoDB- und Persistenzlogik.
 - **Daten & Schnittstellen:** MongoDB-Verbindung über `MONGODB_URI` und `MONGODB_DB_NAME`. Ein zufälliges HTTP-only Browser-Cookie wird gehasht als Owner-Schlüssel verwendet und begrenzt History-Abfragen auf den Browser; es gibt kein Login. Lokale Beispielwerte stehen in `.env.example`; echte Zugangsdaten gehören in eine nicht versionierte `.env`-Datei.
-- **Deployment:** Die Produktionsversion aus `8655f03` wurde auf `nutritracker-pxd2` veröffentlicht. Die [Live-Prüfungen](docs/live-verification.md) unterscheiden den früheren Browser-Test von der späteren HTTP-Prüfung der Erweiterungen.
+- **Deployment:** Die Live-App auf `nutritracker-pxd2` verwendet Commit `32145f4` mit direkter Rückmeldung beim Speichern. Das Beibehalten der Eingaben nach dem Speichern ist ab `fdb4c1e` im Repository enthalten und wurde lokal geprüft. Frühere Deploys und ihre jeweiligen Prüfungen sind im [Live-Prüfprotokoll](docs/live-verification.md) dokumentiert.
 - **Besondere Entscheidungen:** JavaScript statt TypeScript; `@sveltejs/adapter-netlify` erzeugt Netlify-Funktionen und Konfiguration. Der CSV-Export nutzt Browser-APIs und benötigt keine zusätzliche Laufzeit-Abhängigkeit. `npm run check` kompiliert die Svelte-Komponenten und prüft JavaScript-Syntax; `npm run build` erstellt den Netlify-Produktionsbuild.
 
 ### 3.5 Validate
