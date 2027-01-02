@@ -26,7 +26,21 @@ Die Klickpfade wurden in einer angemeldeten Sitzung im Präsentationsmodus gepr�
 
 Die Fehlleitung betrifft den Figma-Referenzentwurf. Der separate Live-Funktionstest der Web-App bestätigte den Kalorienrechner und das Speichern im Verlauf. Die Figma-Links wurden bei der Prüfung nicht geändert.
 
-Die Ursache der Fehlleitung wurde nicht überprüft. Das beobachtete Verhalten allein bestätigt keine falsch konfigurierte Verknüpfung.
+**Nachgereichter Nachweis aus der Figma-Designansicht.** Auf der Startseite (Frame 1) zeigen die Link-Popovers unterschiedliche Zielbezeichnungen. Die Figma-URLs wurden zusammen mit den Screenshots bereitgestellt.
+
+| Link auf Frame 1 | Ziel laut Popover und bereitgestellter URL | Nachweis |
+|---|---|---|
+| BMI Calculator | [BMI Calculator, Knoten `5-433`](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=5-433) | [Link-Popover](screenshots/figma-home-bmi-link.png) |
+| Calorie Calculator | [Calorie Calculator, Knoten `5-314`](https://www.figma.com/design/hznphfr3ePgbD8x95r87JG/UI-Prototyping?node-id=5-314) | [Link-Popover](screenshots/figma-home-calorie-link.png) |
+
+Zwei weitere Screenshots aus der Figma-Designansicht zeigen die Prototyp-Verbindungen von «Enter» zu den jeweiligen Ergebnisframes.
+
+| Auslöser | Ziel | Nachweis |
+|---|---|---|
+| «Enter» im BMI-Formular | BMI-Ergebnis mit Beispielwert «BMI = 20.1» und Skala | [BMI-Formular und Ergebnisframe](screenshots/figma-bmi-result-wire.png) |
+| «Enter» im Kalorienformular | Kalorien-Ergebnis mit Makrodiagramm und Beispielwerten | [Kalorienformular und Ergebnisframe](screenshots/figma-calorie-result-wire.png) |
+
+Die Link-Popovers belegen die benannten Ziele auf der Startseite. Die Prototyp-Verbindungen belegen den Weg von den Formularen zu ihren Ergebnisframes. Das Ziel des «Calorie»-Links in der Navigation des BMI-Formulars ist weiterhin unbelegt. Seit Erhalt der Screenshots wurde der Präsentationsmodus nicht erneut geprüft. Die Ursache der früher beobachteten Fehlleitung bleibt offen.
 
 ## Anforderungen und Nachweise
 
