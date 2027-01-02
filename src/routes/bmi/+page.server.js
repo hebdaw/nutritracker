@@ -15,7 +15,7 @@ export const actions = {
 		try {
 			const result = await createCalculation({ ...input, type: 'bmi' }, ownerKey);
 			if (!result.ok) return fail(400, { error: result.error, values: input });
-			return { success: true, entry: result.entry };
+			return { success: true, entry: result.entry, values: input };
 		} catch (error) {
 			console.error('Unable to save BMI calculation:', error);
 			return fail(503, { error: 'We could not save your result. Check the database connection and try again.', values: input });

@@ -106,9 +106,19 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 | Aktivitätsniveau wählen und Tagesbedarf ablesen | Nicht protokolliert | Nicht protokolliert | Nicht protokolliert | Nicht protokolliert |
 | Gespeicherten BMI-Eintrag im Verlauf von 80 kg auf 78 kg korrigieren | Nicht protokolliert | Nicht protokolliert | Nicht protokolliert | Nicht protokolliert |
 
-- **Nachweise:** [Feedback Grid](docs/evaluation-plan.md#feedback-grid), [Issue Map mit NN/Group-Schweregraden 0–4](docs/evaluation-plan.md#issue-map-and-response), Szenario und Aufgaben in [docs/evaluation-plan.md](docs/evaluation-plan.md). Individuelle Aufgabenprotokolle und Aufgabenzeiten wurden nicht übermittelt.
+- **Nachweise:** [Feedback Grid](docs/evaluation-plan.md#feedback-grid), [Issue Map mit NN/Group-Schweregraden 0–4](docs/evaluation-plan.md#issue-map-and-response), Szenario und Aufgaben in [docs/evaluation-plan.md](docs/evaluation-plan.md). Für den Dezember-Test liegen keine individuellen Aufgabenprotokolle oder Aufgabenzeiten vor.
 - **Zusammenfassung der Resultate:** Die Notizen beschreiben die Kernabläufe allgemein als nutzbar. Beide Testpersonen meldeten störende Bewegung und wünschten einen Sprachumschalter. TP 1 nannte zudem die Einheiteneingabe und die schlichte Darstellung des Health Guides. Die Gesamtdauer betrug nach nachträglicher Nutzerangabe etwa 10 Minuten pro Testperson, während Aufgabenresultate und einzelne Aufgabenzeiten nicht protokolliert sind.
 - **Abgeleitete Verbesserungen:** Priorisiert wurden cm als Standard mit optionalem ft/in (Grad 3), reduzierte Bewegung und `prefers-reduced-motion` (Grad 2), ein prominenter DE/EN-Schalter (Grad 2) und visuelle Strukturierung des Health Guides (Grad 1). Der Umsetzungsstand ist in [Kapitel 4](#4-erweiterungen-optional) dokumentiert. Die Grad-0-Ideen für Basisübungen und einen Trainingsprogramm-Tab wurden erst in einer späteren Iteration aufgegriffen. Die [Zuordnung von Beobachtungen, Änderungen und Nachweisen](docs/evaluation-plan.md#issue-map-and-response) deckt alle sechs Rückmeldungen ab. Die [separate technische Prüfung](docs/live-verification.md) belegt die Kontrollwerte und die Korrektur desselben Eintrags.
+
+**Folgetest auf der Live-App am 2. Januar 2027.** Zwei Testpersonen aus dem Dezember-Test wiederholten die drei Aufgaben auf der [Live-App](https://nutritracker-pxd2.netlify.app/). Die Formulare erfassen Abschluss, Hilfebedarf und Aufgabenzeiten. Das Commit-Feld blieb in beiden Formularen leer.
+
+| Aufgabe | Allein geschafft | Mit Hilfe | Nicht geschafft | Dauer FT 1 / FT 2 (min:s) |
+|---|---:|---:|---:|---|
+| BMI berechnen, Kategorie erklären und Ergebnis speichern | 2/2 (100 %) | 0/2 (0 %) | 0/2 (0 %) | 0:28 / 1:02 |
+| Aktivitätsniveau wählen und Tagesbedarf ablesen | 2/2 (100 %) | 0/2 (0 %) | 0/2 (0 %) | 0:35 / 1:20 |
+| Gespeicherten BMI-Eintrag finden und auf 78 kg korrigieren | 2/2 (100 %) | 0/2 (0 %) | 0/2 (0 %) | 0:12 / 0:40 |
+
+Beide bemerkten «Saving…» bzw. «Wird gespeichert…». Ein erneuter Klickversuch blieb bei FT 1 aus und war bei FT 2 unklar. FT 1 berichtete, dass sich die Eingabefelder nach dem Speichern leerten, und wünschte, die Werte für Korrekturen wie in der Vorschau beizubehalten. Der Repository-Stand übernimmt diese Rückmeldung: Beide Rechner behalten die Eingaben nach dem Speichern bei. Die Änderung wurde lokal geprüft. Die kleine Stichprobe kannte die Aufgaben bereits. [Anonymisierte Einzelprotokolle und Umsetzung](docs/evaluation-plan.md#live-follow-up-results)
 
 ## 4. Erweiterungen [Optional]
 
@@ -214,7 +224,7 @@ Die Dokumentation folgt den Phasen *Understand & Define*, *Sketch*, *Decide*, *P
 - **Abgrenzung zum Mindestumfang:** Die Matrix ergänzt die phasenbasierte Dokumentation um eine überprüfbare Zuordnung von Anforderungen, Umsetzung und Evidenz.
 - **Umsetzung:** Die [User Stories](docs/user-stories.md) formulieren prüfbare Kriterien. Die [Nachweismatrix](docs/live-verification.md#anforderungen-und-nachweise) verweist für dieselben Anforderungen auf Routen, Code und Prüfresultate. Sie unterscheidet Browserbeobachtungen, lokale technische Prüfungen und spätere Prüfungen der Live-Version.
 - **Nachweise:** Der BMI-Ablauf ist über US-01, den [BMI-Servercode](src/routes/bmi/+page.server.js), die [gespeicherte Korrektur im Verlauf](docs/screenshots/live-history.png) und das [Live-Prüfprotokoll](docs/live-verification.md) nachvollziehbar. Die versionierte Matrix ist der direkte Nachweis dieses Dokumentationsartefakts.
-- **Bezug zur Evaluation:** Die drei Peer-Testaufgaben sind in der [Evaluation](docs/evaluation-plan.md) dokumentiert. Technische Ergebnisse stehen separat. Die fehlenden Aufgabenresultate der Testpersonen bleiben als nicht protokolliert erfasst.
+- **Bezug zur Evaluation:** Die drei Aufgaben wurden im [Live-Folgetest](docs/evaluation-plan.md#live-follow-up-results) wiederholt. Die individuellen Ergebnisse des Dezember-Tests bleiben als nicht protokolliert erfasst.
 
 ## 5. Projektorganisation [Optional]
 

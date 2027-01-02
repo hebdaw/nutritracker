@@ -19,7 +19,7 @@
 		pending = formData.get('intent') === 'preview' ? 'Calculating…' : 'Saving…';
 		return async ({ update }) => {
 			try {
-				await update();
+				await update({ reset: false });
 			} finally {
 				pending = '';
 			}

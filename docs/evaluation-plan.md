@@ -83,19 +83,26 @@ Check whether people can complete the BMI and calorie workflows, understand the 
 - Task completion (independent / with help / not completed), time per task, errors or hesitation, and direct usability feedback.
 - Keep observations separate from interpretation. Summarize recurring issues after sessions and turn them into prioritized improvements.
 
+## Live follow-up results
+
+Two returning peers repeated the Luca tasks on 2 January 2027 at [nutritracker-pxd2.netlify.app](https://nutritracker-pxd2.netlify.app/). Both completed forms identify the live URL and date. Both commit fields are blank. The table transcribes the forms using anonymous follow-up codes. Task times are shown in minutes and seconds.
+
+| Task | FT 1 outcome and time | FT 2 outcome and time |
+|---|---|---|
+| Calculate BMI, explain the category and save | Independent, 0:28 | Independent, 1:02 |
+| Select an activity level and read the daily calorie estimate | Independent, 0:35 | Independent, 1:20 |
+| Find and correct the saved BMI entry to 78 kg | Independent, 0:12 | Independent, 0:40 |
+
+| Save feedback during task 1 | FT 1 | FT 2 |
+|---|---|---|
+| Noticed «Saving…» / «Wird gespeichert…» | Yes | Yes |
+| Tried clicking again while waiting | No | Unclear |
+
+All six task attempts were marked independent. Neither form reports help. FT 1 reported that saving cleared the calculator input fields and suggested retaining the values for corrections, as preview does. Both peers had prior exposure to the tasks, and the results come from two participants. The December task outcomes and timings remain unrecorded.
+
+**Response to FT 1.** The [BMI](../src/routes/bmi/+page.server.js) and [calorie](../src/routes/calorie/+page.server.js) save actions return the submitted values on success. Both form handlers keep the inputs after saving. The change was verified locally and did not trigger a new Netlify deploy.
+
 ## Additional scenarios not covered by the supplied notes
-
-### Follow-up test record
-
-Run the three Luca tasks again on the revision being assessed. Start each participant in a fresh browser profile. Use a new anonymous participant code and note the session date and deployed commit. Time each task from the end of the prompt until completion or cutoff. Record whether it was completed unaided, completed with help, or left unfinished, and describe any help given.
-
-| Participant code | Task | Outcome | Help given | Elapsed time | Observation |
-|---|---|---|---|---|---|
-|  | BMI and category |  |  |  |  |
-|  | Activity and calories |  |  |  |  |
-|  | Find and correct saved BMI |  |  |  |  |
-
-Repeat the rows for each participant. Report counts with the sample size and report timings from the observed tasks only. This template has no follow-up results.
 
 | Task | Completion | Time | Observations |
 |---|---|---|---|

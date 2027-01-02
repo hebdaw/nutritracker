@@ -4,24 +4,14 @@
 	const locale = getContext('locale');
 	const tx = (text) => translate(locale.value, text);
 	let { values = {} } = $props();
-	let unitSystem = $state('metric');
-	let age = $state('');
-	let gender = $state('');
-	let weightKg = $state('');
-	let heightCm = $state('');
-	let weightLb = $state('');
-	let heightFt = $state('');
-	let heightIn = $state('');
-	$effect(() => {
-		unitSystem = values.unitSystem === 'imperial' ? 'imperial' : 'metric';
-		age = values.age ?? '';
-		gender = values.gender ?? '';
-		weightKg = values.weightKg ?? '';
-		heightCm = values.heightCm ?? '';
-		weightLb = values.weightLb ?? '';
-		heightFt = values.heightFt ?? '';
-		heightIn = values.heightIn ?? '';
-	});
+	let unitSystem = $derived(values.unitSystem === 'imperial' ? 'imperial' : 'metric');
+	let age = $derived(values.age ?? '');
+	let gender = $derived(values.gender ?? '');
+	let weightKg = $derived(values.weightKg ?? '');
+	let heightCm = $derived(values.heightCm ?? '');
+	let weightLb = $derived(values.weightLb ?? '');
+	let heightFt = $derived(values.heightFt ?? '');
+	let heightIn = $derived(values.heightIn ?? '');
 
 	function changeUnits(next) {
 		if (next === unitSystem) return;

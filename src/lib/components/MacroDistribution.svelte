@@ -5,19 +5,13 @@
 	const locale = getContext('locale');
 	const tx = (text) => translate(locale.value, text);
 	let { values = {} } = $props();
-	let macroPreset = $state('balanced');
-	let proteinPercent = $state(15);
-	let fatPercent = $state(30);
-	let carbsPercent = $state(55);
+	let saved = $derived(values.result?.macros ?? values);
+	let macroPreset = $derived(saved.macroPreset ?? saved.preset ?? 'balanced');
+	let proteinPercent = $derived(saved.proteinPercent ?? (values.result ? 30 : 15));
+	let fatPercent = $derived(saved.fatPercent ?? 30);
+	let carbsPercent = $derived(saved.carbsPercent ?? (values.result ? 40 : 55));
 	let total = $derived(Number(proteinPercent || 0) + Number(fatPercent || 0) + Number(carbsPercent || 0));
 	let selectedPreset = $derived(MACRO_PRESETS.find(({ value }) => value === macroPreset));
-	$effect(() => {
-		const saved = values.result?.macros ?? values;
-		macroPreset = saved.macroPreset ?? saved.preset ?? 'balanced';
-		proteinPercent = saved.proteinPercent ?? (values.result ? 30 : 15);
-		fatPercent = saved.fatPercent ?? 30;
-		carbsPercent = saved.carbsPercent ?? (values.result ? 40 : 55);
-	});
 	function selectPreset(value) {
 		macroPreset = value;
 		const preset = MACRO_PRESETS.find((item) => item.value === value);

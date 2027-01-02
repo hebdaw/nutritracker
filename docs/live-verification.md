@@ -55,7 +55,7 @@ Die Version aus `8655f03b32837fdf2f4c9658ba1b1a74bd2e4db8` wurde im [Netlify-Dep
 | Label, Korrektur, Verlauf und Löschen | Mit einem In-Memory-Datenbankadapter geprüft: Einträge sind nach Owner getrennt. Eine Korrektur behält ID und Datum. Labels werden gespeichert. Der CSV-Formatter enthält bei der BMI-Auswahl nur diesen Typ. Das Leeren des Verlaufs löscht nur Einträge des angewählten Browser-Owners. HTTP-Prüfung: Ohne Bestätigung wird die Löschaktion abgelehnt. |
 | Trainingsprogramm und Tastatureinstieg | Lokale HTTP-Prüfung der Startseite, beider Rechner, des Guides, der FAQ und des Trainingsprogramms. Die Navigation enthält einen Sprunglink zum Inhalt. Speicherung des Wochenplans und sichtbarer Tastaturfokus sind noch visuell zu prüfen. |
 
-Dieser Prüflauf deckte CSV-Download, Druckvorschau, sichtbare reduzierte Bewegung sowie Tastatur- und Layout-Prüfungen auf schmalen Bildschirmen nicht ab. Spätere Browserbelege stehen [weiter unten](#browsernachweise-des-studierenden). Die [Folgetest-Vorlage](evaluation-plan.md#follow-up-test-record) ist für echte Testpersonen vorbereitet.
+Dieser Prüflauf deckte CSV-Download, Druckvorschau, sichtbare reduzierte Bewegung sowie Tastatur- und Layout-Prüfungen auf schmalen Bildschirmen nicht ab. Spätere Browserbelege stehen [weiter unten](#browsernachweise-des-studierenden). Der [Peer-Folgetest vom 2. Januar 2027](evaluation-plan.md#live-follow-up-results) steht separat.
 
 ### Geprüfte Funktionen der veröffentlichten Version
 
